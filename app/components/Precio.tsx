@@ -3,7 +3,7 @@ import { LUGARES_FUNDADORES } from "@/lib/listaEspera";
 import { PRECIO_FUNDADOR, PRECIO_MENSUAL } from "@/lib/precios";
 import { pesos } from "@/lib/formato";
 
-const incluye = ["14 días gratis, sin tarjeta", "Todas las funciones, sin límites raros", "Pagás con Mercado Pago: tarjeta o saldo", "Cancelás cuando quieras, con un botón"];
+const incluye = ["7 días gratis, sin tarjeta", "Todas las funciones, sin límites raros", "Pagás con Mercado Pago: tarjeta o saldo", "Cancelás cuando quieras, con un botón"];
 
 /** `lugares` sale de la base (null si todavía no hay base configurada: no inventamos un número). */
 export function Precio({ lugares }: { lugares: number | null }) {

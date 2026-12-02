@@ -38,7 +38,7 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('bbbbbbbb-0000-0000-0000-000000000002', 'b@ejemplo.com', '{"rubro":"hackeo"}');
 
 select pg_temp.igual((select count(*) from public.businesses), 2, 'el alta crea un negocio por persona');
-select pg_temp.igual((select count(*) from public.subscriptions where status = 'trial' and trial_ends_at between now() + interval '13 days 23 hours' and now() + interval '14 days 1 hour'), 2, 'el alta crea una prueba de 14 días');
+select pg_temp.igual((select count(*) from public.subscriptions where status = 'trial' and trial_ends_at between now() + interval '6 days 23 hours' and now() + interval '7 days 1 hour'), 2, 'el alta crea una prueba de 7 días');
 select pg_temp.igual((select count(*) from public.businesses where name = 'Kiosco de Ana' and rubro = 'kiosco' and utm_content = 'v5-02'), 1, 'el negocio nace con lo que vino del registro (UTM incluido)');
 select pg_temp.igual((select count(*) from public.businesses where name = 'Mi negocio' and rubro is null), 1, 'un rubro inventado se descarta');
 select pg_temp.igual((select count(*) from public.subscription_events where reason = 'alta'), 2, 'queda el evento de alta');

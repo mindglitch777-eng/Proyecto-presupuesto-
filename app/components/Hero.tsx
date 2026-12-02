@@ -21,7 +21,7 @@ export function Hero() {
           <a href="#funciones" className="rounded-xl border border-linea2 bg-white px-[22px] py-4 text-[17px] font-semibold text-tinta hover:border-hoja">Ver cómo funciona</a>
         </div>
         <ul className="flex flex-wrap gap-x-[22px] gap-y-2 text-sm text-g2">
-          {["14 días gratis", "Sin tarjeta", "Cancelás cuando quieras"].map((t) => (
+          {["7 días gratis", "Sin tarjeta", "Cancelás cuando quieras"].map((t) => (
             <li key={t} className="inline-flex items-center gap-1.5"><Tilde />{t}</li>
           ))}
         </ul>

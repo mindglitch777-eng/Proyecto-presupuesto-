@@ -14,7 +14,7 @@ export default function Registrarme() {
     throw e;
   }
   return (
-    <MarcoAuth titulo="Empezá tus 14 días gratis" bajada="Sin tarjeta. En 5 minutos tenés tu número del día.">
+    <MarcoAuth titulo="Empezá tus 7 días gratis" bajada="Sin tarjeta. En 5 minutos tenés tu número del día.">
       <UtmCapture />
       <FormRegistro />
     </MarcoAuth>

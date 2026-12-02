@@ -40,7 +40,7 @@ export function FormRegistro({ fundador = false }: { fundador?: boolean }) {
   if (estado.fase === "confirmar") {
     return (
       <div className="flex flex-col gap-4">
-        <Alerta tipo="ok">Te mandamos un mail a <strong>{email.trim()}</strong>. Tocá el link que trae para confirmar tu cuenta y empezar tus 14 días gratis.</Alerta>
+        <Alerta tipo="ok">Te mandamos un mail a <strong>{email.trim()}</strong>. Tocá el link que trae para confirmar tu cuenta y empezar tus 7 días gratis.</Alerta>
         <p className="text-[15px] text-g1">Si no lo ves, mirá la carpeta de spam. A veces tarda un minuto.</p>
       </div>
     );

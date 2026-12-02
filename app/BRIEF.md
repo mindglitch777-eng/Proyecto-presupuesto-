@@ -65,14 +65,14 @@ amarillo #FFB703 para el dato clave, rojo solo para pérdidas, toldo rayado verd
    - "El proveedor aumentó y no cambié los precios." → Sacás foto a la factura y te dice a cuánto vender. Y te imprime los carteles.
 4. **Cómo funciona** — tres pasos con captura real de la app: "Hablale" · "Sacale foto a la factura" · "Mirá tu número".
 5. **Precio** — "Socio fundador: **$12.900 por mes** para siempre. Solo para los primeros 100." Contador real de lugares que quedan
-   (sale de la base). Debajo, tachado no: "Después, $19.900 por mes." "14 días gratis, sin tarjeta." "Pagás con Mercado Pago: tarjeta o el saldo de tu cuenta. Cancelás cuando quieras."
+   (sale de la base). Debajo, tachado no: "Después, $19.900 por mes." "7 días gratis, sin tarjeta." "Pagás con Mercado Pago: tarjeta o el saldo de tu cuenta. Cancelás cuando quieras."
    **Garantía:** "Si en el primer mes pago no recuperaste lo que pagaste, te devolvemos la plata."
 6. **Preguntas** (4): ¿Necesito computadora? No. · ¿Tengo que cargar cada venta? No, el total del día una vez. · ¿Qué pasa con mis datos si dejo de pagar? Quedan guardados. · ¿Factura? No, En Claro no factura ni reemplaza tu caja.
 7. **Footer** — Términos · Privacidad · **Darme de baja** · WhatsApp de contacto (número visible como texto, además del link `wa.me`) · "Hecho en Santo Tomé, Corrientes" · Dale Web.
 
 **Lista de espera mientras la app no está lista** (tabla `waitlist`: nombre, WhatsApp, rubro, ciudad, número del día calculado,
 `utm_source`, `utm_content`, fecha). Al anotarse: "¡Listo! Sos el socio fundador N° X. Te escribimos por WhatsApp cuando abramos."
-Cuando la app esté lista, el mismo CTA pasa a "Probalo 14 días gratis" y va al registro.
+Cuando la app esté lista, el mismo CTA pasa a "Probalo 7 días gratis" y va al registro.
 
 **UTM:** cada video usa `?utm_source=tiktok&utm_content=<id-del-video>`. Guardarlo en `localStorage` al entrar y adjuntarlo a la lista
 de espera y al registro. El admin muestra registros por video.
@@ -158,7 +158,7 @@ Sin límites de uso: la voz y la foto de factura se procesan gratis en el celula
   trial vigente, o `active`/`past_due` con `current_period_end + 3 días > now()`, y `blocked_at is null`.
   Todas las políticas RLS de datos usan `(select public.has_access())`.
 - **Interfaz:** Custom Access Token Hook que agrega `account_status` al JWT para que el middleware redirija a `/suscribirme`. No es seguridad.
-- **Alta:** trigger sobre `auth.users` crea `businesses` y `subscriptions` (trial de 14 días).
+- **Alta:** trigger sobre `auth.users` crea `businesses` y `subscriptions` (trial de 7 días desde el 02/12/2026; antes 14).
 - **Cron diario 03:00 (Argentina):** pasa a `expired` trials vencidos y `past_due` con más de 3 días (para que el admin esté al día).
 - **Vencido:** ve su resumen en solo lectura ("Tu prueba terminó. Tus datos están guardados.") + botón de suscribirse (vista `resumen_bloqueado`).
 
