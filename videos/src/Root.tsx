@@ -41,6 +41,7 @@ import { LaPizza, durTT11 } from "./tt/LaPizza";
 import { Campana, durTT12 } from "./tt/Campana";
 import { SalirDeLaPC, durTT13 } from "./tt/SalirDeLaPC";
 import { CuantoTeDeben, durTT14 } from "./tt/CuantoTeDeben";
+import { LaTorre as TorreTT15, durTT15 } from "./tt/LaTorre";
 import { MejorCliente, durTT07 } from "./tt/MejorCliente";
 import { Muestrario, DURACION_M, FPS_M } from "./muestrario/Muestrario";
 import { TrabajasParaPagar } from "./piloto/TrabajasParaPagar";
@@ -342,6 +343,15 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{ guion: "tt-06", gancho: 0, voz: null, palabras: null, ad: true }}
+    />
+    <Composition
+      id="Video-tt-15-LaTorre"
+      component={TorreTT15}
+      durationInFrames={Math.round(durTT15() * FPS)}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ guion: "tt-15", gancho: 0, voz: null, palabras: null }}
     />
     <Composition
       id="Video-tt-14-CuantoTeDeben"
