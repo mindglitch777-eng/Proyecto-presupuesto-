@@ -1,25 +1,41 @@
 {
- "firmas": {},
+ "firmas": {
+  "narrador": "dd25ff671f7c293b"
+ },
  "frases": {
   "f1": {
-   "dur": 1.9
+   "quien": "narrador",
+   "texto": "Kiosquero: ¿cuánto te deben?",
+   "dur": 1.64
   },
   "f2": {
-   "dur": 3.6
+   "quien": "narrador",
+   "texto": "Después te lo dejo. Mañana te pago. Anotámelo, ¿sí?",
+   "dur": 3.44
   },
   "f3": {
-   "dur": 2.8
+   "quien": "narrador",
+   "texto": "Y el cuaderno se llena, y la plata no vuelve.",
+   "dur": 2.7
   },
   "f4": {
-   "dur": 0.8
+   "quien": "narrador",
+   "texto": "Ahora mirá.",
+   "dur": 0.62
   },
   "f5": {
-   "dur": 3.4
+   "quien": "narrador",
+   "texto": "Abrís la app y ves quién te debe, cuánto, y desde cuándo.",
+   "dur": 3.82
   },
   "f6": {
-   "dur": 3.6
+   "quien": "narrador",
+   "texto": "Y le mandás el recordatorio por WhatsApp en un toque. Sin vergüenza.",
+   "dur": 3.86
   },
   "f7": {
+   "quien": "narrador",
+   "texto": "Probala siete días gratis. Comentá KIOSCO y te la paso.",
    "dur": 3.4
   }
  }
