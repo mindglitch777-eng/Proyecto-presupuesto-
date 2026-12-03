@@ -1,26 +1,42 @@
 {
- "firmas": {},
+ "firmas": {
+  "narrador": "2538da88feadbf05"
+ },
  "frases": {
   "k1": {
-   "dur": 3.0
+   "quien": "narrador",
+   "texto": "Kiosquero: ¿seguís cerrando la caja en la computadora?",
+   "dur": 2.64
   },
   "k2": {
-   "dur": 4.4
+   "quien": "narrador",
+   "texto": "Cargar cada venta, cada producto, cada precio. Y ya son las doce de la noche.",
+   "dur": 4.86
   },
   "k3": {
-   "dur": 2.5
+   "quien": "narrador",
+   "texto": "Y al final, igual no sabés cuánto ganaste.",
+   "dur": 2.36
   },
   "k4": {
-   "dur": 0.9
+   "quien": "narrador",
+   "texto": "Mirá esto.",
+   "dur": 0.64
   },
   "k5": {
-   "dur": 2.2
+   "quien": "narrador",
+   "texto": "Le hablás veinte segundos al celular.",
+   "dur": 1.8
   },
   "k6": {
-   "dur": 4.2
+   "quien": "narrador",
+   "texto": "Y te dice tu ganancia real, quién te debe, y qué te aumentó el proveedor.",
+   "dur": 3.86
   },
   "k7": {
-   "dur": 3.6
+   "quien": "narrador",
+   "texto": "Probala siete días gratis. Comentá KIOSCO y te la paso.",
+   "dur": 3.4
   }
  }
 }
