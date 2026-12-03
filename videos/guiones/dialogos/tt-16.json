@@ -1,0 +1,48 @@
+{
+ "id": "tt-16",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "narrador": {
+   "nombre": "Fenrir",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño, como un locutor de publicidad argentino de 35 años, enérgico, seguro y cercano, que le habla a un kiosquero de igual a igual; arrancá la primera frase con mucha fuerza: mucha energía, sonrisa en la voz, remates con fuerza, ritmo ágil pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
+   "respaldo": "es-AR-TomasNeural"
+  }
+ },
+ "frases": [
+  {
+   "id": "p1",
+   "quien": "narrador",
+   "texto": "Kiosquero: el proveedor te aumentó, y no te enteraste."
+  },
+  {
+   "id": "p2",
+   "quien": "narrador",
+   "texto": "La yerba ahora te cuesta cuatro mil trescientos. Y vos la seguís vendiendo a tres mil novecientos."
+  },
+  {
+   "id": "p3",
+   "quien": "narrador",
+   "texto": "Cada vez que vendés una, le regalás cuatrocientos pesos al cliente."
+  },
+  {
+   "id": "p4",
+   "quien": "narrador",
+   "texto": "Ahora mirá."
+  },
+  {
+   "id": "p5",
+   "quien": "narrador",
+   "texto": "Le sacás una foto a la factura, y En Claro te marca qué aumentó."
+  },
+  {
+   "id": "p6",
+   "quien": "narrador",
+   "texto": "Y te dice a cuánto venderlo. Volvés a ganar."
+  },
+  {
+   "id": "p7",
+   "quien": "narrador",
+   "texto": "Probala siete días gratis. Comentá KIOSCO y te la paso."
+  }
+ ]
+}
