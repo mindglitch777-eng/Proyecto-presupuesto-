@@ -1,0 +1,24 @@
+name: Mantener Supabase despierto
+
+# El plan gratis de Supabase pausa el proyecto si pasan unos días sin uso (pasó el 30/11/2026).
+# Todos los días visitamos /fundadores, que consulta la base (lugares de fundador, revalidate 30 s):
+# la segunda visita, pasados 35 s, obliga a Next a volver a preguntarle a Supabase.
+on:
+  schedule:
+    - cron: "17 12 * * *"
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Visitar la app
+        run: |
+          URL=https://en-claro-14do.netlify.app/fundadores
+          curl -fsS -o /dev/null -w "1ra visita: %{http_code}\n" "$URL"
+          sleep 35
+          curl -fsS -o /dev/null -w "2da visita: %{http_code}\n" "$URL"
+          sleep 5
+          curl -fsS "$URL" | grep -o "Quedan [0-9]* de 100" || echo "Ojo: no se vio el cupo (¿base pausada?)"
