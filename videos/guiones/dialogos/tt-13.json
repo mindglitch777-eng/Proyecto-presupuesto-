@@ -1,0 +1,48 @@
+{
+ "id": "tt-13",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "narrador": {
+   "nombre": "Fenrir",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño, como un locutor de publicidad argentino de 35 años, enérgico, seguro y cercano, que le habla a un kiosquero de igual a igual; arrancá la primera frase con mucha fuerza: mucha energía, sonrisa en la voz, remates con fuerza, ritmo ágil pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
+   "respaldo": "es-AR-TomasNeural"
+  }
+ },
+ "frases": [
+  {
+   "id": "k1",
+   "quien": "narrador",
+   "texto": "Kiosquero: ¿seguís cerrando la caja en la computadora?"
+  },
+  {
+   "id": "k2",
+   "quien": "narrador",
+   "texto": "Cargar cada venta, cada producto, cada precio. Y ya son las doce de la noche."
+  },
+  {
+   "id": "k3",
+   "quien": "narrador",
+   "texto": "Y al final, igual no sabés cuánto ganaste."
+  },
+  {
+   "id": "k4",
+   "quien": "narrador",
+   "texto": "Mirá esto."
+  },
+  {
+   "id": "k5",
+   "quien": "narrador",
+   "texto": "Le hablás veinte segundos al celular."
+  },
+  {
+   "id": "k6",
+   "quien": "narrador",
+   "texto": "Y te dice tu ganancia real, quién te debe, y qué te aumentó el proveedor."
+  },
+  {
+   "id": "k7",
+   "quien": "narrador",
+   "texto": "Probala siete días gratis. Comentá KIOSCO y te la paso."
+  }
+ ]
+}
