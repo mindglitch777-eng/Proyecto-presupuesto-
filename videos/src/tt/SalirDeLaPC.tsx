@@ -239,7 +239,7 @@ export const SalirDeLaPC: React.FC<VideoProps> = () => {
         <span style={{ position: "relative", display: "inline-block", padding: "9px 20px", borderRadius: 999, background: AMBAR, color: TINTA, font: `800 20px ${DISP}`, boxShadow: "0 8px 20px rgba(0,0,0,.15)" }}>7 DÍAS GRATIS</span>
       </div>
       <div style={{ left: 30, right: 30, top: 506, height: 62, borderRadius: 31, background: TINTA, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${t > cierre + 0.9 ? sp(t - cierre - 0.9, 1.08) * (1 + 0.025 * Math.sin(t * 7)) : 0})`, boxShadow: "0 10px 24px rgba(0,0,0,.2)" }}>
-        <span style={{ position: "relative", font: `800 22px ${DISP}`, color: "#fff" }}>Comentá <span style={{ color: AMBAR }}>KIOSCO</span></span>
+        <span style={{ position: "relative", font: `800 22px ${DISP}`, color: "#fff" }}>{"Comentá\u00a0"}<span style={{ color: AMBAR }}>KIOSCO</span></span>
       </div>
     </>
   ) : null;
