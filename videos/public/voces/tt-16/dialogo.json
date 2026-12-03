@@ -1,26 +1,42 @@
 {
- "firmas": {},
+ "firmas": {
+  "narrador": "respaldo"
+ },
  "frases": {
   "p1": {
-   "dur": 3.2
+   "quien": "narrador",
+   "texto": "Kiosquero: el proveedor te aumentó, y no te enteraste.",
+   "dur": 3.0
   },
   "p2": {
-   "dur": 5.2
+   "quien": "narrador",
+   "texto": "La yerba ahora te cuesta cuatro mil trescientos. Y vos la seguís vendiendo a tres mil novecientos.",
+   "dur": 5.08
   },
   "p3": {
-   "dur": 3.4
+   "quien": "narrador",
+   "texto": "Cada vez que vendés una, le regalás cuatrocientos pesos al cliente.",
+   "dur": 3.56
   },
   "p4": {
-   "dur": 0.9
+   "quien": "narrador",
+   "texto": "Ahora mirá.",
+   "dur": 0.6
   },
   "p5": {
-   "dur": 3.6
+   "quien": "narrador",
+   "texto": "Le sacás una foto a la factura, y En Claro te marca qué aumentó.",
+   "dur": 3.38
   },
   "p6": {
-   "dur": 2.8
+   "quien": "narrador",
+   "texto": "Y te dice a cuánto venderlo. Volvés a ganar.",
+   "dur": 2.44
   },
   "p7": {
-   "dur": 3.4
+   "quien": "narrador",
+   "texto": "Probala siete días gratis. Comentá KIOSCO y te la paso.",
+   "dur": 3.32
   }
  }
 }
