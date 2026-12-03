@@ -1,26 +1,42 @@
 {
- "firmas": {},
+ "firmas": {
+  "narrador": "7b5d1c9e5dbba748"
+ },
  "frases": {
   "g1": {
-   "dur": 3.0
+   "quien": "narrador",
+   "texto": "Kiosquero: vendiste ciento veinte mil. ¿Cuánto ganaste?",
+   "dur": 3.46
   },
   "g2": {
-   "dur": 2.4
+   "quien": "narrador",
+   "texto": "Mirá la torre: doce fajos de diez mil.",
+   "dur": 2.26
   },
   "g3": {
-   "dur": 4.6
+   "quien": "narrador",
+   "texto": "El proveedor se lleva casi ocho. Alquiler y luz, casi dos. Los gastos, medio.",
+   "dur": 5.06
   },
   "g4": {
-   "dur": 2.8
+   "quien": "narrador",
+   "texto": "Te quedan menos de dos: diecinueve mil pesos.",
+   "dur": 2.7
   },
   "g5": {
-   "dur": 3.0
+   "quien": "narrador",
+   "texto": "Es como si de seis clientes, solo uno te pagara a vos.",
+   "dur": 3.02
   },
   "g6": {
-   "dur": 3.2
+   "quien": "narrador",
+   "texto": "En Claro te lo dice cada noche, con un audio de veinte segundos.",
+   "dur": 3.8
   },
   "g7": {
-   "dur": 3.4
+   "quien": "narrador",
+   "texto": "Probala siete días gratis. Comentá KIOSCO y te la paso.",
+   "dur": 3.42
   }
  }
 }
