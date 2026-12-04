@@ -1,0 +1,43 @@
+{
+ "id": "tt-18",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "narrador": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "a1",
+   "quien": "narrador",
+   "texto": "Kiosquero: si el veinte ya no te alcanza, mirá esto."
+  },
+  {
+   "id": "a2",
+   "quien": "narrador",
+   "texto": "Vendés todos los días. Pero la plata se va: un fiado acá, el proveedor allá, algo que se venció en el estante."
+  },
+  {
+   "id": "a3",
+   "quien": "narrador",
+   "texto": "El problema no es cuánto vendés. Es que no sabés por dónde se te escapa."
+  },
+  {
+   "id": "a4",
+   "quien": "narrador",
+   "texto": "Con En Claro cerrás la caja hablando treinta segundos. Cada noche sabés cuánto ganaste y cuánto te deben."
+  },
+  {
+   "id": "a5",
+   "quien": "narrador",
+   "texto": "¿Y si este mes llegaras al treinta sabiendo exactamente cuánto te queda?"
+  },
+  {
+   "id": "a6",
+   "quien": "narrador",
+   "texto": "Probalo siete días gratis. Link en la bio."
+  }
+ ]
+}

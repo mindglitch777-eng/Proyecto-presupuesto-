@@ -64,6 +64,9 @@ async function deslizar(page, total, pasos = 10, x = 200, y = 430) {
 /** Toque "humano": el dedo baja sobre el elemento, pausa y suelta. */
 async function tocar(page, loc) {
   await loc.scrollIntoViewIfNeeded();
+  // que no quede tapado por la barra de abajo (fija): se lleva al centro si está cerca del borde
+  await loc.evaluate((el) => { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - 90 || r.top < 60) el.scrollIntoView({ block: "center" }); });
+  await page.waitForTimeout(150);
   const b = await loc.boundingBox();
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
   await page.mouse.down();
@@ -391,6 +394,55 @@ const RECORRIDOS = {
     marca("lista");
     exigir(/Tano[\s\S]*\$15\.000/.test(await texto(page)), "El Tano no aparece en Fiados con $15.000");
     await page.waitForTimeout(2500);
+    marca("fin");
+  },
+
+  async "tt-18"(page, marca) {
+    await page.goto(BASE + "/app/cierre", { waitUntil: "networkidle" });
+    marca("cierre");
+    await page.waitForTimeout(1000);
+    await cierrePorVoz(page, marca, "Vendí 120 mil, le pagué 40 al proveedor.", false);
+    marca("entendio");
+    await page.waitForTimeout(1300);
+    await tocar(page, page.getByRole("button", { name: "Guardar cierre" }));
+    marca("guardar");
+    await page.getByText("Ganancia de hoy").waitFor();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    marca("resultado");
+    exigir(/Ganancia de hoy\s*\$24\.000/.test(await texto(page)), "El cierre no dio $24.000");
+    await page.waitForTimeout(2500);
+    await tocar(page, page.getByRole("link", { name: "Fiados", exact: true }));
+    await page.getByText("Te deben en total").waitFor();
+    await page.waitForLoadState("networkidle");
+    marca("fiados");
+    exigir(/Te deben en total\s*\$39\.700/.test(await texto(page)), "Fiados no da $39.700:\n" + (await texto(page)).slice(0, 300));
+    await page.waitForTimeout(2500);
+    marca("fin");
+  },
+  async "tt-19"(page, marca) {
+    await page.goto(BASE + "/app/fiados", { waitUntil: "networkidle" });
+    marca("lista");
+    exigir(/Te deben en total\s*\$96\.000/.test(await texto(page)), "El total de fiados no da $96.000");
+    await page.waitForTimeout(1800);
+    await deslizar(page, 220, 10);
+    await page.waitForTimeout(600);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+    await page.waitForTimeout(700);
+    marca("arriba");
+    await tocar(page, page.getByRole("button", { name: /Marta/ }));
+    await page.getByRole("button", { name: "Me pagó" }).waitFor();
+    marca("marta");
+    await page.waitForTimeout(1800);
+    await tocar(page, page.getByRole("button", { name: "Me pagó" }));
+    const monto = page.getByLabel("¿Cuánto te pagó?");
+    await monto.pressSequentially("32000", { delay: 90 });
+    await page.waitForTimeout(300);
+    await tocar(page, page.getByRole("button", { name: "Guardar" }));
+    await page.waitForFunction(() => /\$64\.000/.test(document.querySelector("main")?.textContent ?? ""));
+    marca("cobro");
+    await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+    await page.waitForTimeout(2600);
     marca("fin");
   },
   async "fb-01"(page, marca) {
