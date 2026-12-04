@@ -1,0 +1,37 @@
+{
+ "firmas": {
+  "narrador": "1bb4b7207768c572"
+ },
+ "frases": {
+  "a1": {
+   "quien": "narrador",
+   "texto": "Kiosquero: si el veinte ya no te alcanza, mirá esto.",
+   "dur": 3.32
+  },
+  "a2": {
+   "quien": "narrador",
+   "texto": "Vendés todos los días. Pero la plata se va: un fiado acá, el proveedor allá, algo que se venció en el estante.",
+   "dur": 6.32
+  },
+  "a3": {
+   "quien": "narrador",
+   "texto": "El problema no es cuánto vendés. Es que no sabés por dónde se te escapa.",
+   "dur": 3.76
+  },
+  "a4": {
+   "quien": "narrador",
+   "texto": "Con En Claro cerrás la caja hablando treinta segundos. Cada noche sabés cuánto ganaste y cuánto te deben.",
+   "dur": 6.6
+  },
+  "a5": {
+   "quien": "narrador",
+   "texto": "¿Y si este mes llegaras al treinta sabiendo exactamente cuánto te queda?",
+   "dur": 4.04
+  },
+  "a6": {
+   "quien": "narrador",
+   "texto": "Probalo siete días gratis. Link en la bio.",
+   "dur": 2.5
+  }
+ }
+}
