@@ -85,6 +85,18 @@ export const EscenaIso: React.FC<{ t: number; sobreA?: React.ReactNode; sobreB?:
           <div style={S({ left: (cx as number) - 90, top: 120, width: 180, height: 220 })}>{sobre as React.ReactNode}</div>
         </React.Fragment>
       ))}
+      {/* clientes que caminan hacia cada kiosco (el barrio se mueve) */}
+      {[0, 1, 2, 3].map((i) => {
+        const u = ((t * 0.38 + i * 0.27) % 1);
+        const cx = i % 2 ? 270 : 90, lado = i < 2 ? -1 : 1;
+        const x = cx + lado * (95 - u * 70), y = 392 + (1 - u) * 26 * (i < 2 ? 1 : -0.4);
+        return (
+          <div key={i} style={S({ left: x - 6, top: y - 22, width: 12, height: 26, opacity: Math.min(1, u * 5, (1 - u) * 5) })}>
+            <div style={S({ left: 2, top: 0, width: 8, height: 8, borderRadius: 4, background: "#e8dcc8" })} />
+            <div style={S({ left: 0, top: 9, width: 12, height: 14, borderRadius: "6px 6px 3px 3px", background: ["#f2a541", "#8ec5ff", "#c792ea", "#7ee0b5"][i], transform: `translateY(${Math.abs(Math.sin(t * 9 + i)) * -2}px)` })} />
+          </div>
+        );
+      })}
       {/* línea de la pantalla partida */}
       <div style={S({ left: 179, top: 90, width: 2, height: 420, background: "#ffffff55" })} />
     </>
@@ -157,7 +169,7 @@ export const KioscoVsKiosco: React.FC<VideoProps> = () => {
     ...Array.from({ length: 8 }, (_, k) => ({ en: tUno + 0.3 + k * 0.32, sfx: "tic", vol: 0.2 })), { en: tUno + 0.9, sfx: "papel_arrancado", vol: 0.5 },
     { en: tOtro - 0.2, sfx: "whoosh", vol: 0.45 }, { en: aVideoDe(M.marta - 0.05, anclas), sfx: "click", vol: 0.45 }, { en: aVideoDe(M.cobro - 0.2, anclas), sfx: "click", vol: 0.45 },
     { en: aVideoDe(M.cobro, anclas), sfx: "caja", vol: 0.55 },
-    { en: tRes, sfx: "whoosh", vol: 0.5 }, { en: T.b4 + d("b4") * 0.35, sfx: "thump", vol: 0.5 }, { en: T.b4 + d("b4") * 0.7, sfx: "slam", vol: 0.55 },
+    { en: tRes, sfx: "whoosh", vol: 0.5 }, { en: T.b4 + d("b4") * 0.12, sfx: "thump", vol: 0.5 }, { en: T.b4 + d("b4") * 0.3, sfx: "click", vol: 0.4 }, { en: T.b4 + d("b4") * 0.5, sfx: "slam", vol: 0.55 },
     ...Array.from({ length: 6 }, (_, k) => ({ en: T.b4 + d("b4") * 0.8 + k * 0.12, sfx: "coins", vol: 0.25 })),
     { en: tPreg, sfx: "whoosh", vol: 0.5 }, { en: tPreg + 0.1, sfx: "thump", vol: 0.6 }, { en: T.b5 + d("b5") * 0.55, sfx: "ding", vol: 0.45 },
     { en: tCierre, sfx: "thump", vol: 0.6 }, { en: tCierre + 0.7, sfx: "ding", vol: 0.45 },
@@ -192,17 +204,17 @@ export const KioscoVsKiosco: React.FC<VideoProps> = () => {
       </div>
     ) : null;
   } else if (escena === 3) {
-    const kA = ap(t, T.b4 + d("b4") * 0.35, 0.6), kB = ap(t, T.b4 + d("b4") * 0.7, 0.6);
+    const kA = ap(t, T.b4 + d("b4") * 0.12, 0.8), kB = ap(t, T.b4 + d("b4") * 0.5, 0.8);
     sobreA = (
       <>
         <div style={S({ left: 50, top: 190 - 150 * kA, width: 80, height: 150 * kA, borderRadius: 8, background: ROJO })} />
-        <Contador t={t} a={T.b4 + d("b4") * 0.35} texto="NO VOLVIERON" valor="$75.000" color={ROJO} top={0} />
+        <Contador t={t} a={T.b4 + d("b4") * 0.12} texto="NO VOLVIERON" valor="$75.000" color={ROJO} top={0} />
       </>
     );
     sobreB = (
       <>
         <div style={S({ left: 50, top: 190 - 150 * kB, width: 80, height: 150 * kB, borderRadius: 8, background: VERDE })} />
-        <Contador t={t} a={T.b4 + d("b4") * 0.7} texto="COBRÓ" valor="✓ SE LA QUEDA" color={VERDE} top={0} />
+        <Contador t={t} a={T.b4 + d("b4") * 0.5} texto="COBRÓ" valor="✓ SE LA QUEDA" color={VERDE} top={0} />
         {/* monedas que van a B */}
         {Array.from({ length: 6 }, (_, i) => {
           const u = clamp((t - T.b4 - d("b4") * 0.8 - i * 0.12) / 0.5, 0, 1);
@@ -214,7 +226,7 @@ export const KioscoVsKiosco: React.FC<VideoProps> = () => {
   }
 
   const cuerpo = escena < 4 ? (
-    <div style={S({ inset: 0, transformOrigin: "180px 330px", transform: `translateX(${dx}px) scale(${zoom * golpe})` })}>
+    <div style={S({ inset: 0, transformOrigin: "180px 330px", transform: `translate(${dx + Math.sin(t * 1.1) * 7}px, ${Math.cos(t * 0.8) * 6}px) scale(${zoom * golpe * (1 + 0.035 * Math.sin(t * 0.9))}) rotate(${Math.sin(t * 0.7) * 1.2}deg)` })}>
       <EscenaIso t={t} sobreA={sobreA} sobreB={sobreB} luzA={escena === 3 ? 0.5 : 1} />
     </div>
   ) : escena === 4 ? (
@@ -248,7 +260,7 @@ export const KioscoVsKiosco: React.FC<VideoProps> = () => {
       {escena === 2 && t >= tOtro ? <Golpe t={t} a={tOtro} top={520} size={20} fondo={VERDE} color={BLANCO}>B: SABE QUIÉN LE DEBE Y CUÁNTO</Golpe> : null}
       {escena === 3 ? <>
         <Golpe t={t} a={tRes} top={24} size={24} color={BLANCO}>SI FIÁS $5.000 POR DÍA<br /><span style={{ position: "static", color: AMARILLO }}>Y NO COBRÁS LA MITAD</span></Golpe>
-        <Golpe t={t} a={T.b4 + d("b4") * 0.45} top={520} size={20} fondo={BLANCO} color={TINTA}>$5.000 × 30 DÍAS ÷ 2 = $75.000</Golpe>
+        <Golpe t={t} a={T.b4 + d("b4") * 0.3} top={520} size={20} fondo={BLANCO} color={TINTA}>$5.000 × 30 DÍAS ÷ 2 = $75.000</Golpe>
       </> : null}
       {escena === 4 ? <>
         <Golpe t={t} a={tPreg} top={60} size={44} color={BLANCO}>¿CUÁL<br /><span style={{ position: "static", color: AMARILLO }}>SOS VOS?</span></Golpe>
