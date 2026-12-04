@@ -12,17 +12,17 @@
   {
    "id": "p1",
    "quien": "narrador",
-   "texto": "Kiosquero: el proveedor te aumentó, y no te enteraste."
+   "texto": "Kiosquero: ganá más de mil pesos extra en cada yerba que vendés."
   },
   {
    "id": "p2",
    "quien": "narrador",
-   "texto": "La yerba ahora te cuesta cuatro mil trescientos. Y vos la seguís vendiendo a tres mil novecientos."
+   "texto": "Tu proveedor aumentó, y la seguís vendiendo a tres mil novecientos. Hoy la vendés perdiendo."
   },
   {
    "id": "p3",
    "quien": "narrador",
-   "texto": "Cada vez que vendés una, le regalás cuatrocientos pesos al cliente."
+   "texto": "Ponela al precio justo y cada yerba te deja mil cincuenta más. Si vendés treinta por mes, son treinta y un mil quinientos."
   },
   {
    "id": "p4",
@@ -37,7 +37,7 @@
   {
    "id": "p6",
    "quien": "narrador",
-   "texto": "Y te dice a cuánto venderlo. Volvés a ganar."
+   "texto": "Y te dice a cuánto venderlo. Más plata, todos los días."
   },
   {
    "id": "p7",

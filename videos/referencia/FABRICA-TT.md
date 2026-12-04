@@ -36,3 +36,8 @@ videojuego), `Cuaderno`, `App` (pantalla real). En `DondeEstaLaPlata.tsx`: `Cajo
   suaves, diagramas que explican el dolor (cascada, barras, margen), cámara que viaja entre paneles y barra de estado (loop abierto).
 - **Los guiones salen de videos que ya pegaron**, no de cero: ver `referencia/VIRALES-A-RECREAR.md`. Se copia la estructura probada
   (gancho, ritmo, giro) y se cambia el ángulo a la plata del kiosco con la marca.
+
+## Decisión del dueño (04/12/2026): hablar de GANAR, no de perder
+- El mensaje principal es **resultado**: más plata, más ganancia, más ventas, cobrar lo que te deben. El dolor aparece solo como "cómo estás hoy" (pocos segundos) y el video se arma sobre lo que el kiosquero **gana**.
+- Ganchos en positivo y con número: "ganá $1.000 más en cada yerba", "cobrá los $96.000 que te deben", "sabé tu ganancia en 20 segundos".
+- Los resultados tienen que poder ser reales: salen de las cuentas de la demo de la app y, si dependen de cuánto vende, se dicen como condición ("si vendés 30 por mes: +$31.500"). Nada de "vas a ganar el doble" ni porcentajes inventados.

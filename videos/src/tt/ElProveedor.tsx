@@ -19,9 +19,9 @@ const dur = (id: string) => FR[id]?.dur ?? 2;
 const IDS = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"];
 const AIRE: Record<string, number> = { p1: 0.3, p2: 0.25, p3: 0.3, p4: 0.15, p5: 0.2, p6: 0.35 };
 const TXT: Record<string, string> = {
-  p1: "Kiosquero: el proveedor te aumentó, y no te enteraste.", p2: "La yerba ahora te cuesta $4.300. Y vos la seguís vendiendo a $3.900.",
-  p3: "Cada vez que vendés una, le regalás $400 al cliente.", p4: "Ahora mirá.", p5: "Le sacás una foto a la factura, y En Claro te marca qué aumentó.",
-  p6: "Y te dice a cuánto venderlo. Volvés a ganar.", p7: "Probala 7 días gratis. Comentá KIOSCO y te la paso.",
+  p1: "Kiosquero: ganá más de $1.000 extra en cada yerba que vendés.", p2: "Tu proveedor aumentó, y la seguís vendiendo a $3.900. Hoy la vendés perdiendo.",
+  p3: "Ponela al precio justo y cada yerba te deja $1.050 más. Si vendés 30 por mes, son $31.500.", p4: "Ahora mirá.", p5: "Le sacás una foto a la factura, y En Claro te marca qué aumentó.",
+  p6: "Y te dice a cuánto venderlo. Más plata, todos los días.", p7: "Probala 7 días gratis. Comentá KIOSCO y te la paso.",
 };
 function linea() {
   const T: Record<string, number> = {};
@@ -96,7 +96,7 @@ export const ElProveedor: React.FC<VideoProps> = () => {
   // cinta: yerbas que pasan, cada una −$400
   const paso = 0.42;
   const nCinta = t >= cinta0 ? Math.floor((t - cinta0) / paso) : 0;
-  const perdido = Math.min(nCinta, 30) * 400;
+  const perdido = Math.min(nCinta, 30) * 1050;
 
   const acto1 = (
     <div style={{ inset: 0, overflow: "hidden" }}>
@@ -138,7 +138,7 @@ export const ElProveedor: React.FC<VideoProps> = () => {
           const x = -60 + ((tt * 260) % 560);
           return <Yerba key={i} x={x} y={1060} s={0.85} />;
         })}
-        {t >= cinta0 ? <div style={{ left: 190, top: 940, width: 120, textAlign: "center", font: `800 30px ${DISP}`, color: FUEGO, transform: `scale(${1 + 0.15 * Math.max(0, 1 - ((t - cinta0) % paso) / paso * 3)})` }}>−$400</div> : null}
+        {t >= cinta0 ? <div style={{ left: 190, top: 940, width: 120, textAlign: "center", font: `800 30px ${DISP}`, color: "#3DFF8F", transform: `scale(${1 + 0.15 * Math.max(0, 1 - ((t - cinta0) % paso) / paso * 3)})` }}>+$1.050</div> : null}
       </div>
     </div>
   );
@@ -181,21 +181,21 @@ export const ElProveedor: React.FC<VideoProps> = () => {
       <div style={{ left: 0, right: 0, top: 34, textAlign: "center", transform: `scale(${t < 0.03 ? 1.3 : sp(t + 0.1, 1.0, 24, 0.45)}) rotate(-3deg)` }}>
         <span style={{ position: "relative", display: "inline-block", padding: "4px 16px 8px", background: AMARILLO, borderRadius: 10, font: `800 42px ${DISP}`, color: PETROLEO2, letterSpacing: -1, boxShadow: `0 8px 0 ${FUEGO}` }}>KIOSQUERO:</span>
       </div>
-      <div style={{ left: 0, right: 0, top: 112, textAlign: "center", font: `800 26px/1.05 ${DISP}`, color: BLANCO, textShadow: `0 5px 0 ${FUEGO}`, whiteSpace: "nowrap" }}>el proveedor te aumentó</div>
-      <div style={{ left: 0, right: 0, top: 148, textAlign: "center", font: `800 30px/1.05 ${DISP}`, color: AMARILLO, textShadow: `0 5px 0 ${FUEGO}`, whiteSpace: "nowrap", transform: `scale(${t >= T.p1 + d("p1") * 0.55 ? sp(t - T.p1 - d("p1") * 0.55, 1.15, 18, 0.45) : 0.001})` }}>y no te enteraste</div>
+      <div style={{ left: 0, right: 0, top: 112, textAlign: "center", font: `800 26px/1.05 ${DISP}`, color: BLANCO, textShadow: `0 5px 0 ${FUEGO}`, whiteSpace: "nowrap" }}>ganá +$1.000 extra</div>
+      <div style={{ left: 0, right: 0, top: 148, textAlign: "center", font: `800 30px/1.05 ${DISP}`, color: AMARILLO, textShadow: `0 5px 0 ${FUEGO}`, whiteSpace: "nowrap", transform: `scale(${t >= T.p1 + d("p1") * 0.55 ? sp(t - T.p1 - d("p1") * 0.55, 1.15, 18, 0.45) : 0.001})` }}>en cada yerba</div>
     </>
   ) : null;
   const balTxt = t >= balanza + 0.3 && t < T.p3 ? (
     <div style={{ left: 0, right: 0, top: 40, textAlign: "center", transform: `scale(${sp(t - balanza - 0.3, 1.1, 18, 0.5)})` }}>
-      <span style={{ position: "relative", display: "inline-block", padding: "8px 16px", borderRadius: 12, background: FUEGO, color: "#fff", font: `800 26px ${DISP}`, boxShadow: "0 8px 0 rgba(0,0,0,.35)" }}>LA VENDÉS MÁS BARATA</span>
+      <span style={{ position: "relative", display: "inline-block", padding: "8px 16px", borderRadius: 12, background: FUEGO, color: "#fff", font: `800 26px ${DISP}`, boxShadow: "0 8px 0 rgba(0,0,0,.35)" }}>HOY LA VENDÉS PERDIENDO</span>
     </div>
   ) : null;
   const cintaTxt = t >= cinta0 && t < m0 ? (
     <>
       <div style={{ left: 0, right: 0, top: 40, textAlign: "center", transform: `scale(${sp(t - cinta0, 1.1, 18, 0.5)})` }}>
-        <span style={{ position: "relative", display: "inline-block", padding: "8px 16px", borderRadius: 12, background: "rgba(0,0,0,.55)", border: `2px solid ${FUEGO}`, color: "#ffd0bd", font: `800 13px ${BODY}`, letterSpacing: 2 }}>LE REGALASTE <span style={{ position: "relative", font: `800 30px ${DISP}`, color: AMARILLO, letterSpacing: 0, marginLeft: 6 }}>{pesos(perdido)}</span></span>
+        <span style={{ position: "relative", display: "inline-block", padding: "8px 16px", borderRadius: 12, background: "rgba(0,0,0,.55)", border: "2px solid #3DFF8F", color: "#c9ffe0", font: `800 13px ${BODY}`, letterSpacing: 2 }}>GANÁS <span style={{ position: "relative", font: `800 30px ${DISP}`, color: AMARILLO, letterSpacing: 0, marginLeft: 6 }}>{"+" + pesos(perdido)}</span></span>
       </div>
-      <div style={{ left: 0, right: 0, top: 110, textAlign: "center", font: `800 22px ${DISP}`, color: "#fff", opacity: ap(t, cinta0 + 0.5) }}>en {nCinta} {nCinta === 1 ? "yerba" : "yerbas"}</div>
+      <div style={{ left: 0, right: 0, top: 110, textAlign: "center", font: `800 22px ${DISP}`, color: "#fff", opacity: ap(t, cinta0 + 0.5) }}>con {nCinta} {nCinta === 1 ? "yerba" : "yerbas"} al precio justo</div>
     </>
   ) : null;
   const etq = (txt: string, a: number, b: number) => (t >= a && t < b ? (
@@ -210,7 +210,7 @@ export const ElProveedor: React.FC<VideoProps> = () => {
       {etq("TE MARCA QUÉ AUMENTÓ", pant2, T.p6 + 0.1)}
       {t >= T.p6 + 0.1 && t < cierre ? (
         <div style={{ left: 0, right: 0, top: 486, textAlign: "center", transform: `scale(${sp(t - T.p6 - 0.1, 1.12, 16, 0.5)}) rotate(-3deg)` }}>
-          <span style={{ position: "relative", display: "inline-block", padding: "10px 20px", borderRadius: 16, background: VERDE, color: "#fff", font: `800 32px ${DISP}`, boxShadow: "0 8px 0 #007a49" }}>Vendela a $4.950 ✓</span>
+          <span style={{ position: "relative", display: "inline-block", padding: "10px 20px", borderRadius: 16, background: VERDE, color: "#fff", font: `800 32px ${DISP}`, boxShadow: "0 8px 0 #007a49" }}>Vendela a $4.950: +$1.050</span>
         </div>
       ) : null}
     </>
