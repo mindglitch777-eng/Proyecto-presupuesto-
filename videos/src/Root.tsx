@@ -45,6 +45,7 @@ import { LaTorre as TorreTT15, durTT15 } from "./tt/LaTorre";
 import { ElProveedor, durTT16 } from "./tt/ElProveedor";
 import { SinEscribir, durTT17 } from "./tt/SinEscribir";
 import { LlegasAl20, durTT18 } from "./tt/LlegasAl20";
+import { KioscoVsKiosco, durTT19 } from "./tt/KioscoVsKiosco";
 import { MejorCliente, durTT07 } from "./tt/MejorCliente";
 import { Muestrario, DURACION_M, FPS_M } from "./muestrario/Muestrario";
 import { TrabajasParaPagar } from "./piloto/TrabajasParaPagar";
@@ -346,6 +347,15 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{ guion: "tt-06", gancho: 0, voz: null, palabras: null, ad: true }}
+    />
+    <Composition
+      id="Video-tt-19-KioscoVsKiosco"
+      component={KioscoVsKiosco}
+      durationInFrames={Math.round(durTT19() * FPS)}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ guion: "tt-19", gancho: 0, voz: null, palabras: null }}
     />
     <Composition
       id="Video-tt-18-LlegasAl20"
