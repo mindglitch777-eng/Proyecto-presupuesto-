@@ -197,6 +197,20 @@
   grande (franja arriba con "MONTOS DE EJEMPLO") + subtítulo; cartel final con "$12.900 por mes, para siempre · 14 días gratis".
 - FB-02 empieza con un formulario genérico dibujado ("Cargar venta", sin marca ni copia de ningún sistema real).
 
+## Tanda del 04/12: TT-17, TT-18 y TT-19 (2D, mensaje en positivo, voz Orus sin respaldo)
+- **TT-17 "Sin escribir un solo número"** (`Video-tt-17-SinEscribir`, `src/tt/SinEscribir.tsx`): historia en un celular con la app real
+  (demo `tt-17`: "Vendí 120 mil, le pagué 40 al proveedor y le fié 15 al Tano" → ganancia $24.000 y el Tano en Fiados con $15.000),
+  flashback en blanco y negro, burbuja de voz y renglones que se completan. Exporta `Celular` (con `demo`), `Golpe` y `Pildora`.
+- **TT-18 "¿Llegás al 20?"** (`Video-tt-18-LlegasAl20`, `src/tt/LlegasAl20.tsx`): tipografía cinética negro + amarillo, almanaque, barra
+  de plata que se vacía, tres agujeros y la app (demo `tt-18`: ganancia $24.000, te deben $39.700). Exporta `CierreTT` (cierre fijo de la tanda).
+- **TT-19 "Kiosco vs. kiosco, cap. 1: el fiado"** (`Video-tt-19-KioscoVsKiosco`, `src/tt/KioscoVsKiosco.tsx`): **plantilla isométrica**
+  `EscenaIso` (dos kioscos A y B en diagonal con `sobreA`/`sobreB`), `KioscoIso` y `Caja` (CSS 3D: las paredes cuelgan del techo con
+  `translateZ(h) rotateX(-90deg)`). Demo `tt-19`: te deben $96.000, Marta paga $32.000 → $64.000. Próximo capítulo: los vencidos.
+- Voces en `guiones/dialogos/tt-17|18|19.json` con `"respaldo": false`: si no hay cuota de Gemini, `voces_dialogo.py` frena y avisa.
+  Ojo: si una frase tiene un punto adentro, Gemini hace una pausa larga y la toma se puede cortar mal (pasó en TT-19): usar dos puntos o comas.
+- Las demos `tt-*` se graban como las `fb-*` (`app/scripts/grabar-v8.cjs`, toques de dedo y micrófono simulado); `tocar` lleva el botón al
+  centro si queda tapado por la barra de abajo.
+
 ## Guardado del MP4 en la rama (videos.yml)
 - **Varios videos por corrida**: lista `VIDEOS` (JSON con nombre, id y cuadros de control; `[]` = solo voces). Cada video se reparte en 10 máquinas
   (matriz video × parte) y `unir` verifica que las partes estén pegadas y completas antes de armar el MP4 (si una máquina falló, no sale un video cortado).
