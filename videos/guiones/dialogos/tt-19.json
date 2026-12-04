@@ -12,17 +12,17 @@
   {
    "id": "b1",
    "quien": "narrador",
-   "texto": "Dos kioscos. Mismo barrio, mismas ventas."
+   "texto": "Dos kioscos: mismo barrio, mismas ventas."
   },
   {
    "id": "b2",
    "quien": "narrador",
-   "texto": "A fin de mes uno tiene plata y el otro no. ¿Por qué?"
+   "texto": "A fin de mes uno tiene plata y el otro no: ¿por qué?"
   },
   {
    "id": "b3",
    "quien": "narrador",
-   "texto": "Los dos fían. Uno lo anota en un cuaderno. El otro sabe quién le debe y cuánto."
+   "texto": "Los dos fían: uno lo anota en un cuaderno, el otro sabe quién le debe y cuánto."
   },
   {
    "id": "b4",
@@ -37,7 +37,7 @@
   {
    "id": "b6",
    "quien": "narrador",
-   "texto": "Probalo siete días gratis. Link en la bio."
+   "texto": "Probalo siete días gratis: link en la bio."
   }
  ]
 }
