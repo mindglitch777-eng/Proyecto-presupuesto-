@@ -8,7 +8,9 @@ import { buscarRubros, rubroPorId } from "./rubros";
 
 /** Una línea de lo vendido: por plata ("250 mil de carne") o por cantidad ("10 cocas", "2 kilos de carne"). */
 export type ItemVenta = { rubro: string; rubroNombre: string; texto: string; monto: number | null; unidades: number | null; medida: string | null; producto: string | null };
-export type CierreEntendido = { ventas: number; tarjeta: number; gastos: { categoria: Categoria; monto: number }[]; productos: string[]; items: ItemVenta[] };
+/** Lo que se fió hoy ("le fié 15 al Tano"): va a Fiados a nombre de esa persona. `nombre` vacío = no se dijo a quién. */
+export type FiadoDicho = { nombre: string; monto: number };
+export type CierreEntendido = { ventas: number; tarjeta: number; gastos: { categoria: Categoria; monto: number }[]; productos: string[]; items: ItemVenta[]; fiados: FiadoDicho[] };
 
 const sinTildes = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
@@ -110,7 +112,28 @@ export function montos(tokens: string[]): Monto[] {
   return out;
 }
 
-type Tipo = Categoria | "ventas" | "tarjeta" | "efectivo";
+type Tipo = Categoria | "ventas" | "tarjeta" | "efectivo" | "fiado";
+
+// Fiado: "le fié 15 al Tano", "fiado 8 mil a Marta", "a doña Rosa le fié 5". No es un gasto: es una venta que se cobra después.
+const FIADO = /\b(fie|fiado|fiada|fiados|fiamos|fiaste|fiar|le fio|anote en el cuaderno|al cuaderno|en la libreta)\b/;
+const NO_NOMBRE = new Set(["la", "el", "los", "las", "un", "una", "que", "de", "del", "mi", "su", "cuenta", "cuaderno", "libreta", "proveedor", "fiado", "fiada", "credito", "senora", "senor"]);
+const TRATAMIENTO = new Set(["don", "dona", "seno", "tia", "tio"]);
+const mayus = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
+/** A quién se le fió: la palabra que sigue a "a" / "al" / "a la" (con "don"/"doña"), en la cláusula del monto. */
+function nombreFiado(trozo: string[]): string {
+  for (let i = 0; i < trozo.length; i++) {
+    if (!["a", "al", "para"].includes(trozo[i])) continue;
+    let j = i + 1;
+    if (["la", "el"].includes(trozo[j] ?? "")) j++;
+    const tr = TRATAMIENTO.has(trozo[j] ?? "") ? trozo[j] : null;
+    if (tr) j++;
+    const w = trozo[j];
+    if (!w || NO_NOMBRE.has(w) || esNumero(w) || MIL.has(w) || SEPARADORES.has(w) || w.length < 2) continue;
+    const nombre = mayus(w) + (trozo[j + 1] && /^[a-z]{3,}$/.test(trozo[j + 1]) && !CORTE.has(trozo[j + 1]) && !NO_NOMBRE.has(trozo[j + 1]) && !esNumero(trozo[j + 1]) && !FIN_DE_MONTO.has(trozo[j + 1]) && !MIL.has(trozo[j + 1]) && !/^(hoy|tambien|nomas|y)$/.test(trozo[j + 1]) ? " " + mayus(trozo[j + 1]) : "");
+    return tr ? `${tr === "dona" ? "Doña" : mayus(tr)} ${nombre}` : nombre;
+  }
+  return "";
+}
 
 // Palabras que dicen claramente qué es un monto. Orden = prioridad cuando aparecen varias en el mismo lado.
 const FUERTES: [RegExp, Tipo][] = [
@@ -219,6 +242,7 @@ export function entenderCierre(texto: string, productos: string[] = []): CierreE
 
   // Qué es cada monto: lo dicho antes manda; si antes no hay nada claro, lo que viene después.
   const articulos: (ReturnType<typeof articuloEn>)[] = [];
+  const nombres: string[] = [];
   const tipos: (Tipo | undefined)[] = ms.map((m, k) => {
     let a = m.desde - 1;
     const tope = k > 0 ? ms[k - 1].hasta : 0;
@@ -236,6 +260,7 @@ export function entenderCierre(texto: string, productos: string[] = []): CierreE
     const iDe = previo.lastIndexOf("de") >= 0 ? previo.lastIndexOf("de") : previo.lastIndexOf("en");
     const antesDe = !desdeDe && iDe >= 0 ? articuloEn(previo.slice(iDe + 1), productos, previo[iDe]) : null;
     articulos[k] = desdeDe ?? antesDe;
+    if (FIADO.test(clausula)) { nombres[k] = nombreFiado([...tokens.slice(a + 1, m.desde), "·", ...tokens.slice(m.hasta, b)]); return "fiado"; }
     if (FUERTES[0][0].test(clausula)) return "otros"; // lo que el dueño se llevó para él
     if (FUERTES[1][0].test(clausula)) return "efectivo";
     const deAntes = tipoDe(antes), deDespues = tipoDe(despues);
@@ -272,7 +297,7 @@ export function entenderCierre(texto: string, productos: string[] = []): CierreE
     }
   }
 
-  const r: CierreEntendido = { ventas: 0, tarjeta: 0, gastos: [], productos: productosMencionados(texto, productos), items: [...porUnidades] };
+  const r: CierreEntendido = { ventas: 0, tarjeta: 0, gastos: [], productos: productosMencionados(texto, productos), items: [...porUnidades], fiados: [] };
   let totales = 0, enArticulos = 0, efectivo = 0, hayVentas = false;
   ms.forEach((m, k) => {
     if (!usar[k]) return;
@@ -285,7 +310,11 @@ export function entenderCierre(texto: string, productos: string[] = []): CierreE
     if (tipo === "ventas") { if (art) enArticulos += m.valor; else totales += m.valor; hayVentas = true; }
     else if (tipo === "efectivo") { efectivo += m.valor; hayVentas = true; }
     else if (tipo === "tarjeta") r.tarjeta += m.valor;
-    else {
+    else if (tipo === "fiado") {
+      const f = r.fiados.find((x) => x.nombre === nombres[k]);
+      if (f) f.monto += m.valor;
+      else r.fiados.push({ nombre: nombres[k] ?? "", monto: m.valor });
+    } else {
       const g = r.gastos.find((x) => x.categoria === tipo);
       if (g) g.monto += m.valor;
       else r.gastos.push({ categoria: tipo, monto: m.valor });

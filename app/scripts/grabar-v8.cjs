@@ -71,8 +71,8 @@ async function tocar(page, loc) {
   await page.mouse.up();
 }
 /** Cierre por voz: toca el micrófono, "dice" la frase (cada palabra queda marcada w0, w1, …) y toca Listo. */
-async function cierrePorVoz(page, marca, frase) {
-  exigir(FRASES.includes(frase), "La frase no está exacta en tests/voz.json: " + frase);
+async function cierrePorVoz(page, marca, frase, deVozJson = true) {
+  if (deVozJson) exigir(FRASES.includes(frase), "La frase no está exacta en tests/voz.json: " + frase);
   await page.evaluate((f) => { window.__frase = f; window.__paso = 330; }, frase);
   await tocar(page, page.getByRole("button", { name: "Hablar" }));
   marca("mic");
@@ -357,6 +357,42 @@ const RECORRIDOS = {
     marca("fin");
   },
 
+
+  async "tt-17"(page, marca) {
+    await page.goto(BASE + "/app/cierre", { waitUntil: "networkidle" });
+    marca("cierre");
+    await page.waitForTimeout(1200);
+    await cierrePorVoz(page, marca, "Vendí 120 mil, le pagué 40 al proveedor y le fié 15 al Tano.", false);
+    marca("entendio");
+    const vals = (await page.locator("main input").evaluateAll((l) => l.map((x) => x.value))).join(" | ");
+    exigir(["Tano", "15.000", "120.000", "40.000"].every((v) => vals.includes(v)), "La app no entendió la frase del Tano: " + vals);
+    await page.waitForTimeout(1500);
+    await deslizar(page, 330, 12);
+    marca("gastos");
+    await page.waitForTimeout(1300);
+    await page.getByText("Fiaste hoy").scrollIntoViewIfNeeded();
+    await deslizar(page, 160, 8);
+    marca("fiados");
+    await page.waitForTimeout(1300);
+    await tocar(page, page.getByRole("button", { name: "Guardar cierre" }));
+    marca("guardar");
+    await page.getByText("Ganancia de hoy").waitFor();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    marca("resultado");
+    const r = await texto(page);
+    exigir(/Ganancia de hoy\s*\$24\.000/.test(r), "El cierre no dio $24.000:\n" + r.slice(0, 400));
+    await page.waitForTimeout(2200);
+    await deslizar(page, 260, 10);
+    marca("fiadoRes");
+    await page.waitForTimeout(1500);
+    await tocar(page, page.getByRole("link", { name: "Quedó anotado en Fiados" }));
+    await page.getByText("Te deben en total").waitFor();
+    await page.waitForLoadState("networkidle");
+    marca("lista");
+    exigir(/Tano[\s\S]*\$15\.000/.test(await texto(page)), "El Tano no aparece en Fiados con $15.000");
+    await page.waitForTimeout(2500);
+    marca("fin");
+  },
   async "fb-01"(page, marca) {
     await page.goto(BASE + "/app", { waitUntil: "networkidle" });
     marca("dia");
@@ -473,10 +509,10 @@ const RECORRIDOS = {
   fs.rmSync(SAL, { recursive: true, force: true });
   fs.mkdirSync(path.join(SAL, "cuadros"), { recursive: true });
   // FB: el campo de fecha en formato argentino (21/11/2026), como en un celular configurado en español
-  const b = await chromium.launch(DEMO.startsWith("fb-") ? { args: ["--lang=es-AR"], env: { ...process.env, LANG: "es_AR.UTF-8", LANGUAGE: "es_AR" } } : {});
+  const b = await chromium.launch(DEMO.startsWith("fb-") || DEMO.startsWith("tt-") ? { args: ["--lang=es-AR"], env: { ...process.env, LANG: "es_AR.UTF-8", LANGUAGE: "es_AR" } } : {});
   let t0 = 0;
   const marcas = {}, cortes = [];
-  const FB = DEMO.startsWith("fb-");
+  const FB = DEMO.startsWith("fb-") || DEMO.startsWith("tt-");
   // FB: pantalla de 360 × 616 (+ barra de estado de 24 px que pone el video) = 9:16 justo, a 1080 × 1848 px.
   const ctx = await b.newContext({ viewport: { width: 360, height: FB ? 616 : 780 }, deviceScaleFactor: 3, locale: "es-AR", hasTouch: false });
   await ctx.addCookies([{ name: "enclaro_prueba", value: "1", url: BASE }]);

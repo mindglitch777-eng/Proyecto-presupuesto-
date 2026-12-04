@@ -43,6 +43,8 @@ const cierreSchema = z
       )
       .max(60)
       .optional(),
+    // Lo que se fió hoy, dicho en el cierre: se anota en Fiados a nombre de cada persona (se crea si no estaba).
+    fiados: z.array(z.object({ nombre: z.string().trim().min(1, "Poné a quién le fiaste.").max(60), monto: plata.refine((v) => v > 0, "Revisá el monto del fiado.") })).max(20).optional(),
   })
   .refine((c) => c.tarjeta <= c.ventas, { message: "Lo que cobraste con tarjeta o QR no puede ser más que lo que vendiste." })
   .refine((c) => c.fecha <= hoyArgentina() && c.fecha >= sumarDias(hoyArgentina(), -60), { message: "Podés cargar o corregir cierres de los últimos 60 días." });
@@ -50,7 +52,19 @@ const cierreSchema = z
 export async function guardarCierre(datos: unknown): Promise<Resultado> {
   const v = cierreSchema.safeParse(datos);
   if (!v.success) return { ok: false, mensaje: primerError(v.error) };
-  return correr(async () => (await obtenerDatos()).guardarCierre(v.data));
+  const { fiados, ...cierre } = v.data;
+  return correr(async () => {
+    const datos = await obtenerDatos();
+    await datos.guardarCierre(cierre);
+    if (!fiados?.length) return;
+    const clientes = await datos.clientes();
+    const clave = (n: string) => n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    for (const f of fiados) {
+      const ya = clientes.find((c) => clave(c.nombre) === clave(f.nombre));
+      const clienteId = ya?.id ?? (await datos.guardarCliente({ nombre: f.nombre, telefono: null, diaCobro: null, nota: null }));
+      await datos.movimiento(clienteId, "fio", f.monto, cierre.fecha, "Del cierre del día");
+    }
+  });
 }
 
 const productoSchema = z

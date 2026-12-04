@@ -313,8 +313,14 @@ function semillaFb02(): Estado {
   return e;
 }
 const semillaFb03 = () => semillaVideoV8_04();
+/**
+ * TT-17 "Sin escribir un solo número" (ENCLARO_DEMO=tt-17): el kiosco del V8-01 sin cierre hoy. Se cierra por voz con
+ * "Vendí 120 mil, le pagué 40 al proveedor y le fié 15 al Tano": deja 35% ($42.000) − fijos del día $18.000 → ganancia $24.000;
+ * el Tano queda en Fiados con $15.000.
+ */
+const semillaTt17 = () => semillaVideoV8();
 
-const SEMILLAS: Record<string, () => Estado> = { "fb-01": semillaFb01, "fb-02": semillaFb02, "fb-03": semillaFb03, "v8-01": semillaVideoV8, "v8-02": semillaVideoV8_02, "v8-03": semillaVideoV8_03, "v8-04": semillaVideoV8_04, "v8-05": semillaVideoV8_05, "v8-06": semillaVideoV8_06, "v8-07": semillaVideoV8_07, "v8-08": semillaVideoV8_08, "v8-09": semillaVideoV8_09, "v8-10": semillaVideoV8_10, "v8-11": semillaVideoV8_11, "v8-12": semillaVideoV8_12, "v8-13": semillaVideoV8_11, "v8-14": semillaVideoV8_11, "v9-03": semillaVideoV9_03, p1: () => semillaPiloto("p1"), p2: () => semillaPiloto("p2"), p3: () => semillaPiloto("p3"), p5: semillaP5, "v9-04": semillaV9_04 };
+const SEMILLAS: Record<string, () => Estado> = { "tt-17": semillaTt17, "fb-01": semillaFb01, "fb-02": semillaFb02, "fb-03": semillaFb03, "v8-01": semillaVideoV8, "v8-02": semillaVideoV8_02, "v8-03": semillaVideoV8_03, "v8-04": semillaVideoV8_04, "v8-05": semillaVideoV8_05, "v8-06": semillaVideoV8_06, "v8-07": semillaVideoV8_07, "v8-08": semillaVideoV8_08, "v8-09": semillaVideoV8_09, "v8-10": semillaVideoV8_10, "v8-11": semillaVideoV8_11, "v8-12": semillaVideoV8_12, "v8-13": semillaVideoV8_11, "v8-14": semillaVideoV8_11, "v9-03": semillaVideoV9_03, p1: () => semillaPiloto("p1"), p2: () => semillaPiloto("p2"), p3: () => semillaPiloto("p3"), p5: semillaP5, "v9-04": semillaV9_04 };
 const semillaActual = () => (SEMILLAS[process.env.ENCLARO_DEMO ?? ""] ?? semilla)();
 
 const g = globalThis as unknown as { __enclaroMemoria?: Estado };

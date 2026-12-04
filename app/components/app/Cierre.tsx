@@ -20,6 +20,7 @@ const aDescontar = (i: ItemUI) => {
   const m = soloDigitos(i.monto);
   return m && i.precio ? Math.round(m / i.precio) : null;
 };
+type FiadoUI = { clave: string; nombre: string; monto: string };
 type ItemPrevio = { rubro: string; descripcion: string | null; monto: number | null; unidades: number | null; productoId: string | null; descontar: number | null };
 type Previo = { ventas: number; tarjeta: number; gastos: Gasto[]; productos: string[]; items?: ItemPrevio[] } | null;
 type Fase = "elegir" | "escuchando" | "escribir" | "confirmar" | "listo";
@@ -53,6 +54,7 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
     }),
   );
   const [itemsTocados, setItemsTocados] = useState(false);
+  const [fiados, setFiados] = useState<FiadoUI[]>([]);
   const [busca, setBusca] = useState("");
   const [hayVoz, setHayVoz] = useState(true);
   const rec = useRef<Reconocedor | null>(null);
@@ -65,7 +67,7 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
 
   function aplicar(frase: string, origen: "voz" | "manual") {
     const r = entenderCierre(frase, p.productos.map((x) => x.nombre));
-    if (!r.ventas && !r.gastos.length && !r.items.length) {
+    if (!r.ventas && !r.gastos.length && !r.items.length && !r.fiados.length) {
       setError(`No encontré montos en lo que dijiste${frase.trim() ? ` (escuché: «${frase.trim().slice(0, 160)}»)` : ""}. Probá de nuevo, por ejemplo: «vendí ciento veinte mil, le pagué sesenta mil al proveedor».`);
       setFase(origen === "voz" && hayVoz ? "elegir" : "escribir");
       return;
@@ -78,6 +80,7 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
     });
     setItems(nuevos);
     setItemsTocados(true);
+    setFiados(r.fiados.map((f, k) => ({ clave: `f${Date.now()}-${k}`, nombre: f.nombre, monto: conPuntos(String(f.monto)) })));
     // "10 cocas y 5 alfajores" sin decir la plata: se calcula con los precios cargados.
     const estimado = r.ventas ? 0 : nuevos.reduce((s, i) => s + (i.unidades && i.precio ? i.unidades * i.precio : 0), 0);
     const ventasFinal = r.ventas || estimado;
@@ -148,6 +151,8 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
     setError(null);
     if (!nVentas) return setError("Poné cuánto vendiste.");
     if (nTarjeta > nVentas) return setError("Lo que cobraste con tarjeta o QR no puede ser más que lo que vendiste.");
+    const listaFiados = fiados.map((f) => ({ nombre: f.nombre.trim(), monto: soloDigitos(f.monto) })).filter((f) => f.monto > 0);
+    if (listaFiados.some((f) => !f.nombre)) return setError("Poné a quién le fiaste.");
     if (enCurso.current) return;
     enCurso.current = true;
     setOcupado(true);
@@ -155,7 +160,7 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
       const lineas = itemsTocados
         ? items.map((i) => ({ rubro: i.rubro, descripcion: i.texto.slice(0, 120), monto: soloDigitos(i.monto) || null, unidades: i.unidades, productoId: i.productoId, descontar: aDescontar(i) }))
         : undefined;
-      const r = await p.guardar({ fecha: p.fecha, ventas: nVentas, tarjeta: nTarjeta, gastos: listaGastos, productos: movidos, fuente, items: lineas });
+      const r = await p.guardar({ fecha: p.fecha, ventas: nVentas, tarjeta: nTarjeta, gastos: listaGastos, productos: movidos, fuente, items: lineas, fiados: listaFiados.length ? listaFiados : undefined });
       if (r.ok) setFase("listo");
       else setError(r.mensaje);
     } catch {
@@ -181,6 +186,15 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
           <div className="h-3 overflow-hidden rounded-full bg-white/15"><div className={`h-full rounded-full ${resultado.pasaste ? "bg-ambar" : "bg-salvia"}`} style={{ width: `${Math.max(4, resultado.progreso * 100)}%` }} /></div>
           <p className="text-[15px] font-semibold">{resultado.pasaste ? `Pasaste tu número del día (${pesos(resultado.vender)}).` : `Te faltaron ${pesos(resultado.vender - nVentas)} de ventas para tu número del día.`}</p>
         </div>
+        {fiados.some((f) => soloDigitos(f.monto) > 0) ? (
+          <div className="flex flex-col gap-2 rounded-[20px] border border-linea bg-white p-5">
+            <p className="font-display text-[18px] font-bold">Fiaste hoy</p>
+            {fiados.filter((f) => soloDigitos(f.monto) > 0).map((f) => (
+              <div key={f.clave} className="flex items-center justify-between text-[15px]"><span>{f.nombre.trim()}</span><strong>{pesos(soloDigitos(f.monto))}</strong></div>
+            ))}
+            <a href="/app/fiados" className="text-[14px] font-semibold text-hoja underline">Quedó anotado en Fiados</a>
+          </div>
+        ) : null}
         {items.some((i) => soloDigitos(i.monto) || i.unidades) ? (
           <div className="flex flex-col gap-2 rounded-[20px] border border-linea bg-white p-5">
             <p className="font-display text-[18px] font-bold">Lo que más vendiste</p>
@@ -278,6 +292,30 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
               {CATEGORIAS.map((c) => <Plata key={c.id} etiqueta={c.nombre} valor={gastos[c.id] ?? ""} onChange={(v) => setGastos((g) => ({ ...g, [c.id]: v }))} id={`gasto-${c.id}`} />)}
             </div>
           </fieldset>
+          {fiados.length ? (
+            <fieldset className="flex min-w-0 flex-col gap-3">
+              <legend className="mb-1 font-display text-[18px] font-bold">Fiaste hoy</legend>
+              <ul className="flex flex-col gap-2">
+                {fiados.map((f) => (
+                  <li key={f.clave} className="flex min-w-0 items-center gap-2 rounded-2xl border border-linea bg-white py-2 pr-1 pl-3">
+                    <label className="min-w-0 flex-1">
+                      <span className="sr-only">A quién le fiaste</span>
+                      <input value={f.nombre} placeholder="¿A quién?" maxLength={60} onChange={(e) => setFiados((l) => l.map((x) => (x.clave === f.clave ? { ...x, nombre: e.target.value } : x)))} className="min-h-[44px] w-full rounded-xl border border-linea2 bg-white px-3 text-[16px] font-semibold" />
+                    </label>
+                    <label className="w-[104px] flex-none">
+                      <span className="sr-only">Cuánto le fiaste a {f.nombre || "esa persona"}</span>
+                      <span className="relative block">
+                        <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[15px] font-semibold text-g3">$</span>
+                        <input inputMode="numeric" value={f.monto} onChange={(e) => { const v = conPuntos(e.target.value); setFiados((l) => l.map((x) => (x.clave === f.clave ? { ...x, monto: v } : x))); }} className="min-h-[44px] w-full rounded-xl border border-linea2 bg-white pr-2 pl-7 text-[16px] font-semibold" />
+                      </span>
+                    </label>
+                    <button type="button" onClick={() => setFiados((l) => l.filter((x) => x.clave !== f.clave))} aria-label={`Sacar el fiado de ${f.nombre || "esa persona"}`} className="flex size-[44px] flex-none cursor-pointer items-center justify-center rounded-xl text-g2 hover:bg-suave">✕</button>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[13px] text-g2">Al guardar, queda anotado en Fiados. No es un gasto: es plata que te tienen que devolver.</p>
+            </fieldset>
+          ) : null}
           {p.productos.length ? (
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-1 font-display text-[18px] font-bold">¿Qué se movió hoy?</legend>

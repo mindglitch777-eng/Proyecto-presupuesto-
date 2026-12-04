@@ -149,6 +149,10 @@ def main():
                 tr = cortar_por_palabras(pcm, frases)
             if tr:
                 cortes = [recortar(pcm[max(0, int(a * SR)): int(b * SR)], aire) for a, b in tr]
+        if cortes is None and voz.get("respaldo") is False:
+            # Decisión del dueño (04/12/2026): en estos videos no se usa la voz de respaldo; si no hay cuota, se avisa y se frena.
+            print(f"SIN CUOTA DE GEMINI para {quien} ({d['id']}): no se usa voz de respaldo. Probá de nuevo mañana.")
+            sys.exit(1)
         if cortes is None:
             resp = voz.get("respaldo", "es-AR-TomasNeural")
             print(f"{quien}: uso la voz de respaldo {resp} (el próximo render vuelve a probar con Gemini)")
