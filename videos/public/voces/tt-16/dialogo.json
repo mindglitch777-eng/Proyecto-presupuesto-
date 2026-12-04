@@ -1,42 +1,42 @@
 {
  "firmas": {
-  "narrador": "respaldo"
+  "narrador": "cb9daad2fed33238"
  },
  "frases": {
   "p1": {
    "quien": "narrador",
-   "texto": "Kiosquero: el proveedor te aumentó, y no te enteraste.",
-   "dur": 3.0
+   "texto": "Kiosquero: ganá más de mil pesos extra en cada yerba que vendés.",
+   "dur": 4.18
   },
   "p2": {
    "quien": "narrador",
-   "texto": "La yerba ahora te cuesta cuatro mil trescientos. Y vos la seguís vendiendo a tres mil novecientos.",
-   "dur": 5.08
+   "texto": "Tu proveedor aumentó, y la seguís vendiendo a tres mil novecientos. Hoy la vendés perdiendo.",
+   "dur": 4.52
   },
   "p3": {
    "quien": "narrador",
-   "texto": "Cada vez que vendés una, le regalás cuatrocientos pesos al cliente.",
-   "dur": 3.56
+   "texto": "Ponela al precio justo y cada yerba te deja mil cincuenta más. Si vendés treinta por mes, son treinta y un mil quinientos.",
+   "dur": 6.56
   },
   "p4": {
    "quien": "narrador",
    "texto": "Ahora mirá.",
-   "dur": 0.6
+   "dur": 0.54
   },
   "p5": {
    "quien": "narrador",
    "texto": "Le sacás una foto a la factura, y En Claro te marca qué aumentó.",
-   "dur": 3.38
+   "dur": 3.46
   },
   "p6": {
    "quien": "narrador",
-   "texto": "Y te dice a cuánto venderlo. Volvés a ganar.",
-   "dur": 2.44
+   "texto": "Y te dice a cuánto venderlo. Más plata, todos los días.",
+   "dur": 2.96
   },
   "p7": {
    "quien": "narrador",
    "texto": "Probala siete días gratis. Comentá KIOSCO y te la paso.",
-   "dur": 3.32
+   "dur": 3.22
   }
  }
 }

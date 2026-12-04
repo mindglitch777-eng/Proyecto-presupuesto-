@@ -1,0 +1,38 @@
+{
+ "firmas": {
+  "narrador": "7f8d22d844a58ab0",
+  "kiosquero": "a78ab12978269a96"
+ },
+ "frases": {
+  "n1": {
+   "quien": "narrador",
+   "texto": "Este kiosquero cerró la caja sin escribir un solo número.",
+   "dur": 3.66
+  },
+  "n2": {
+   "quien": "narrador",
+   "texto": "Antes: cuaderno, calculadora y media hora de cuentas cada noche.",
+   "dur": 4.42
+  },
+  "n3": {
+   "quien": "narrador",
+   "texto": "Treinta segundos. Ganancia del día, fiados y stock, todo solo.",
+   "dur": 4.08
+  },
+  "n4": {
+   "quien": "narrador",
+   "texto": "¿Cuántas horas te ahorrás en un mes? ¿Y cuánta plata dejás de perder por no saber?",
+   "dur": 4.1
+  },
+  "n5": {
+   "quien": "narrador",
+   "texto": "Probalo siete días gratis. Link en la bio.",
+   "dur": 2.42
+  },
+  "k1": {
+   "quien": "kiosquero",
+   "texto": "Vendí ciento veinte mil, le pagué cuarenta al proveedor y le fié quince al Tano.",
+   "dur": 5.24
+  }
+ }
+}
