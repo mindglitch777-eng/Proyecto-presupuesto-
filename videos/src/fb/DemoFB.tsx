@@ -20,7 +20,7 @@ type Marcas = Record<string, number>;
 const S = (x: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...x });
 
 /** Segundo de la grabación que se ve en el segundo `v` del video. */
-function aGrabacion(v: number, anclas: Ancla[], fin: number) {
+export function aGrabacion(v: number, anclas: Ancla[], fin: number) {
   const a = [...anclas].sort((x, y) => x[0] - y[0]);
   if (v <= a[0][0]) return a[0][1];
   for (let i = 0; i < a.length - 1; i++) {
@@ -35,7 +35,7 @@ function aGrabacion(v: number, anclas: Ancla[], fin: number) {
   return Math.min(fin, ru + (v - vu));
 }
 /** Segundo del video en que la grabación pasa por `r` (para que suene el toque justo cuando se ve). */
-function aVideoDe(r: number, anclas: Ancla[]) {
+export function aVideoDe(r: number, anclas: Ancla[]) {
   const a = [...anclas].sort((x, y) => x[0] - y[0]);
   for (let i = 0; i < a.length - 1; i++) {
     const [v0, r0] = a[i], [v1, r1] = a[i + 1];
