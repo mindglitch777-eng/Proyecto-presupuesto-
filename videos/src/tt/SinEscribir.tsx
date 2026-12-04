@@ -36,7 +36,7 @@ const FRASE = "Vendí 120 mil, le pagué 40 al proveedor y le fié 15 al Tano.";
 
 // ---------- piezas ----------
 /** Celular con la grabación real de la app (1080 × 1848 + barra de estado). `r` = segundo de la grabación. */
-const Celular: React.FC<{ r: number; w?: number; gris?: number }> = ({ r, w = 236, gris = 0 }) => {
+export const Celular: React.FC<{ r: number; w?: number; gris?: number; demo?: string }> = ({ r, w = 236, gris = 0, demo = "tt-17" }) => {
   const sw = w, sh = (w * 616) / 360, barra = (w * 24) / 360;
   return (
     <div style={S({ left: -sw / 2 - 9, top: -(sh + barra) / 2 - 9, width: sw + 18, height: sh + barra + 18, borderRadius: 30, background: "#0b0b0f", boxShadow: "0 30px 60px #0009, inset 0 0 0 2px #2a2a33", filter: gris ? `grayscale(${gris})` : undefined })}>
@@ -46,7 +46,7 @@ const Celular: React.FC<{ r: number; w?: number; gris?: number }> = ({ r, w = 23
         </div>
         <div style={S({ left: 0, top: barra, width: sw, height: sh })}>
           <Freeze frame={Math.max(0, Math.round(r * 30))}>
-            <OffthreadVideo src={staticFile("tomas/tt-17/app.mp4")} muted style={{ position: "absolute", left: 0, top: 0, width: sw, height: sh }} />
+            <OffthreadVideo src={staticFile(`tomas/${demo}/app.mp4`)} muted style={{ position: "absolute", left: 0, top: 0, width: sw, height: sh }} />
           </Freeze>
         </div>
       </div>
@@ -56,7 +56,7 @@ const Celular: React.FC<{ r: number; w?: number; gris?: number }> = ({ r, w = 23
 };
 
 /** Texto que cae de golpe (escala + desenfoque + rebote). */
-const Golpe: React.FC<{ t: number; a: number; children: React.ReactNode; top: number; size?: number; color?: string; fondo?: string; rot?: number; hasta?: number }> = ({ t, a, children, top, size = 40, color = BLANCO, fondo, rot = 0, hasta = 999 }) => {
+export const Golpe: React.FC<{ t: number; a: number; children: React.ReactNode; top: number; size?: number; color?: string; fondo?: string; rot?: number; hasta?: number }> = ({ t, a, children, top, size = 40, color = BLANCO, fondo, rot = 0, hasta = 999 }) => {
   const d = t - a;
   if (d < 0 || t > hasta) return null;
   const s = d < 0.1 ? 2.2 - d * 12 : 1 + Math.exp(-10 * (d - 0.1)) * Math.sin((d - 0.1) * 40) * 0.06;
@@ -69,7 +69,7 @@ const Golpe: React.FC<{ t: number; a: number; children: React.ReactNode; top: nu
 };
 
 /** Píldora de renglón ("VENDISTE $120.000") que entra de costado. */
-const Pildora: React.FC<{ t: number; a: number; hasta: number; top: number; etiqueta: string; monto: string; color: string; tinta?: string }> = ({ t, a, hasta, top, etiqueta, monto, color, tinta = "#0b0b0f" }) => {
+export const Pildora: React.FC<{ t: number; a: number; hasta: number; top: number; etiqueta: string; monto: string; color: string; tinta?: string }> = ({ t, a, hasta, top, etiqueta, monto, color, tinta = "#0b0b0f" }) => {
   if (t < a || t > hasta) return null;
   const k = sp(t - a, 1.06, 18, 0.6);
   return (
