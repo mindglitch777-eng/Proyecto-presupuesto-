@@ -1,37 +1,37 @@
 {
  "firmas": {
-  "narrador": "7ec0da736b175a8c"
+  "narrador": "87dae38c02c7792f"
  },
  "frases": {
   "b1": {
    "quien": "narrador",
-   "texto": "Dos kioscos. Mismo barrio, mismas ventas.",
-   "dur": 3.06
+   "texto": "Dos kioscos: mismo barrio, mismas ventas.",
+   "dur": 3.26
   },
   "b2": {
    "quien": "narrador",
-   "texto": "A fin de mes uno tiene plata y el otro no. ¿Por qué?",
-   "dur": 3.0
+   "texto": "A fin de mes uno tiene plata y el otro no: ¿por qué?",
+   "dur": 3.38
   },
   "b3": {
    "quien": "narrador",
-   "texto": "Los dos fían. Uno lo anota en un cuaderno. El otro sabe quién le debe y cuánto.",
-   "dur": 0.82
+   "texto": "Los dos fían: uno lo anota en un cuaderno, el otro sabe quién le debe y cuánto.",
+   "dur": 5.06
   },
   "b4": {
    "quien": "narrador",
    "texto": "Si fiás cinco mil pesos por día y no cobrás la mitad, a fin de mes son setenta y cinco mil que no volvieron.",
-   "dur": 3.92
+   "dur": 6.84
   },
   "b5": {
    "quien": "narrador",
    "texto": "¿Cuál de los dos sos vos? Comentá A o B.",
-   "dur": 5.8
+   "dur": 2.82
   },
   "b6": {
    "quien": "narrador",
-   "texto": "Probalo siete días gratis. Link en la bio.",
-   "dur": 2.48
+   "texto": "Probalo siete días gratis: link en la bio.",
+   "dur": 2.78
   }
  }
 }
