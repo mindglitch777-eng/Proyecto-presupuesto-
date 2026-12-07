@@ -159,6 +159,7 @@ def main():
             print(f"{quien}: Gemini no respondió ({e}).")
         if pcm is not None:
             tr = tramos_con_voz(pcm)
+            print(f"{quien}: la toma dura {len(pcm) / SR:.2f} s; tramos de voz: {[[round(a, 2), round(b, 2)] for a, b in tramos_con_voz(pcm, min_sil=0.08)]}")
             while len(tr) > len(frases):  # sobran pedazos: juntar los dos más cercanos
                 j = min(range(len(tr) - 1), key=lambda k: tr[k + 1][0] - tr[k][1])
                 tr[j] = [tr[j][0], tr[j + 1][1]]
@@ -185,6 +186,7 @@ def main():
             meta["frases"][f["id"]] = {"quien": quien, "texto": f["texto"], "dur": round(len(c) / SR, 3)}
             print(f"  {f['id']}: {len(c) / SR:.2f} s · {f['texto']}")
         meta["firmas"][quien] = firma_final
+        meta_ruta.write_text(json.dumps(meta, ensure_ascii=False, indent=1))  # lo que ya salió bien no se vuelve a pedir
     meta_ruta.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
 
 

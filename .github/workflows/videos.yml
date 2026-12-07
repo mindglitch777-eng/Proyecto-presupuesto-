@@ -87,7 +87,7 @@ jobs:
           # diálogos de varios personajes en frases cortas (POV): una toma por personaje
           for f in guiones/dialogos/*.json; do python scripts/voces_dialogo.py "$f"; done
       - name: Guardar la voz en el repositorio
-        if: steps.cambios.outputs.voz == 'si'
+        if: always() && steps.cambios.outputs.voz == 'si'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
