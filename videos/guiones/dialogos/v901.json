@@ -1,0 +1,98 @@
+{
+ "id": "v901",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "narrador": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "h0a",
+   "quien": "narrador",
+   "texto": "Este kiosquero vendió ciento veinte mil pesos hoy."
+  },
+  {
+   "id": "h0b",
+   "quien": "narrador",
+   "texto": "Mirá cuánto le quedó de verdad."
+  },
+  {
+   "id": "p1",
+   "quien": "narrador",
+   "texto": "Antes de ver el número, comentá cuánto creés que le quedó."
+  },
+  {
+   "id": "p2",
+   "quien": "narrador",
+   "texto": "Con doce por ciento de margen, de los ciento veinte mil, catorce mil cuatrocientos son ganancia."
+  },
+  {
+   "id": "p3a",
+   "quien": "narrador",
+   "texto": "Le fió cinco mil al vecino."
+  },
+  {
+   "id": "p3b",
+   "quien": "narrador",
+   "texto": "Se le vencieron dos mil en el estante."
+  },
+  {
+   "id": "p4a",
+   "quien": "narrador",
+   "texto": "Le quedaron siete mil cuatrocientos."
+  },
+  {
+   "id": "p4b",
+   "quien": "narrador",
+   "texto": "De ciento veinte mil."
+  },
+  {
+   "id": "p5a",
+   "quien": "narrador",
+   "texto": "¿Y si cobrara ese fiado?"
+  },
+  {
+   "id": "p5b",
+   "quien": "narrador",
+   "texto": "Ya serían doce mil cuatrocientos."
+  },
+  {
+   "id": "p5c",
+   "quien": "narrador",
+   "texto": "En Claro te lo muestra cada noche: lo cerrás hablando treinta segundos."
+  },
+  {
+   "id": "c1",
+   "quien": "narrador",
+   "texto": "Probalo siete días gratis."
+  },
+  {
+   "id": "c2",
+   "quien": "narrador",
+   "texto": "Link en la bio."
+  },
+  {
+   "id": "ha",
+   "quien": "narrador",
+   "texto": "De ciento veinte mil que vendió este kiosco, solo siete mil cuatrocientos fueron suyos."
+  },
+  {
+   "id": "hb1",
+   "quien": "narrador",
+   "texto": "¿Cuánto gana un kiosco?"
+  },
+  {
+   "id": "hb2",
+   "quien": "narrador",
+   "texto": "Todos preguntan lo que vende."
+  },
+  {
+   "id": "hb3",
+   "quien": "narrador",
+   "texto": "La pregunta es otra."
+  }
+ ]
+}

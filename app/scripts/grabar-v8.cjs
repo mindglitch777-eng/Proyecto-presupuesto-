@@ -397,6 +397,36 @@ const RECORRIDOS = {
     marca("fin");
   },
 
+
+  async v901(page, marca) {
+    await page.goto(BASE + "/app/cierre", { waitUntil: "networkidle" });
+    marca("cierre");
+    await page.waitForTimeout(1000);
+    await cierrePorVoz(page, marca, "Vendí 120 mil, le fié 5 mil al vecino y se me vencieron 2 mil.", false);
+    marca("entendio");
+    await page.waitForTimeout(1300);
+    await tocar(page, page.getByRole("button", { name: "Guardar cierre" }));
+    marca("guardar");
+    await page.getByText("Ganancia de hoy").waitFor();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    marca("resultado");
+    const r = await texto(page);
+    exigir(/Ganancia de hoy\s*\$12\.400/.test(r), "El cierre no dio $12.400:\n" + r.slice(0, 400));
+    await page.waitForTimeout(2200);
+    await tocar(page, page.getByRole("link", { name: "Quedó anotado en Fiados" }));
+    await page.getByText("Te deben en total").waitFor();
+    await page.waitForLoadState("networkidle");
+    marca("fiados");
+    exigir(/Vecino[\s\S]*\$5\.000/.test(await texto(page)), "El Vecino no aparece en Fiados con $5.000");
+    await page.waitForTimeout(800);
+    const vecino = page.locator("main li, main button", { hasText: "Vecino" }).first();
+    await vecino.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy({ top: 120, behavior: "smooth" }));
+    await page.waitForTimeout(700);
+    marca("vecino");
+    await page.waitForTimeout(2500);
+    marca("fin");
+  },
   async "tt-18"(page, marca) {
     await page.goto(BASE + "/app/cierre", { waitUntil: "networkidle" });
     marca("cierre");
@@ -561,10 +591,10 @@ const RECORRIDOS = {
   fs.rmSync(SAL, { recursive: true, force: true });
   fs.mkdirSync(path.join(SAL, "cuadros"), { recursive: true });
   // FB: el campo de fecha en formato argentino (21/11/2026), como en un celular configurado en español
-  const b = await chromium.launch(DEMO.startsWith("fb-") || DEMO.startsWith("tt-") ? { args: ["--lang=es-AR"], env: { ...process.env, LANG: "es_AR.UTF-8", LANGUAGE: "es_AR" } } : {});
+  const b = await chromium.launch(DEMO.startsWith("fb-") || DEMO.startsWith("tt-") || DEMO.startsWith("v9") ? { args: ["--lang=es-AR"], env: { ...process.env, LANG: "es_AR.UTF-8", LANGUAGE: "es_AR" } } : {});
   let t0 = 0;
   const marcas = {}, cortes = [];
-  const FB = DEMO.startsWith("fb-") || DEMO.startsWith("tt-");
+  const FB = DEMO.startsWith("fb-") || DEMO.startsWith("tt-") || DEMO.startsWith("v9");
   // FB: pantalla de 360 × 616 (+ barra de estado de 24 px que pone el video) = 9:16 justo, a 1080 × 1848 px.
   const ctx = await b.newContext({ viewport: { width: 360, height: FB ? 616 : 780 }, deviceScaleFactor: 3, locale: "es-AR", hasTouch: false });
   await ctx.addCookies([{ name: "enclaro_prueba", value: "1", url: BASE }]);
