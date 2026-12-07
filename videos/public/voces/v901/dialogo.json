@@ -1,0 +1,37 @@
+{
+ "firmas": {
+  "ganchos": "104806aeba65ca7a"
+ },
+ "frases": {
+  "h0a": {
+   "quien": "ganchos",
+   "texto": "Este kiosquero vendió ciento veinte mil pesos hoy.",
+   "dur": 3.0
+  },
+  "h0b": {
+   "quien": "ganchos",
+   "texto": "Mirá cuánto le quedó de verdad.",
+   "dur": 1.32
+  },
+  "ha": {
+   "quien": "ganchos",
+   "texto": "De ciento veinte mil que vendió este kiosco, solo siete mil cuatrocientos fueron suyos.",
+   "dur": 4.52
+  },
+  "hb1": {
+   "quien": "ganchos",
+   "texto": "¿Cuánto gana un kiosco?",
+   "dur": 1.0
+  },
+  "hb2": {
+   "quien": "ganchos",
+   "texto": "Todos preguntan lo que vende.",
+   "dur": 1.22
+  },
+  "hb3": {
+   "quien": "ganchos",
+   "texto": "La pregunta es otra.",
+   "dur": 1.4
+  }
+ }
+}
