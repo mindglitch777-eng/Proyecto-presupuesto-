@@ -150,8 +150,11 @@ def main():
             if tr:
                 cortes = [recortar(pcm[max(0, int(a * SR)): int(b * SR)], aire) for a, b in tr]
         if cortes is None and voz.get("respaldo") is False:
-            # Decisión del dueño (04/12/2026): en estos videos no se usa la voz de respaldo; si no hay cuota, se avisa y se frena.
-            print(f"SIN CUOTA DE GEMINI para {quien} ({d['id']}): no se usa voz de respaldo. Probá de nuevo mañana.")
+            # Decisión del dueño (04/12/2026): en estos videos no se usa la voz de respaldo: se avisa y se frena.
+            if pcm is None:
+                print(f"SIN CUOTA DE GEMINI (o Gemini no respondió) para {quien} ({d['id']}): no se usa voz de respaldo. Probá de nuevo mañana.")
+            else:
+                print(f"La toma de {quien} ({d['id']}) llegó pero no se pudo cortar en sus {len(frases)} frases: partí las frases en más personajes (tomas más cortas).")
             sys.exit(1)
         if cortes is None:
             resp = voz.get("respaldo", "es-AR-TomasNeural")
