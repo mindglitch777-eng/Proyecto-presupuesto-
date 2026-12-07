@@ -46,6 +46,7 @@ import { ElProveedor, durTT16 } from "./tt/ElProveedor";
 import { SinEscribir, durTT17 } from "./tt/SinEscribir";
 import { LlegasAl20, durTT18 } from "./tt/LlegasAl20";
 import { KioscoVsKiosco, durTT19 } from "./tt/KioscoVsKiosco";
+import { V901Principal, V901GanchoA, V901GanchoB, durV901 } from "./v9/V901";
 import { MejorCliente, durTT07 } from "./tt/MejorCliente";
 import { Muestrario, DURACION_M, FPS_M } from "./muestrario/Muestrario";
 import { TrabajasParaPagar } from "./piloto/TrabajasParaPagar";
@@ -347,6 +348,33 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{ guion: "tt-06", gancho: 0, voz: null, palabras: null, ad: true }}
+    />
+    <Composition
+      id="Video-V9-01"
+      component={V901Principal}
+      durationInFrames={Math.round(durV901(0) * FPS)}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ guion: "v901", gancho: 0, voz: null, palabras: null }}
+    />
+    <Composition
+      id="Video-V9-01-GanchoA"
+      component={V901GanchoA}
+      durationInFrames={Math.round(durV901(1) * FPS)}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ guion: "v901", gancho: 1, voz: null, palabras: null }}
+    />
+    <Composition
+      id="Video-V9-01-GanchoB"
+      component={V901GanchoB}
+      durationInFrames={Math.round(durV901(2) * FPS)}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ guion: "v901", gancho: 2, voz: null, palabras: null }}
     />
     <Composition
       id="Video-tt-19-KioscoVsKiosco"

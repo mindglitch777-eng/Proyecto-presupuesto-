@@ -79,6 +79,25 @@ def cortar_por_palabras(pcm, frases):
     return [[limites[k], limites[k + 1]] for k in range(len(frases))]
 
 
+def cortar_por_huecos(pcm, frases):
+    """Último intento sin gastar cuota: la voz casi no hizo pausas entre frases. Se buscan los huecos más chicos (desde 80 ms),
+    se quedan los N−1 más largos como cortes y se verifica que cada pedazo dure lo razonable para sus palabras."""
+    tr = tramos_con_voz(pcm, min_sil=0.08)
+    if len(tr) < len(frases):
+        return None
+    while len(tr) > len(frases):
+        j = min(range(len(tr) - 1), key=lambda k: tr[k + 1][0] - tr[k][1])
+        tr[j] = [tr[j][0], tr[j + 1][1]]
+        del tr[j + 1]
+    pal = [len(f["texto"].split()) for f in frases]
+    ritmo = sum(b - a for a, b in tr) / sum(pal)
+    for (a, b), n in zip(tr, pal):
+        if not (0.45 * n * ritmo <= b - a <= 2.2 * n * ritmo):
+            print(f"  corte por huecos descartado: un pedazo de {b - a:.2f} s para {n} palabras")
+            return None
+    return tr
+
+
 def voz_respaldo(texto, nombre):
     """Una frase con edge-tts (gratis, sin cuota), devuelta como PCM a 24 kHz."""
     import edge_tts
@@ -146,7 +165,7 @@ def main():
                 del tr[j + 1]
             if len(tr) != len(frases):
                 print(f"{quien}: la toma salió con {len(tr)} pedazos para {len(frases)} frases; corto por las palabras (whisper)")
-                tr = cortar_por_palabras(pcm, frases)
+                tr = cortar_por_palabras(pcm, frases) or cortar_por_huecos(pcm, frases)
             if tr:
                 cortes = [recortar(pcm[max(0, int(a * SR)): int(b * SR)], aire) for a, b in tr]
         if cortes is None and voz.get("respaldo") is False:
