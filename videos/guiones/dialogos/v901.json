@@ -7,7 +7,12 @@
    "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
    "respaldo": false
   },
-  "medio": {
+  "medio1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "medio2": {
    "nombre": "Orus",
    "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
    "respaldo": false
@@ -31,32 +36,32 @@
   },
   {
    "id": "p1",
-   "quien": "medio",
+   "quien": "medio1",
    "texto": "Antes de ver el número, comentá cuánto creés que le quedó."
   },
   {
    "id": "p2",
-   "quien": "medio",
+   "quien": "medio1",
    "texto": "Con doce por ciento de margen, de los ciento veinte mil, catorce mil cuatrocientos son ganancia."
   },
   {
    "id": "p3a",
-   "quien": "medio",
+   "quien": "medio1",
    "texto": "Le fió cinco mil al vecino."
   },
   {
    "id": "p3b",
-   "quien": "medio",
+   "quien": "medio2",
    "texto": "Se le vencieron dos mil en el estante."
   },
   {
    "id": "p4a",
-   "quien": "medio",
+   "quien": "medio2",
    "texto": "Le quedaron siete mil cuatrocientos."
   },
   {
    "id": "p4b",
-   "quien": "medio",
+   "quien": "medio2",
    "texto": "De ciento veinte mil."
   },
   {
