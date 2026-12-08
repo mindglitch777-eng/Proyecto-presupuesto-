@@ -6,7 +6,8 @@
   "s_v4": "4b258103f7410f32",
   "s_v5": "c76ae7bec82905e1",
   "s_v7": "321a9c42b8e802a8",
-  "s_v8": "b45e63dca4f69fb0"
+  "s_v8": "b45e63dca4f69fb0",
+  "s_v6": "de9d14f566584a4b"
  },
  "frases": {
   "v1": {
@@ -43,6 +44,11 @@
    "quien": "s_v8",
    "texto": "Probalo siete días gratis. Link en la bio.",
    "dur": 3.4
+  },
+  "v6": {
+   "quien": "s_v6",
+   "texto": "En Claro te lo muestra cada noche, cerrando la caja hablando.",
+   "dur": 4.58
   }
  }
 }
