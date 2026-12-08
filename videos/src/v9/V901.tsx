@@ -28,11 +28,15 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const pesos = (n: number) => "$" + Math.round(n).toLocaleString("es-AR");
 
 /** Número gigante (el protagonista). `tiembla` en px. */
-const Numero: React.FC<{ valor: number; top: number; size?: number; color?: string; tiembla?: number; t: number; escala?: number; blur?: number }> = ({ valor, top, size = 96, color = BLANCO, tiembla = 0, t, escala = 1, blur = 0 }) => (
+const Numero: React.FC<{ valor: number; top: number; size?: number; color?: string; tiembla?: number; t: number; escala?: number; blur?: number }> = ({ valor, top, size: pedido = 96, color = BLANCO, tiembla = 0, t, escala = 1, blur = 0 }) => {
+  // que nunca se corte: con 8 caracteres ("$120.000") entra hasta ~70 px de alto en los 360 de ancho
+  const size = Math.min(pedido, 330 / (pesos(valor).length * 0.6));
+  return (
   <div style={S({ left: -40, right: -40, top, textAlign: "center", transform: `translate(${Math.sin(t * 63) * tiembla}px, ${Math.cos(t * 57) * tiembla}px) scale(${escala})`, filter: blur > 0.2 ? `blur(${blur}px)` : undefined })}>
     <span style={{ position: "relative", font: `900 ${size}px/1 ${DISP}`, color, letterSpacing: "-0.05em", textShadow: "0 8px 0 #0009", whiteSpace: "nowrap" }}>{pesos(valor)}</span>
   </div>
-);
+  );
+};
 
 /** Bloque rojo que entra volando y choca contra el número ("−$5.000 FIADO AL VECINO"). */
 const Resta: React.FC<{ t: number; a: number; monto: string; texto: string; lado: number; top: number }> = ({ t, a, monto, texto, lado, top }) => {
@@ -102,14 +106,14 @@ const V901: React.FC<{ gancho: number }> = ({ gancho }) => {
     if (gancho === 0) {
       cuerpo = (<>{toldo}
         <Golpe t={t} a={-0.2} top={26} size={20} fondo={LIMA} color={NEGRO}>KIOSQUERO VENDIÓ</Golpe>
-        <Numero t={t} valor={120000} top={lerp(-120, 230, caida * caida)} size={100} />
+        <Numero t={t} valor={120000} top={lerp(110, 240, caida * caida)} size={100} />
         <Golpe t={t} a={T.h0b} top={380} size={38} color={BLANCO}>MIRÁ CUÁNTO<br /><span style={{ position: "static", color: LIMA }}>LE QUEDÓ</span></Golpe>
       </>);
     } else if (gancho === 1) {
       const rev = T.ha + d("ha") * 0.55;
       cuerpo = (<>{toldo}
         <Golpe t={t} a={-0.2} top={26} size={20} fondo={LIMA} color={NEGRO}>ESTE KIOSCO VENDIÓ</Golpe>
-        <Numero t={t} valor={120000} top={lerp(-120, 150, caida * caida)} size={80} color={t >= rev ? "#666" : BLANCO} />
+        <Numero t={t} valor={120000} top={lerp(70, 150, caida * caida)} size={80} color={t >= rev ? "#666" : BLANCO} />
         {t >= rev ? <div style={S({ left: 50, top: 190, width: 260 * ap(t, rev, 0.15), height: 9, background: ROJO, transform: "rotate(-7deg)" })} /> : null}
         <Golpe t={t} a={rev} top={300} size={30} color={BLANCO}>SOLO FUERON SUYOS</Golpe>
         {t >= rev + 0.1 ? <Numero t={t} valor={7400} top={350} size={110} color={LIMA} escala={sp(t - rev - 0.1, 1.1)} /> : null}

@@ -1,5 +1,5 @@
 // Subtítulos .srt del V9-01 (una entrada por frase, partida en renglones de hasta 38 letras), con los mismos tiempos del video.
-// Uso: npx tsx scripts/srt-v901.ts  → videos/salida/V9-01.srt, V9-01-gancho-a.srt, V9-01-gancho-b.srt
+// Uso (desde videos/): npx tsx scripts/srt-v901.ts  → videos/salida/V9-01.srt, V9-01-gancho-a.srt, V9-01-gancho-b.srt
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SUBS, dur, tiempos } from "../src/v9/v901tiempos";
@@ -35,6 +35,6 @@ nombres.forEach((n, g) => {
       a += d;
     }
   }
-  writeFileSync(join(__dirname, "..", "salida", `${n}.srt`), bloques.join("\n"));
+  writeFileSync(join(process.cwd(), "salida", `${n}.srt`), bloques.join("\n"));
   console.log(n, bloques.length, "subtítulos");
 });

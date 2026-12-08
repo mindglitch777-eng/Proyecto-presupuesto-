@@ -1,0 +1,58 @@
+1
+00:00:00,100 --> 00:00:01,100
+¿Cuánto gana un kiosco?
+
+2
+00:00:01,140 --> 00:00:02,360
+Todos preguntan lo que vende.
+
+3
+00:00:02,400 --> 00:00:03,800
+La pregunta es otra.
+
+4
+00:00:03,920 --> 00:00:07,260
+Antes de ver el número, comentá cuánto
+creés que le quedó.
+
+5
+00:00:07,360 --> 00:00:13,500
+Con 12% de margen, de los $120.000,
+$14.400 son ganancia.
+
+6
+00:00:13,620 --> 00:00:15,360
+Le fió $5.000 al vecino.
+
+7
+00:00:15,400 --> 00:00:17,680
+Se le vencieron $2.000 en el estante.
+
+8
+00:00:18,030 --> 00:00:20,070
+Le quedaron $7.400.
+
+9
+00:00:20,110 --> 00:00:21,450
+De $120.000.
+
+10
+00:00:21,630 --> 00:00:23,510
+¿Y si cobrara ese fiado?
+
+11
+00:00:23,550 --> 00:00:26,490
+Ya serían $12.400.
+
+12
+00:00:26,590 --> 00:00:31,850
+En Claro te lo muestra cada noche: lo
+cerrás hablando 30 segundos.
+
+13
+00:00:32,050 --> 00:00:34,190
+Probalo 7 días gratis.
+
+14
+00:00:34,230 --> 00:00:35,530
+Link en la bio.

@@ -10,15 +10,15 @@ export const dur = (id: string) => FR[id]?.dur ?? 2;
 /** Ganchos: 0 = principal, 1 = "De 120 mil… solo 7.400 fueron suyos", 2 = "¿Cuánto gana un kiosco?". Solo cambian los primeros segundos. */
 export const GANCHOS: string[][] = [["h0a", "h0b"], ["ha"], ["hb1", "hb2", "hb3"]];
 const CUERPO = ["p1", "p2", "p3a", "p3b", "p4a", "p4b", "p5a", "p5b", "p5c", "c1", "c2"];
-const AIRE: Record<string, number> = { p1: 0.25, p2: 0.2, p3a: 0.25, p4a: 0.45, p5a: 0.35, p5c: 0.2, c1: 0.35 };
+const AIRE: Record<string, number> = { p1: 0.12, p2: 0.1, p3a: 0.12, p4a: 0.35, p5a: 0.18, p5c: 0.1, c1: 0.2 };
 
 export function tiempos(gancho: number) {
   const ids = [...GANCHOS[gancho] ?? GANCHOS[0], ...CUERPO];
   const T: Record<string, number> = {};
   let c = 0.06;
-  for (const id of ids) { c += AIRE[id] ?? 0.12; T[id] = c; c += dur(id); }
+  for (const id of ids) { c += AIRE[id] ?? 0.04; T[id] = c; c += dur(id); }
   T.h = 0.06; // arranque del gancho
-  return { ids, T, total: c + 1.4 };
+  return { ids, T, total: c + 0.9 };
 }
 
 /** Texto de cada frase para los subtítulos (con números escritos como en pantalla). */
