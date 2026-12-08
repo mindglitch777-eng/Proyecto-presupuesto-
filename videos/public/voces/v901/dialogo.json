@@ -2,7 +2,8 @@
  "firmas": {
   "ganchos": "104806aeba65ca7a",
   "medio1": "3f59289647e7bec6",
-  "medio2": "7e3784fdd4b003d5"
+  "medio2": "7e3784fdd4b003d5",
+  "sola_p5a": "8c3ebcbb7794904d"
  },
  "frases": {
   "h0a": {
@@ -64,6 +65,11 @@
    "quien": "medio2",
    "texto": "De ciento veinte mil.",
    "dur": 1.34
+  },
+  "p5a": {
+   "quien": "sola_p5a",
+   "texto": "¿Y si cobrara ese fiado?",
+   "dur": 1.88
   }
  }
 }
