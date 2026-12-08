@@ -54,7 +54,11 @@ def pedir_voz(texto, voz, intentos=5):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{voz['modelo']}:generateContent"
     ultimo = None
     for intento in range(intentos):
+        if intento:
+            # A veces el modelo toma una frase corta como charla y no la lee (responde sin audio): se le aclara que solo la lea.
+            cuerpo["contents"][0]["parts"][0]["text"] = voz["actuacion"] + "\n\nNo respondas ni comentes nada: solo leé en voz alta, tal cual, esta frase:\n\n" + texto
         req = urllib.request.Request(url, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        d = None
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 d = json.load(r)
@@ -62,7 +66,11 @@ def pedir_voz(texto, voz, intentos=5):
         except urllib.error.HTTPError as e:
             ultimo = f"{e.code} {e.read()[:400]!r}"
         except Exception as e:  # corte de red, respuesta sin audio
-            ultimo = repr(e)
+            motivo = ""
+            if isinstance(d, dict):
+                c = (d.get("candidates") or [{}])[0]
+                motivo = f" · motivo: {c.get('finishReason')} {json.dumps(d.get('promptFeedback') or '')[:200]}"
+            ultimo = repr(e) + motivo
         espera = 20 * (intento + 1)
         print(f"Gemini falló ({ultimo}); reintento en {espera} s")
         time.sleep(espera)
