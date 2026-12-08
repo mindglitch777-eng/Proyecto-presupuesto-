@@ -13,6 +13,7 @@ Uso: python scripts/voces_dialogo.py guiones/dialogos/tt-03.json
 """
 import hashlib
 import json
+import time
 import subprocess
 import sys
 from pathlib import Path
@@ -143,6 +144,7 @@ def main():
     meta = json.loads(meta_ruta.read_text()) if meta_ruta.exists() else {"firmas": {}, "frases": {}}
     aire = int(SR * 0.04)
     fallidos = []
+    pedidas = 0
     for quien, voz in d["personajes"].items():
         frases = [f for f in d["frases"] if f["quien"] == quien]
         fi = firma(voz, frases)
@@ -151,6 +153,9 @@ def main():
             continue
         voz_g = {"modelo": d["modelo"], "nombre": voz["nombre"], "actuacion": voz["actuacion"]}
         texto = "\n\n…\n\n".join(f["texto"] for f in frases)
+        if pedidas:
+            time.sleep(21)  # el plan gratis de Gemini deja 3 pedidos por minuto (y ~10 por día)
+        pedidas += 1
         print(f"Pidiendo a Gemini la toma de {quien} ({voz['nombre']}): {len(frases)} frases")
         cortes, firma_final = None, fi
         try:
