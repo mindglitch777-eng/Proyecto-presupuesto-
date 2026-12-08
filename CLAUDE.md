@@ -86,6 +86,8 @@ Criterio creativo: si algo del guion puede ser más loco, más impactante o más
 
 ## Cómo construir una fase de la app (y ahorrar tokens)
 
+Antes de tocar la app, leé app/ESTADO.md y actualizalo al terminar.
+
 Cuando te pidan "construí la fase N de la app":
 
 1. Leé **solo** `app/BRIEF.md` (la sección de esa fase y las que nombra) y el código de `app/` que vayas a tocar.
