@@ -137,7 +137,8 @@ export const Caja: React.FC<{ t: number; ticket?: number; visor?: string; escala
 // ---------- ticket ----------
 export const Ticket: React.FC<{ monto: number; w?: number; tachado?: number }> = ({ monto, w = 150, tachado = 0 }) => {
   const h = w * 1.25;
-  const dientes = Array.from({ length: 11 }, (_, i) => `${(i * w) / 10},${h} ${((i + 0.5) * w) / 10},${h - 8}`).join(" ");
+  // dientes de derecha a izquierda (si van al revés, el polígono corta el ticket en diagonal)
+  const dientes = Array.from({ length: 10 }, (_, j) => { const i = 9 - j; return `${((i + 1) * w) / 10},${h} ${((i + 0.5) * w) / 10},${h - 8}`; }).join(" ");
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", left: -w / 2, top: -h / 2, overflow: "visible", filter: "drop-shadow(0 10px 14px #0007)" }}>
       <polygon points={`0,0 ${w},0 ${dientes} 0,${h}`} fill={COLOR.papel} />
@@ -145,7 +146,7 @@ export const Ticket: React.FC<{ monto: number; w?: number; tachado?: number }> =
       {[0.3, 0.38, 0.46].map((y, i) => <rect key={i} x={w * 0.12} y={h * y} width={w * (0.76 - i * 0.12)} height={h * 0.025} rx={2} fill="#dfe4df" />)}
       <rect x={w * 0.1} y={h * 0.56} width={w * 0.8} height={1.5} fill="#c9d1ca" />
       <text x={w * 0.1} y={h * 0.67} style={{ font: `700 ${w * 0.075}px ${TEXTO}` }} fill={COLOR.gris}>VENDIÓ</text>
-      <text x={w / 2} y={h * 0.85} textAnchor="middle" style={{ font: `800 ${w * 0.21}px ${TITULO}`, letterSpacing: -1 }} fill={COLOR.tinta}>{pesos(monto)}</text>
+      <text x={w / 2} y={h * 0.85} textAnchor="middle" style={{ font: `800 ${w * 0.185}px ${TITULO}`, letterSpacing: -1 }} fill={COLOR.tinta}>{pesos(monto)}</text>
       {tachado > 0 ? <rect x={w * 0.06} y={h * 0.78} width={w * 0.88 * tachado} height={5} fill={COLOR.rojo} transform={`rotate(-8 ${w / 2} ${h * 0.8})`} /> : null}
     </svg>
   );
