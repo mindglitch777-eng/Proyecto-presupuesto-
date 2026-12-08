@@ -211,6 +211,15 @@
 - Las demos `tt-*` se graban como las `fb-*` (`app/scripts/grabar-v8.cjs`, toques de dedo y micrófono simulado); `tocar` lleva el botón al
   centro si queda tapado por la barra de abajo.
 
+## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
+- **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
+  ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
+  $7.400 a $12.400, cierre). `camara(t, claves)` = cámara 2D por claves con velocidad para desenfoque. Tiempos: `v1001tiempos.ts` (cada frase de Orus
+  en su objetivo o apenas termina la anterior). `.srt`: `npx tsx scripts/srt-v1001.ts`.
+- Blender: `pip`/`uv` con `bpy` 5.0.1 (Python 3.11) en el contenedor + Mesa/EGL por software. `blender/torre_monedas.py <carpeta> [--rapido]`:
+  90 cuadros a 540×960 en ~13 min (8,7 s por cuadro). Los PNG con alfa se pasan a `.webm` VP9 `yuva420p` y se usan con `OffthreadVideo transparent`.
+- Assets: `assets/svg` (Phosphor, MIT), `assets/lottie` (useAnimations, MIT; se tiñen con `LottieTenida`). `public/assets` es un enlace a `../assets`.
+
 ## Guardado del MP4 en la rama (videos.yml)
 - **Varios videos por corrida**: lista `VIDEOS` (JSON con nombre, id y cuadros de control; `[]` = solo voces). Cada video se reparte en 10 máquinas
   (matriz video × parte) y `unir` verifica que las partes estén pegadas y completas antes de armar el MP4 (si una máquina falló, no sale un video cortado).
