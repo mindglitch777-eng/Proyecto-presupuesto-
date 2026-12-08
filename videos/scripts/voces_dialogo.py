@@ -142,6 +142,7 @@ def main():
     meta_ruta = salida / "dialogo.json"
     meta = json.loads(meta_ruta.read_text()) if meta_ruta.exists() else {"firmas": {}, "frases": {}}
     aire = int(SR * 0.04)
+    fallidos = []
     for quien, voz in d["personajes"].items():
         frases = [f for f in d["frases"] if f["quien"] == quien]
         fi = firma(voz, frases)
@@ -172,10 +173,11 @@ def main():
         if cortes is None and voz.get("respaldo") is False:
             # Decisión del dueño (04/12/2026): en estos videos no se usa la voz de respaldo: se avisa y se frena.
             if pcm is None:
-                print(f"SIN CUOTA DE GEMINI (o Gemini no respondió) para {quien} ({d['id']}): no se usa voz de respaldo. Probá de nuevo mañana.")
+                print(f"SIN VOZ DE GEMINI para {quien} ({d['id']}): no hay cuota o no devolvió audio (ver motivo arriba). No se usa voz de respaldo.")
             else:
                 print(f"La toma de {quien} ({d['id']}) llegó pero no se pudo cortar en sus {len(frases)} frases: partí las frases en más personajes (tomas más cortas).")
-            sys.exit(1)
+            fallidos.append(quien)
+            continue
         if cortes is None:
             resp = voz.get("respaldo", "es-AR-TomasNeural")
             print(f"{quien}: uso la voz de respaldo {resp} (el próximo render vuelve a probar con Gemini)")
@@ -188,6 +190,8 @@ def main():
         meta["firmas"][quien] = firma_final
         meta_ruta.write_text(json.dumps(meta, ensure_ascii=False, indent=1))  # lo que ya salió bien no se vuelve a pedir
     meta_ruta.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+    if fallidos:
+        sys.exit(f"Faltan voces de: {', '.join(fallidos)} ({d['id']})")
 
 
 if __name__ == "__main__":
