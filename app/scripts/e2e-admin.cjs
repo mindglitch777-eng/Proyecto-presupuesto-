@@ -45,7 +45,7 @@ const BASE = process.env.BASE || "http://127.0.0.1:3100";
   // Filtro y búsqueda
   await page.goto(BASE + "/admin?ver=prueba", { waitUntil: "networkidle" });
   assert.equal(await page.locator("article").count(), 2);
-  await page.getByPlaceholder(/Buscar/).fill("marta");
+  await page.getByPlaceholder(/negocio o ciudad/).fill("marta");
   await page.getByRole("button", { name: "Buscar" }).click();
   await page.waitForURL(/q=marta/);
   assert.equal(await page.locator("article").count(), 1);
