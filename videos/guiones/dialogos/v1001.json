@@ -1,0 +1,88 @@
+{
+ "id": "v1001",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "s_v1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_v2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_v3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_v4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_v5": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_v6": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_v7": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_v8": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "v1",
+   "quien": "s_v1",
+   "texto": "Este kiosco vendió ciento veinte mil hoy. Mirá cuánto le quedó."
+  },
+  {
+   "id": "v2",
+   "quien": "s_v2",
+   "texto": "Comentá cuánto creés."
+  },
+  {
+   "id": "v3",
+   "quien": "s_v3",
+   "texto": "Con doce por ciento de margen, catorce mil cuatrocientos son ganancia."
+  },
+  {
+   "id": "v4",
+   "quien": "s_v4",
+   "texto": "Cinco mil fiados, dos mil vencidos."
+  },
+  {
+   "id": "v5",
+   "quien": "s_v5",
+   "texto": "Le quedaron siete mil cuatrocientos. De ciento veinte mil."
+  },
+  {
+   "id": "v6",
+   "quien": "s_v6",
+   "texto": "En Claro te lo muestra cada noche, cerrando la caja hablando."
+  },
+  {
+   "id": "v7",
+   "quien": "s_v7",
+   "texto": "Cobrando ese fiado, ya son 12.400."
+  },
+  {
+   "id": "v8",
+   "quien": "s_v8",
+   "texto": "Probalo siete días gratis. Link en la bio."
+  }
+ ]
+}
