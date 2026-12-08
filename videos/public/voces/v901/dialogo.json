@@ -3,7 +3,11 @@
   "ganchos": "104806aeba65ca7a",
   "medio1": "3f59289647e7bec6",
   "medio2": "7e3784fdd4b003d5",
-  "sola_p5a": "8c3ebcbb7794904d"
+  "sola_p5a": "8c3ebcbb7794904d",
+  "sola_p5b": "6ceb42e32cfae49f",
+  "sola_p5c": "404e42c3f2eed5ce",
+  "sola_c1": "443fc2c36cc5a272",
+  "sola_c2": "31fd132a2e715487"
  },
  "frases": {
   "h0a": {
@@ -70,6 +74,26 @@
    "quien": "sola_p5a",
    "texto": "¿Y si cobrara ese fiado?",
    "dur": 1.88
+  },
+  "p5b": {
+   "quien": "sola_p5b",
+   "texto": "Ya serían 12.400.",
+   "dur": 2.94
+  },
+  "p5c": {
+   "quien": "sola_p5c",
+   "texto": "En Claro te lo muestra cada noche: lo cerrás hablando treinta segundos.",
+   "dur": 5.26
+  },
+  "c1": {
+   "quien": "sola_c1",
+   "texto": "Probalo siete días gratis.",
+   "dur": 2.14
+  },
+  "c2": {
+   "quien": "sola_c2",
+   "texto": "Link en la bio.",
+   "dur": 1.3
   }
  }
 }
