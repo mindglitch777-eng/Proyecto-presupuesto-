@@ -10,6 +10,8 @@ aplicar() { # $1 = comando psql base
   local p=("$@")
   "${p[@]}" -q -f "$SQL/tests/stub-supabase.sql" >/dev/null
   for f in "$SQL"/migrations/*.sql; do "${p[@]}" -q -f "$f" >/dev/null; done
+  # SQL todavía sin aplicar en Supabase: se prueba igual, para aplicarlo sabiendo que anda.
+  for f in "$SQL"/pendiente/*.sql; do [ -e "$f" ] && "${p[@]}" -q -f "$f" >/dev/null; done
   for t in "$SQL"/tests/*.test.sql; do "${p[@]}" -f "$t" 2>&1 | grep -v '^$' || true; done
 }
 

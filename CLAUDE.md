@@ -137,4 +137,4 @@ Claves y secretos: nunca en el código. Si falta una variable, el código falla 
 - [x] App: **las contraseñas no se recuperan** (decisión del dueño): aviso al registrarse, botón «Ver», sin "me olvidé" ni link por mail; `/recuperar` solo explica.
 - [x] App: link de socios fundadores `/fundadores` (cupo de 100 controlado por la base: `cupo_fundadores()`, `lugares_fundadores()` público, alta con `fundador: "si"` → plan fundador $12.900; lleno → $19.900). Migración `20261117020000`.
 - [ ] App fase 5: pagos con Mercado Pago (sin mails: el dueño no quiere recuperación de cuentas). Mientras tanto, `/suscribirme` muestra el link de pago de Mercado Pago según el plan (`NEXT_PUBLIC_LINK_PAGO_FUNDADOR` $12.900 y `NEXT_PUBLIC_LINK_PAGO` $19.900, cargados en Netlify) y WhatsApp. Cuando alguien paga, el dueño pasa el mail y se habilita el mes por SQL (`subscriptions`: status active, current_period_end +30 días).
-- [ ] App fase 6: admin, legal y pulido.
+- [ ] App fase 6: admin, legal y pulido. Hecho: **mini admin** `/admin` (ver `app/ESTADO.md`; SQL en `app/supabase/pendiente/20261208_admin.sql`).
