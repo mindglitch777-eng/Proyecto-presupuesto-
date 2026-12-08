@@ -35,13 +35,6 @@ export type Anotado = {
 export const ACCIONES = ["pagado", "prueba", "bloquear", "desbloquear"] as const;
 export type Accion = (typeof ACCIONES)[number];
 
-/** ¿Este mail es del dueño? ADMIN_EMAIL puede tener varios separados por coma. Sin ADMIN_EMAIL, nadie entra. */
-export function esAdmin(email: string | null | undefined, lista = process.env.ADMIN_EMAIL): boolean {
-  const mail = (email ?? "").trim().toLowerCase();
-  if (!mail || !lista) return false;
-  return lista.split(",").map((m) => m.trim().toLowerCase()).filter(Boolean).includes(mail);
-}
-
 export const NOMBRE_ESTADO: Record<EstadoCuenta, string> = {
   trial: "En prueba",
   active: "Pagando",

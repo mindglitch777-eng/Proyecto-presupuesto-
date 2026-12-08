@@ -29,7 +29,7 @@
 | Ajustes y "darme de baja" | `/app/ajustes`, `/baja` |
 | Bloqueo al vencer: resumen en solo lectura + link de pago de Mercado Pago según el plan + WhatsApp | `/suscribirme` |
 | Seguridad: `has_access()` + RLS en todas las tablas, vencimiento automático diario (pg_cron) | `supabase/migrations/` |
-| **Mini admin** (solo `ADMIN_EMAIL`): contadores (en prueba, pagando, vencidos, plata por mes, fundadores x/100, lista de espera), filtros y buscador, botones «Pagó: +30 días», «+7 días de prueba», «Bloquear/Desbloquear» (piden confirmación y quedan anotados en `subscription_events`), lista de espera con WhatsApp y CSV. Para cualquier otro, /admin no existe | `/admin`, `lib/admin.ts`, `lib/admin-servidor.ts`, `scripts/e2e-admin.cjs` |
+| **Mini admin** (solo las cuentas de la tabla `admins`; hoy, la del dueño): contadores (en prueba, pagando, vencidos, plata por mes, fundadores x/100, lista de espera), filtros y buscador, botones «Pagó: +30 días», «+7 días de prueba», «Bloquear/Desbloquear» (piden confirmación y quedan anotados en `subscription_events`), lista de espera con WhatsApp y CSV. Para cualquier otro, /admin no existe | `/admin`, `lib/admin.ts`, `lib/admin-servidor.ts`, `scripts/e2e-admin.cjs` |
 | Instalable en el celular (PWA) y pantalla sin conexión | `manifest.ts`, `/offline` |
 | Pruebas: unitarias (`npm test`), base (`npm run test:db`), recorrido real en Chrome Android y Safari iPhone (Actions, todas las noches) | `tests/`, `scripts/e2e-*.cjs` |
 
@@ -56,14 +56,14 @@ select public.admin_accion(u.id, 'pagado', 'pagó por link') from auth.users u w
 ## Variables en Netlify
 
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (solo servidor), `NEXT_PUBLIC_LINK_PAGO_FUNDADOR` ($12.900),
-`NEXT_PUBLIC_LINK_PAGO` ($19.900), `NEXT_PUBLIC_WHATSAPP`, `APP_URL`, `HOST_CANONICO`, `ADMIN_EMAIL` (tu mail para entrar al admin; varios separados por coma). Nunca `ENCLARO_MODO_PRUEBA` en producción.
+`NEXT_PUBLIC_LINK_PAGO` ($19.900), `NEXT_PUBLIC_WHATSAPP`, `APP_URL`, `HOST_CANONICO`. Nunca `ENCLARO_MODO_PRUEBA` en producción.
 
 ## Cambios de base de datos
 
 - Aplicados: todo lo que está en `supabase/migrations/` (último: `20261202000000_prueba_7_dias.sql`).
-- **Pendientes de aplicar:**
-  - `supabase/pendiente/20261208_admin.sql` — funciones del mini admin (`admin_usuarios`, `admin_lista_espera`, `admin_accion`), solo para la clave secreta del servidor. No cambia tablas ni datos. Probado en `supabase/tests/04-admin.test.sql`.
-- Los cambios nuevos se dejan en `supabase/pendiente/` y los aplica el chat de Claude con el conector de Supabase.
+- **Pendientes de aplicar:** ninguno (`20261208000000_admin.sql` aplicado el 08/12).
+- Para sumar otro admin: `insert into public.admins (user_id) select id from auth.users where email = 'mail@ejemplo.com';`
+- Los cambios nuevos se prueban con `npm run test:db` y se aplican con el conector de Supabase (proyecto `en-claro`).
 
 ## Reglas de trabajo
 

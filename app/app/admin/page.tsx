@@ -37,7 +37,7 @@ export default async function Admin({ searchParams }: Props) {
     [todas, espera] = await Promise.all([leerCuentas(), listaEspera()]);
   } catch (e) {
     if (e instanceof ConfigFaltante) falta = `Falta cargar ${e.variable} en Netlify.`;
-    else if (e instanceof Error && /admin_(usuarios|lista_espera)/.test(e.message)) falta = "Falta aplicar el SQL del admin en Supabase (app/supabase/pendiente/20261208_admin.sql).";
+    else if (e instanceof Error && /admin_(usuarios|lista_espera)/.test(e.message)) falta = "No se pudo leer la base. Probá recargar en un rato.";
     else throw e;
   }
   const r = resumen(todas);

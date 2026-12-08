@@ -33,7 +33,7 @@ export async function accionAdmin(_antes: RespuestaAdmin, form: FormData): Promi
     const m = e instanceof Error ? e.message : "";
     console.error("[admin]", r.data.accion, m);
     if (m.includes("nunca pagó")) return { ok: false, mensaje: "Solo se extiende la prueba a quien nunca pagó." };
-    if (m.includes("admin_accion") || m.includes("Could not find the function")) return { ok: false, mensaje: "Falta aplicar el SQL del admin en Supabase." };
+    if (m.includes("Solo para el admin")) return { ok: false, mensaje: "No tenés permiso." };
     return { ok: false, mensaje: "No se pudo guardar. Probá de nuevo." };
   }
 }

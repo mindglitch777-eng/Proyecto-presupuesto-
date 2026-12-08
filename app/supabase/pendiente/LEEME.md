@@ -1,7 +1,7 @@
 # SQL pendiente de aplicar
 
-Acá van los cambios de base que todavía **no** están en Supabase. No los aplica la sesión de código:
-los aplica el chat de Claude que tiene el conector de Supabase.
+Acá van los cambios de base que todavía **no** están en Supabase. Normalmente la sesión de la app los aplica directo con el conector de Supabase;
+esta carpeta queda para cuando no hay conector.
 
 - Nombre: `AAAAMMDD_que_hace.sql` (ej. `20261208_admin_extender_prueba.sql`).
 - Cada archivo arranca con un comentario: qué cambia y por qué.

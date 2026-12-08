@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { csvListaEspera, esAdmin, filtrar, linkWhatsapp, puedeExtenderPrueba, resumen, vencimiento, type Cuenta } from "@/lib/admin";
+import { csvListaEspera, filtrar, linkWhatsapp, puedeExtenderPrueba, resumen, vencimiento, type Cuenta } from "@/lib/admin";
 
 const cuenta = (c: Partial<Cuenta>): Cuenta => ({
   user_id: "u", email: "a@b.com", negocio: "K", rubro: "kiosco", ciudad: "Posadas", estado: "trial", plan: "mensual", precio: 19900,
@@ -7,15 +7,6 @@ const cuenta = (c: Partial<Cuenta>): Cuenta => ({
 });
 
 describe("admin", () => {
-  it("solo entra el mail de ADMIN_EMAIL (sin importar mayúsculas ni espacios)", () => {
-    expect(esAdmin("Duenio@Mail.com", " duenio@mail.com , otro@mail.com")).toBe(true);
-    expect(esAdmin("otro@mail.com", "duenio@mail.com,otro@mail.com")).toBe(true);
-    expect(esAdmin("intruso@mail.com", "duenio@mail.com")).toBe(false);
-    expect(esAdmin("duenio@mail.com", "")).toBe(false);
-    expect(esAdmin("duenio@mail.com", undefined)).toBe(false);
-    expect(esAdmin("", "duenio@mail.com")).toBe(false);
-  });
-
   it("resumen: estados, fundadores y plata por mes", () => {
     const r = resumen([
       cuenta({ estado: "active", plan: "fundador", precio: 12900, cierres: 5 }),
