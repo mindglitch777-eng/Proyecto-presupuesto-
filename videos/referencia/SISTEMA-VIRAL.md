@@ -165,3 +165,6 @@ Nosotros nunca hablamos de funciones: hablamos de **cuánto te queda, a qué hor
 | 18 | Una sola unidad por número; rojo/verde, nunca gris | |
 | 19 | Ningún plano quieto > 1,5 s | |
 | 20 | Sin "(ejemplo)" en pantalla (24/11), sin marcas; datos con fuente verificados | |
+
+
+> **Desde el 08/12/2026 también vale `FORMULA-VIRAL.md`** (cómo se ve cada toma: imagen que explica, texto ≤ 6 palabras, lista de tomas y hoja de contacto).

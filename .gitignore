@@ -2,3 +2,12 @@
 # caché de Python (se genera solo al correr los scripts)
 __pycache__/
 *.pyc
+
+# partes pesadas de la skill video-shotcraft (ejemplos y plantillas, 60 MB; no se usan)
+.agents/skills/video-shotcraft/assets/
+.agents/skills/video-shotcraft/demos/
+.agents/skills/video-shotcraft/workbench/
+.agents/skills/video-shotcraft/gallery/
+.agents/skills/video-shotcraft/template/
+.agents/skills/video-shotcraft/publish/
+.agents/skills/video-shotcraft/jianying-export/

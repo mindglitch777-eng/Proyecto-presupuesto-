@@ -47,6 +47,7 @@ import { SinEscribir, durTT17 } from "./tt/SinEscribir";
 import { LlegasAl20, durTT18 } from "./tt/LlegasAl20";
 import { KioscoVsKiosco, durTT19 } from "./tt/KioscoVsKiosco";
 import { V901Principal, V901GanchoA, V901GanchoB, durV901 } from "./v9/V901";
+import { V1001, durV1001 } from "./v10/V1001";
 import { MejorCliente, durTT07 } from "./tt/MejorCliente";
 import { Muestrario, DURACION_M, FPS_M } from "./muestrario/Muestrario";
 import { TrabajasParaPagar } from "./piloto/TrabajasParaPagar";
@@ -348,6 +349,15 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{ guion: "tt-06", gancho: 0, voz: null, palabras: null, ad: true }}
+    />
+    <Composition
+      id="Video-V10-01"
+      component={V1001}
+      durationInFrames={Math.round(durV1001() * FPS)}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ guion: "v1001", gancho: 0, voz: null, palabras: null }}
     />
     <Composition
       id="Video-V9-01"
