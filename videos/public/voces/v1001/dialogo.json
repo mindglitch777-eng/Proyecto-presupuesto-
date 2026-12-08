@@ -1,0 +1,48 @@
+{
+ "firmas": {
+  "s_v1": "f8fd93f54af4a9d0",
+  "s_v2": "debc671b01b1d2ad",
+  "s_v3": "013f6d733eca6033",
+  "s_v4": "4b258103f7410f32",
+  "s_v5": "c76ae7bec82905e1",
+  "s_v7": "321a9c42b8e802a8",
+  "s_v8": "b45e63dca4f69fb0"
+ },
+ "frases": {
+  "v1": {
+   "quien": "s_v1",
+   "texto": "Este kiosco vendió ciento veinte mil hoy. Mirá cuánto le quedó.",
+   "dur": 4.0
+  },
+  "v2": {
+   "quien": "s_v2",
+   "texto": "Comentá cuánto creés.",
+   "dur": 1.7
+  },
+  "v3": {
+   "quien": "s_v3",
+   "texto": "Con doce por ciento de margen, catorce mil cuatrocientos son ganancia.",
+   "dur": 4.84
+  },
+  "v4": {
+   "quien": "s_v4",
+   "texto": "Cinco mil fiados, dos mil vencidos.",
+   "dur": 2.9
+  },
+  "v5": {
+   "quien": "s_v5",
+   "texto": "Le quedaron siete mil cuatrocientos. De ciento veinte mil.",
+   "dur": 4.62
+  },
+  "v7": {
+   "quien": "s_v7",
+   "texto": "Cobrando ese fiado, ya son 12.400.",
+   "dur": 3.38
+  },
+  "v8": {
+   "quien": "s_v8",
+   "texto": "Probalo siete días gratis. Link en la bio.",
+   "dur": 3.4
+  }
+ }
+}
