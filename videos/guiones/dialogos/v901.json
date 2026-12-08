@@ -17,7 +17,17 @@
    "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
    "respaldo": false
   },
-  "final": {
+  "final1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "final2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "final3": {
    "nombre": "Orus",
    "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: enérgico, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Decí cada frase por separado, con un silencio largo de dos segundos entre una y otra donde aparecen los tres puntos (…). No digas los tres puntos. Leé exactamente esto:",
    "respaldo": false
@@ -66,27 +76,27 @@
   },
   {
    "id": "p5a",
-   "quien": "final",
+   "quien": "final1",
    "texto": "¿Y si cobrara ese fiado?"
   },
   {
    "id": "p5b",
-   "quien": "final",
+   "quien": "final1",
    "texto": "Ya serían doce mil cuatrocientos."
   },
   {
    "id": "p5c",
-   "quien": "final",
+   "quien": "final2",
    "texto": "En Claro te lo muestra cada noche: lo cerrás hablando treinta segundos."
   },
   {
    "id": "c1",
-   "quien": "final",
+   "quien": "final3",
    "texto": "Probalo siete días gratis."
   },
   {
    "id": "c2",
-   "quien": "final",
+   "quien": "final3",
    "texto": "Link en la bio."
   },
   {
