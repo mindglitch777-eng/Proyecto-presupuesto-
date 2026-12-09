@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Logo } from "@/components/Iconos";
 import { AccionesCuenta } from "@/components/admin/AccionesCuenta";
 import { EntrarAdmin } from "@/components/admin/EntrarAdmin";
-import { salirAdmin } from "./acciones";
+import { salirAdmin, tramiteAtendido } from "./acciones";
 import { ConfigFaltante } from "@/lib/supabase/config";
-import { cuentas as leerCuentas, listaEspera, quienMira } from "@/lib/admin-servidor";
-import { FILTROS, NOMBRE_ESTADO, fecha, filtrar, linkWhatsapp, puedeExtenderPrueba, resumen, vencimiento, type Anotado, type Cuenta, type Filtro } from "@/lib/admin";
+import { cuentas as leerCuentas, listaEspera, quienMira, tramites as leerTramites } from "@/lib/admin-servidor";
+import { FILTROS, NOMBRE_ESTADO, fecha, filtrar, linkWhatsapp, puedeExtenderPrueba, resumen, vencimiento, type Anotado, type Cuenta, type Filtro, type Tramite, NOMBRE_TRAMITE } from "@/lib/admin";
 import { pesos } from "@/lib/formato";
 import { LUGARES_FUNDADORES } from "@/lib/listaEspera";
 
@@ -30,13 +30,14 @@ export default async function Admin({ searchParams }: Props) {
   const filtro: Filtro = FILTROS.some((f) => f.id === ver) ? (ver as Filtro) : "todos";
   let todas: Cuenta[] = [];
   let espera: Anotado[] = [];
+  let pedidos: Tramite[] = [];
   let falta: string | null = null;
   try {
     if ((await quienMira()) === "nadie") return <EntrarAdmin />;
-    [todas, espera] = await Promise.all([leerCuentas(), listaEspera()]);
+    [todas, espera, pedidos] = await Promise.all([leerCuentas(), listaEspera(), leerTramites()]);
   } catch (e) {
     if (e instanceof ConfigFaltante) falta = `Falta cargar ${e.variable} en Netlify.`;
-    else if (e instanceof Error && /admin_(usuarios|lista_espera)/.test(e.message)) falta = "No se pudo leer la base. Probá recargar en un rato.";
+    else if (e instanceof Error && /admin_(usuarios|lista_espera|tramites)/.test(e.message)) falta = "No se pudo leer la base. Probá recargar en un rato.";
     else throw e;
   }
   const r = resumen(todas);
@@ -80,7 +81,38 @@ export default async function Admin({ searchParams }: Props) {
           ))}
         </nav>
 
-        {filtro === "espera" ? (
+        {pedidos.some((t) => !t.atendido_at) && filtro !== "tramites" ? (
+          <a href="/admin?ver=tramites" className="rounded-2xl border border-rojo/40 bg-[#fef3f2] p-4 text-[15px] font-semibold text-[#b42318]">
+            Tenés {pedidos.filter((t) => !t.atendido_at).length} trámite(s) sin atender (arrepentimiento o baja). Tocá para verlos.
+          </a>
+        ) : null}
+
+        {filtro === "tramites" ? (
+          <section aria-label="Trámites" className="flex flex-col gap-3">
+            <p className="text-[14px] text-g2">Arrepentimiento: devolvé lo pagado dentro de los 10 días por Mercado Pago y marcalo atendido. Baja: no le cobres más.</p>
+            {pedidos.length === 0 ? <p className="text-g2">No hay trámites.</p> : null}
+            {pedidos.map((t) => (
+              <article key={t.numero} className="flex flex-col gap-2 rounded-2xl border border-linea bg-white p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-semibold text-tinta">{NOMBRE_TRAMITE[t.tipo] ?? t.tipo}</p>
+                  <span className={`shrink-0 rounded-full px-3 py-1 text-[13px] font-semibold ${t.atendido_at ? "bg-[#ecfdf3] text-[#067647]" : "bg-[#fef3f2] text-[#b42318]"}`}>{t.atendido_at ? "Atendido" : "Pendiente"}</span>
+                </div>
+                <p className="text-[14px] text-g1">N.º {t.numero} · {fecha(t.created_at)}{t.email ? ` · ${t.email}` : ""}{t.contacto ? ` · ${t.contacto}` : ""}</p>
+                {!t.atendido_at ? (
+                  <div className="flex gap-2">
+                    {t.contacto && t.contacto.replace(/\D/g, "").length >= 8 ? (
+                      <a href={linkWhatsapp(t.contacto, t.email ?? "")} target="_blank" rel="noopener noreferrer" className="min-h-[44px] rounded-xl bg-hoja px-3 text-[14px] leading-[44px] font-semibold text-white">WhatsApp</a>
+                    ) : null}
+                    <form action={tramiteAtendido}>
+                      <input type="hidden" name="numero" value={t.numero} />
+                      <button className="min-h-[44px] cursor-pointer rounded-xl border border-linea2 bg-white px-3 text-[14px] font-semibold text-tinta">Marcar atendido</button>
+                    </form>
+                  </div>
+                ) : null}
+              </article>
+            ))}
+          </section>
+        ) : filtro === "espera" ? (
           <section aria-label="Lista de espera" className="flex flex-col gap-3">
             <a href="/admin/lista-espera" className="min-h-[48px] rounded-xl border border-linea2 bg-white px-4 text-center text-[15px] leading-[48px] font-semibold text-tinta">Bajar la lista (Excel / CSV)</a>
             {espera.length === 0 ? <p className="text-g2">Todavía no hay nadie anotado.</p> : null}

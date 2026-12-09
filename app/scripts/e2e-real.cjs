@@ -90,6 +90,7 @@ async function ultimoMail(para) {
   await p.goto(`${BASE}/registrarme`, { waitUntil: "networkidle" });
   await p.getByLabel("Tu mail").fill(A.email);
   await p.getByLabel(/Elegí una contraseña/).fill(A.clave);
+  await p.getByRole("checkbox", { name: /acepto/ }).check();
   await p.getByRole("button", { name: "Crear mi cuenta" }).click();
   await p.waitForURL(/\/app\/bienvenida/, { timeout: 20000 });
   ok("registro: cuenta creada y directo al primer uso");
@@ -325,6 +326,7 @@ async function ultimoMail(para) {
   const F = { email: `fundadora.${Date.now()}@prueba.enclaro.ar`, clave: "fundadora-2026" };
   await p4.getByLabel("Tu mail").fill(F.email);
   await p4.getByLabel(/Elegí una contraseña/).fill(F.clave);
+  await p4.getByRole("checkbox", { name: /acepto/ }).check();
   await p4.getByRole("button", { name: "Crear mi cuenta de fundador" }).click();
   await p4.waitForURL(/\/app\/bienvenida/, { timeout: 20000 });
   const idF = (await admin.auth.admin.listUsers()).data.users.find((u) => u.email === F.email).id;

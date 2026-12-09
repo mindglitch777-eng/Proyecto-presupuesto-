@@ -14,6 +14,7 @@ export function Footer() {
           <a href="/terminos" className="text-g1 hover:text-hoja">Términos</a>
           <a href="/privacidad" className="text-g1 hover:text-hoja">Privacidad</a>
           <a href="/baja" className="text-g1 hover:text-hoja">Darme de baja</a>
+          <a href="/arrepentimiento" className="text-g1 hover:text-hoja">Botón de arrepentimiento</a>
           {wpp ? (
             <span>WhatsApp: <a href={`https://wa.me/${wpp}`} className="text-g1 hover:text-hoja">{formatearWhatsapp(wpp)}</a></span>
           ) : null}

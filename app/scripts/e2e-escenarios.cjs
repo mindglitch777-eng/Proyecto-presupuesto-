@@ -33,6 +33,7 @@ async function cuentaNueva(p, nombre, { primerUso = true, productos = [["Gaseosa
   await p.goto(`${BASE}/registrarme`, { waitUntil: "networkidle" });
   await p.getByLabel("Tu mail").fill(email);
   await p.getByLabel(/Elegí una contraseña/).fill(clave);
+  await p.getByRole("checkbox", { name: /acepto/ }).check();
   await p.getByRole("button", { name: "Crear mi cuenta" }).click();
   await p.waitForURL(/\/app\/bienvenida/, { timeout: 20000 });
   const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
@@ -90,15 +91,18 @@ async function escenario(nombre, fn) {
     await p.goto(`${BASE}/registrarme`, { waitUntil: "networkidle" });
     await p.getByLabel("Tu mail").fill("ana@");
     await p.getByLabel(/Elegí una contraseña/).fill("clave-larga-123");
+    await p.getByRole("checkbox", { name: /acepto/ }).check();
     await p.getByRole("button", { name: "Crear mi cuenta" }).click();
     assert.match(await alerta(p).innerText(), /mail completo/);
     await p.getByLabel("Tu mail").fill("ana@gmail.com");
     await p.getByLabel(/Elegí una contraseña/).fill("123");
+    await p.getByRole("checkbox", { name: /acepto/ }).check();
     await p.getByRole("button", { name: "Crear mi cuenta" }).click();
     assert.match(await alerta(p).innerText(), /8 caracteres/);
     const c = await cuentaNueva(await contexto(), "Repetido", { primerUso: false });
     await p.getByLabel("Tu mail").fill(c.email);
     await p.getByLabel(/Elegí una contraseña/).fill("otra-clave-123");
+    await p.getByRole("checkbox", { name: /acepto/ }).check();
     await p.getByRole("button", { name: "Crear mi cuenta" }).click();
     await p.waitForTimeout(1500);
     const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
@@ -152,6 +156,7 @@ async function escenario(nombre, fn) {
     const email = `atras.${Date.now()}@prueba.enclaro.ar`;
     await p.getByLabel("Tu mail").fill(email);
     await p.getByLabel(/Elegí una contraseña/).fill("clave-segura-2026");
+    await p.getByRole("checkbox", { name: /acepto/ }).check();
     await p.getByRole("button", { name: "Crear mi cuenta" }).click();
     await p.waitForURL(/bienvenida/);
     await p.getByLabel("¿Cómo se llama?").fill("Atrás");

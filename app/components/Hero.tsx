@@ -25,6 +25,7 @@ export function Hero() {
             <li key={t} className="inline-flex items-center gap-1.5"><Tilde />{t}</li>
           ))}
         </ul>
+        <p className="text-[13px] text-g2"><a href="/arrepentimiento" className="underline hover:text-hoja">Botón de arrepentimiento</a> · <a href="/baja" className="underline hover:text-hoja">Darme de baja</a></p>
       </div>
 
       {/* Teléfono con la pantalla "Tu día" (montos de ejemplo) */}

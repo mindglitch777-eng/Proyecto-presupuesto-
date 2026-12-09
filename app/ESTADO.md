@@ -31,6 +31,7 @@
 | Bloqueo al vencer: resumen en solo lectura + link de pago de Mercado Pago según el plan + WhatsApp | `/suscribirme` |
 | Seguridad: `has_access()` + RLS en todas las tablas, vencimiento automático diario (pg_cron) | `supabase/migrations/` |
 | **Mini admin** con **usuario y contraseña propios** (usuario `admin`, separado de las cuentas de la app; la contraseña la tiene el dueño, cifrada en `admin_panel`; 5 fallos = 15 min bloqueado; sesión de 30 días): contadores (en prueba, pagando, vencidos, plata por mes, fundadores x/100, lista de espera), filtros y buscador, botones «Pagó: +30 días», «+7 días de prueba», «Bloquear/Desbloquear» (piden confirmación y quedan anotados en `subscription_events`), lista de espera con WhatsApp y CSV. Para cualquier otro, /admin no existe | `/admin`, `lib/admin.ts`, `lib/admin-servidor.ts`, `scripts/e2e-admin.cjs` |
+| **Legal** (Ley 24.240, Res. 424/2020 y 316/2018, Ley 25.326): términos y privacidad vigentes; casilla obligatoria al registrarse (queda guardada la versión aceptada); **Botón de arrepentimiento** (10 días, sin entrar a la cuenta, da n.º de trámite) en la portada y el pie; **Darme de baja** con un botón; **Borrar mi cuenta y todos mis datos** en Ajustes (escribir BORRAR); pestaña **Trámites** en el admin con aviso de pendientes y «Marcar atendido» | `/terminos`, `/privacidad`, `/arrepentimiento`, `/baja`, `/cuenta-borrada`, `lib/legal.ts`, `app/acciones-legales.ts` |
 | Instalable en el celular (PWA) y pantalla sin conexión | `manifest.ts`, `/offline` |
 | Pruebas: unitarias (`npm test`), base (`npm run test:db`), recorrido real en Chrome Android y Safari iPhone (Actions, todas las noches) | `tests/`, `scripts/e2e-*.cjs` |
 
@@ -38,7 +39,7 @@
 
 1. **Fase 5 · cobro automático con Mercado Pago** (suscripción mensual, webhook que habilita solo). Hoy se habilita a mano (ver abajo).
 2. **Fase 6 · resto del admin:** registros y pagos por video, churn y LTV (el mini admin ya está).
-3. **Legal:** términos y privacidad están como borrador (falta revisión de abogado) y "Borrar mi cuenta y todos mis datos" en Ajustes.
+3. **Legal, del dueño:** CUIT y nombre/razón social del titular (`lib/legal.ts` o `NEXT_PUBLIC_CUIT`), inscribir la base en el Registro de la AAIP (Ley 25.326 art. 21, gratis, por TAD) y una revisión de abogado. La baja **no corta el cobro de Mercado Pago sola**: al ver el trámite en el admin, cancelar el cobro a mano.
 4. Mails (bienvenida, aviso de fin de prueba, recibos): en pausa, el dueño no quiere mails por ahora.
 
 ## Cómo se habilita a alguien que pagó (mientras no haya cobro automático)
@@ -66,8 +67,8 @@ select public.admin_accion(u.id, 'pagado', 'pagó por link') from auth.users u w
 
 ## Cambios de base de datos
 
-- Aplicados: todo lo que está en `supabase/migrations/` (último: `20261202000000_prueba_7_dias.sql`).
-- **Pendientes de aplicar:** ninguno (`20261208000000_admin.sql` y `20261209000000_panel_admin.sql` aplicados).
+- Aplicados: todo lo que está en `supabase/migrations/` (último: `20261209020000_lista_espera_sin_clave_secreta.sql`).
+- **Pendientes de aplicar:** ninguno (admin, panel, legal y lista de espera aplicados el 9/12).
 - Cambiar la contraseña del admin (con el conector de Supabase): `update public.admin_panel set clave_hash = extensions.crypt('NUEVA', extensions.gen_salt('bf', 10)), fallos = 0, bloqueado_hasta = null where usuario = 'admin'; delete from public.admin_sesiones;`
 - Para sumar otro admin: `insert into public.admins (user_id) select id from auth.users where email = 'mail@ejemplo.com';`
 - Los cambios nuevos se prueban con `npm run test:db` y se aplican con el conector de Supabase (proyecto `en-claro`).

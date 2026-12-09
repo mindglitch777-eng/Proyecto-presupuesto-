@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { ACCIONES, NOMBRE_ESTADO } from "@/lib/admin";
 import { redirect } from "next/navigation";
-import { ejecutar, entrarPanel, quienMira, salirPanel } from "@/lib/admin-servidor";
+import { ejecutar, entrarPanel, marcarAtendido, quienMira, salirPanel } from "@/lib/admin-servidor";
 
 export type RespuestaAdmin = { ok: boolean; mensaje: string } | null;
 
@@ -53,4 +53,12 @@ export async function entrarAdmin(_antes: EntradaAdmin, form: FormData): Promise
 export async function salirAdmin() {
   await salirPanel();
   redirect("/admin");
+}
+
+export async function tramiteAtendido(form: FormData): Promise<void> {
+  if ((await quienMira()) !== "admin") return;
+  const numero = String(form.get("numero") ?? "");
+  if (!/^[0-9A-F]{8}$/.test(numero)) return;
+  await marcarAtendido(numero);
+  revalidatePath("/admin");
 }

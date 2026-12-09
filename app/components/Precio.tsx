@@ -16,7 +16,7 @@ export function Precio({ lugares }: { lugares: number | null }) {
           <h2 className="font-display text-[clamp(28px,3.8vw,44px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-balance">Si no te ahorra más de lo que cuesta, no lo pagues.</h2>
           <div className="flex items-start gap-3.5 rounded-2xl border border-linea bg-white p-[18px]">
             <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-menta"><Escudo /></span>
-            <span className="text-base leading-[1.55] text-g1"><strong className="text-tinta">Garantía de 30 días.</strong> Si en el primer mes pago no recuperaste lo que pagaste, te devolvemos la plata.</span>
+            <span className="text-base leading-[1.55] text-g1"><strong className="text-tinta">Garantía de 30 días.</strong> Si dentro de los 30 días de tu primer pago no te sirve, te devolvemos todo. Sin vueltas.</span>
           </div>
         </div>
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5 rounded-[28px] border border-linea bg-white p-6 shadow-[0_24px_60px_-32px_rgba(15,31,23,0.35)] sm:p-8">

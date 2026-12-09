@@ -45,13 +45,17 @@ export const NOMBRE_ESTADO: Record<EstadoCuenta, string> = {
   none: "Sin cuenta",
 };
 
-export type Filtro = "todos" | "prueba" | "pagando" | "vencidos" | "espera";
+export type Tramite = { numero: string; tipo: "arrepentimiento" | "baja" | "cuenta_borrada"; email: string | null; contacto: string | null; detalle: string | null; atendido_at: string | null; created_at: string };
+export const NOMBRE_TRAMITE: Record<Tramite["tipo"], string> = { arrepentimiento: "Arrepentimiento (devolver la plata)", baja: "Baja del servicio", cuenta_borrada: "Borró su cuenta" };
+
+export type Filtro = "todos" | "prueba" | "pagando" | "vencidos" | "espera" | "tramites";
 export const FILTROS: { id: Filtro; texto: string }[] = [
   { id: "todos", texto: "Todos" },
   { id: "prueba", texto: "En prueba" },
   { id: "pagando", texto: "Pagando" },
   { id: "vencidos", texto: "Vencidos" },
   { id: "espera", texto: "Lista de espera" },
+  { id: "tramites", texto: "Trámites" },
 ];
 
 export function filtrar(cuentas: Cuenta[], filtro: Filtro, busqueda = ""): Cuenta[] {

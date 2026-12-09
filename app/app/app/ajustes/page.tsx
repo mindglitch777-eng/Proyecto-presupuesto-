@@ -6,6 +6,7 @@ import { SinConexion } from "@/components/auth/Marco";
 import { obtenerDatos, SinAcceso } from "@/lib/datos";
 import { ConfigFaltante } from "@/lib/supabase/config";
 import { guardarAjustes } from "../acciones";
+import { BorrarCuenta, BotonBaja } from "@/components/legal/Formularios";
 
 export const metadata: Metadata = { title: "Ajustes · En Claro", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -25,6 +26,12 @@ export default async function PaginaAjustes() {
   return (
     <Pantalla seccion="dia" negocio={n.nombre}>
       <Ajustes inicial={{ nombre: n.nombre, ciudad: n.ciudad, comisionPct: n.comisionPct, alertaPct: n.alertaPct, diasDormida: n.diasDormida, redondeo: n.redondeo, fijos: d.fijos }} guardar={guardarAjustes} />
+      <section aria-labelledby="tu-cuenta" className="flex flex-col gap-3">
+        <h2 id="tu-cuenta" className="font-display text-[20px] font-bold text-tinta">Tu cuenta</h2>
+        <BotonBaja />
+        <BorrarCuenta />
+        <p className="text-[14px] text-g2"><a href="/terminos" className="underline">Términos</a> · <a href="/privacidad" className="underline">Privacidad</a> · <a href="/arrepentimiento" className="underline">Botón de arrepentimiento</a></p>
+      </section>
       <form action="/auth/salir" method="post"><button type="submit" className="min-h-[48px] w-full cursor-pointer rounded-xl border border-linea2 bg-white px-6 text-base font-semibold text-tinta">Salir de mi cuenta</button></form>
     </Pantalla>
   );

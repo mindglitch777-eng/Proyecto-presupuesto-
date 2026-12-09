@@ -11,7 +11,7 @@ const BASE = process.env.BASE || "http://127.0.0.1:3100";
   const ok = (t) => console.log("✓", t);
   const sinScroll = async (n) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 360), "scroll horizontal en " + n);
 
-  for (const [ruta, h1] of [["/entrar", "Entrar a tu negocio"], ["/registrarme", "Empezá tus 14 días gratis"], ["/recuperar", "Las contraseñas no se pueden recuperar"], ["/offline", "Sin conexión"]]) {
+  for (const [ruta, h1] of [["/entrar", "Entrar a tu negocio"], ["/registrarme", "Empezá tus 7 días gratis"], ["/recuperar", "Las contraseñas no se pueden recuperar"], ["/offline", "Sin conexión"]]) {
     await page.goto(BASE + ruta, { waitUntil: "networkidle" });
     await page.getByRole("heading", { level: 1, name: h1 }).waitFor();
     await sinScroll(ruta);
@@ -52,6 +52,7 @@ const BASE = process.env.BASE || "http://127.0.0.1:3100";
   await page.goto(BASE + "/registrarme", { waitUntil: "networkidle" });
   await page.getByLabel("Tu mail").fill("ana@gmail.com");
   await page.getByLabel(/Elegí una contraseña/).fill("corta");
+  await page.getByRole("checkbox", { name: /acepto/ }).check();
   await page.getByRole("button", { name: "Crear mi cuenta" }).click();
   await page.waitForFunction(() => /8 caracteres/.test(document.querySelector("form [role=alert]")?.textContent ?? ""));
   ok("registrarme pide 8 caracteres");

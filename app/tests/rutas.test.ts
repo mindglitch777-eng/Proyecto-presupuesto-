@@ -59,12 +59,22 @@ describe("POST /api/lista-espera", () => {
 
   it("sin variables de Supabase falla con 503 y lo marca como falta de configuración", async () => {
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "");
     const res = await anotarse(post("/api/lista-espera", valido));
     expect(res.status).toBe(503);
     const j = await res.json();
     expect(j.config).toBe(true);
     expect(j.error).toMatch(/probá de nuevo/i);
-    expect(console.error).toHaveBeenCalledWith("[lista-espera]", expect.stringContaining("SUPABASE_SERVICE_ROLE_KEY"));
+    expect(console.error).toHaveBeenCalledWith("[lista-espera]", expect.stringContaining("NEXT_PUBLIC_SUPABASE_ANON_KEY"));
+  });
+
+  it("sin la clave secreta usa la pública (así funciona en producción)", async () => {
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "clave-publica");
+    fetchMock.mockResolvedValue(new Response(JSON.stringify([{ numero: 7, ya_estaba: false }]), { status: 200 }));
+    const res = await anotarse(post("/api/lista-espera", valido));
+    expect(res.status).toBe(200);
+    expect(fetchMock.mock.calls[0][1].headers.apikey).toBe("clave-publica");
   });
 
   it("si Supabase falla devuelve 500 sin filtrar el detalle", async () => {

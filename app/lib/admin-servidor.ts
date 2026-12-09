@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
 import { configPublica } from "@/lib/supabase/config";
 import { modoPrueba } from "@/lib/datos";
-import { type Accion, type Anotado, type Cuenta, type EstadoCuenta } from "@/lib/admin";
+import { type Accion, type Anotado, type Cuenta, type EstadoCuenta, type Tramite } from "@/lib/admin";
 
 // El admin tiene usuario y contraseña propios (tabla admin_panel), separados de las cuentas de la app.
 // Al entrar, la base da un código de sesión que se guarda en una cookie que solo ve el servidor.
@@ -57,6 +57,23 @@ export async function listaEspera(): Promise<Anotado[]> {
   return (data ?? []) as Anotado[];
 }
 
+export async function tramites(): Promise<Tramite[]> {
+  if (await modoPrueba()) return memoria.tramites;
+  const { data, error } = await base().rpc("panel_tramites", { p_token: await token() });
+  if (error) throw new Error(`admin_tramites: ${error.message}`);
+  return (data ?? []) as Tramite[];
+}
+
+export async function marcarAtendido(numero: string): Promise<void> {
+  if (await modoPrueba()) {
+    const t = memoria.tramites.find((x) => x.numero === numero);
+    if (t) t.atendido_at = new Date().toISOString();
+    return;
+  }
+  const { error } = await base().rpc("panel_tramite_atendido", { p_token: await token(), p_numero: numero });
+  if (error) throw new Error(error.message);
+}
+
 /** Ejecuta la acción en la base y devuelve el estado nuevo. */
 export async function ejecutar(userId: string, accion: Accion, motivo: string | null): Promise<EstadoCuenta> {
   if (await modoPrueba()) return accionMemoria(userId, accion);
@@ -68,7 +85,7 @@ export async function ejecutar(userId: string, accion: Accion, motivo: string | 
 // ---- Datos de ejemplo, solo con ENCLARO_MODO_PRUEBA=1 (pruebas automáticas y capturas) ----
 const dia = 86_400_000;
 const en = (d: number) => new Date(Date.now() + d * dia).toISOString();
-function ejemplo(): { cuentas: Cuenta[]; espera: Anotado[] } {
+function ejemplo(): { cuentas: Cuenta[]; espera: Anotado[]; tramites: Tramite[] } {
   const base = { rubro: "kiosco", ciudad: "Posadas", bloqueado_desde: null, utm_content: null, bienvenida_hecha: true };
   return {
     cuentas: [
@@ -80,6 +97,10 @@ function ejemplo(): { cuentas: Cuenta[]; espera: Anotado[] } {
     espera: [
       { numero: 12, nombre: "Rubén Acosta", whatsapp: "5493764123456", rubro: "kiosco", ciudad: "Garupá", numero_del_dia: 48000, utm_content: "v8-13", creado: en(-1) },
       { numero: 11, nombre: "Lili", whatsapp: "5493755987654", rubro: "almacen", ciudad: null, numero_del_dia: null, utm_content: null, creado: en(-5) },
+    ],
+    tramites: [
+      { numero: "A1B2C3D4", tipo: "arrepentimiento", email: "almacen.don.tito@ejemplo.com", contacto: "3755 123456", detalle: null, atendido_at: null, created_at: en(-0.2) },
+      { numero: "0F0E0D0C", tipo: "baja", email: "dietetica.sol@ejemplo.com", contacto: null, detalle: null, atendido_at: en(-1), created_at: en(-2) },
     ],
   };
 }

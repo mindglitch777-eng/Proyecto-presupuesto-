@@ -1,7 +1,8 @@
 import { Logo } from "./Iconos";
+import { LEGAL } from "@/lib/legal";
 
-/** Marco común de Términos y Privacidad: borrador con aviso visible de revisión legal. */
-export function PaginaLegal({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+/** Marco común de las páginas legales (términos, privacidad, arrepentimiento y baja). */
+export function PaginaLegal({ titulo, children, vigencia = false }: { titulo: string; children: React.ReactNode; vigencia?: boolean }) {
   return (
     <>
       <div className="toldo" aria-hidden="true" />
@@ -11,15 +12,14 @@ export function PaginaLegal({ titulo, children }: { titulo: string; children: Re
           <a href="/" className="text-[15px] font-medium text-g1 hover:text-hoja">Volver al inicio</a>
         </div>
       </header>
-      <main className="mx-auto flex max-w-[820px] flex-col gap-5 px-5 py-12 text-base leading-[1.7] text-g1">
-        <p role="note" className="rounded-xl border border-ambar/50 bg-crema px-4 py-3 text-[15px] text-oro2">
-          <strong>Borrador.</strong> Este texto todavía no fue revisado por un abogado. Puede cambiar antes de que abramos.
-        </p>
+      <main className="mx-auto flex max-w-[820px] flex-col gap-4 px-5 py-12 text-base leading-[1.7] text-g1">
         <h1 className="font-display text-[clamp(30px,4vw,42px)] font-extrabold tracking-[-0.03em] text-tinta">{titulo}</h1>
+        {vigencia ? <p className="text-[14px] text-g2">Vigente desde el {LEGAL.vigencia}.</p> : null}
         {children}
       </main>
     </>
   );
 }
 
-export const h2 = "mt-4 font-display text-[22px] font-bold text-tinta";
+export const h2 = "mt-5 font-display text-[22px] font-bold text-tinta";
+export const link = "font-semibold text-hoja underline";
