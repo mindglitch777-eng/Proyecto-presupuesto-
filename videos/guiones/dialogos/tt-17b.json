@@ -1,0 +1,78 @@
+{
+ "id": "tt-17b",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "s_f1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años. Arrancá GRITANDO la primera palabra con toda la fuerza, como quien llama a alguien desde la vereda, y seguí con muchísima energía y sonrisa en la voz, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: muchísima energía, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: muchísima energía, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: muchísima energía, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f5": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: muchísima energía, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f6": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: muchísima energía, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f7": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años: muchísima energía, seguro, con sonrisa en la voz y remates con fuerza, ritmo de redes pero a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "s_f1",
+   "texto": "¡KIOSQUERO! Vendés todo el día… ¿y no sabés cuánto ganaste? Armé esto para vos."
+  },
+  {
+   "id": "f2",
+   "quien": "s_f2",
+   "texto": "Le decís 'vendí 120 mil, le pagué al proveedor'… y listo. Ganancia en la mano."
+  },
+  {
+   "id": "f3",
+   "quien": "s_f3",
+   "texto": "¿Cuánto te deben? Lo ves todo. Un toque y les llega el recordatorio por WhatsApp."
+  },
+  {
+   "id": "f4",
+   "quien": "s_f4",
+   "texto": "Y sabés cuál es el producto que más plata te deja. Ese, a la vista."
+  },
+  {
+   "id": "f5",
+   "quien": "s_f5",
+   "texto": "Y ves la plata que tenés dormida en el depósito."
+  },
+  {
+   "id": "f6",
+   "quien": "s_f6",
+   "texto": "Probala 7 días gratis. Los primeros 100 pagan 12.900 por mes."
+  },
+  {
+   "id": "f7",
+   "quien": "s_f7",
+   "texto": "Escribime y te la dejo andando yo."
+  }
+ ]
+}
