@@ -37,7 +37,8 @@
 
 ## Lo que falta
 
-1. **Fase 5 · cobro automático con Mercado Pago** (suscripción mensual, webhook que habilita solo). Hoy se habilita a mano (ver abajo).
+1. **Fase 5 · cobro automático con Mercado Pago: código hecho y base aplicada (10/12)**, falta que el dueño cargue en Cloudflare `MP_ACCESS_TOKEN` y `MP_WEBHOOK_SECRET` y configure el webhook en Mercado Pago. Hasta entonces `/suscribirme` muestra los links de pago de siempre.
+   Cómo funciona: `/suscribirme` crea una suscripción mensual (preapproval sin plan, `external_reference` = id de la cuenta; en prueba arranca al terminar la prueba) y manda a Mercado Pago. El aviso llega a `/api/mercadopago` (firma `x-signature` validada, se consulta el dato real a la API) y la base suma 30 días sola (`cobro_pago`, idempotente). Rechazado → "Atrasado" (3 días de gracia). Baja o borrar cuenta → se cancela también en Mercado Pago. El servidor escribe en la base con `ENCLARO_COBRO_CLAVE` (secreto en Cloudflare, hash en `cobro_config`), sin la clave secreta de Supabase. Código: `lib/mercadopago.ts`, `lib/mp-firma.ts`, `app/api/mercadopago/route.ts`, `app/suscribirme/`, migración `20261210000000_cobro_mercadopago.sql`, pruebas `tests/mercadopago.test.ts` y `supabase/tests/07-cobro.test.sql`.
 2. **Fase 6 · resto del admin:** registros y pagos por video, churn y LTV (el mini admin ya está).
 3. **Legal, del dueño:** CUIT y nombre/razón social del titular (`lib/legal.ts` o `NEXT_PUBLIC_CUIT`), inscribir la base en el Registro de la AAIP (Ley 25.326 art. 21, gratis, por TAD) y una revisión de abogado. La baja **no corta el cobro de Mercado Pago sola**: al ver el trámite en el admin, cancelar el cobro a mano.
 4. Mails (bienvenida, aviso de fin de prueba, recibos): en pausa, el dueño no quiere mails por ahora.
@@ -67,8 +68,8 @@ select public.admin_accion(u.id, 'pagado', 'pagó por link') from auth.users u w
 
 ## Cambios de base de datos
 
-- Aplicados: todo lo que está en `supabase/migrations/` (último: `20261209020000_lista_espera_sin_clave_secreta.sql`).
-- **Pendientes de aplicar:** ninguno (admin, panel, legal y lista de espera aplicados el 9/12).
+- Aplicados: todo lo que está en `supabase/migrations/` (último: `20261210000000_cobro_mercadopago.sql`).
+- **Pendientes de aplicar:** ninguno (admin, panel, legal y lista de espera el 9/12; cobro de Mercado Pago el 10/12).
 - Cambiar la contraseña del admin (con el conector de Supabase): `update public.admin_panel set clave_hash = extensions.crypt('NUEVA', extensions.gen_salt('bf', 10)), fallos = 0, bloqueado_hasta = null where usuario = 'admin'; delete from public.admin_sesiones;`
 - Para sumar otro admin: `insert into public.admins (user_id) select id from auth.users where email = 'mail@ejemplo.com';`
 - Los cambios nuevos se prueban con `npm run test:db` y se aplican con el conector de Supabase (proyecto `en-claro`).

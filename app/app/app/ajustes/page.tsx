@@ -28,6 +28,7 @@ export default async function PaginaAjustes() {
       <Ajustes inicial={{ nombre: n.nombre, ciudad: n.ciudad, comisionPct: n.comisionPct, alertaPct: n.alertaPct, diasDormida: n.diasDormida, redondeo: n.redondeo, fijos: d.fijos }} guardar={guardarAjustes} />
       <section aria-labelledby="tu-cuenta" className="flex flex-col gap-3">
         <h2 id="tu-cuenta" className="font-display text-[20px] font-bold text-tinta">Tu cuenta</h2>
+        <a href="/suscribirme" className="min-h-[52px] rounded-xl border border-linea2 bg-white px-6 text-center text-[17px] leading-[52px] font-semibold text-tinta">Mi suscripción</a>
         <BotonBaja />
         <BorrarCuenta />
         <p className="text-[14px] text-g2"><a href="/terminos" className="underline">Términos</a> · <a href="/privacidad" className="underline">Privacidad</a> · <a href="/arrepentimiento" className="underline">Botón de arrepentimiento</a></p>

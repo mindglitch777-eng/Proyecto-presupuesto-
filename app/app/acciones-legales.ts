@@ -3,6 +3,17 @@
 import { redirect } from "next/navigation";
 import { rpc } from "@/lib/supabase";
 import { supabaseServidor } from "@/lib/supabase/servidor";
+import { cancelarDeCuenta } from "@/lib/mercadopago";
+
+// La baja y el borrado también cancelan la suscripción en Mercado Pago, para que no se cobre más.
+async function cancelarCobro(userId: string | undefined) {
+  if (!userId) return;
+  try {
+    await cancelarDeCuenta(userId);
+  } catch (e) {
+    console.error("[baja] no se pudo cancelar en Mercado Pago", e instanceof Error ? e.message : e);
+  }
+}
 
 export type RespuestaTramite = { ok: true; numero: string; hasta?: string | null } | { ok: false; mensaje: string } | null;
 
@@ -29,6 +40,7 @@ export async function darmeDeBaja(_antes: RespuestaTramite): Promise<RespuestaTr
     const supabase = await supabaseServidor();
     const { data: c } = await supabase.auth.getClaims();
     if (!c?.claims?.sub) redirect("/entrar?siguiente=%2Fbaja");
+    await cancelarCobro(c.claims.sub);
     const { data, error } = await supabase.rpc("darme_de_baja");
     if (error) throw error;
     const fila = (data as { numero: string; hasta: string | null }[])[0];
@@ -45,6 +57,7 @@ export async function borrarMiCuenta(_antes: RespuestaTramite, form: FormData): 
   let numero: string;
   try {
     const supabase = await supabaseServidor();
+    await cancelarCobro((await supabase.auth.getClaims()).data?.claims?.sub);
     const { data, error } = await supabase.rpc("borrar_mi_cuenta");
     if (error || typeof data !== "string") throw error ?? new Error("sin número");
     numero = data;
