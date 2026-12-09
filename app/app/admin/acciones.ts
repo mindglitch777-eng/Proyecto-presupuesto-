@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { ACCIONES, NOMBRE_ESTADO } from "@/lib/admin";
-import { ejecutar, quienMira } from "@/lib/admin-servidor";
+import { redirect } from "next/navigation";
+import { ejecutar, entrarPanel, quienMira, salirPanel } from "@/lib/admin-servidor";
 
 export type RespuestaAdmin = { ok: boolean; mensaje: string } | null;
 
@@ -36,4 +37,18 @@ export async function accionAdmin(_antes: RespuestaAdmin, form: FormData): Promi
     if (m.includes("Solo para el admin")) return { ok: false, mensaje: "No tenés permiso." };
     return { ok: false, mensaje: "No se pudo guardar. Probá de nuevo." };
   }
+}
+
+export async function entrarAdmin(_antes: string | null, form: FormData): Promise<string | null> {
+  const usuario = String(form.get("usuario") ?? "").slice(0, 100);
+  const clave = String(form.get("clave") ?? "").slice(0, 200);
+  if (!usuario || !clave) return "Completá usuario y contraseña.";
+  const error = await entrarPanel(usuario, clave);
+  if (error) return error;
+  redirect("/admin");
+}
+
+export async function salirAdmin() {
+  await salirPanel();
+  redirect("/admin");
 }

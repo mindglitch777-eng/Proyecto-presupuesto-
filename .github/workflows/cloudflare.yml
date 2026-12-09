@@ -51,4 +51,4 @@ jobs:
             echo "$p → $c"; [ "$c" = "200" ] || exit 1
           done
           c=$(curl -s -o /dev/null -w "%{http_code}" "https://en-claro.mindglitch777.workers.dev/admin")
-          echo "/admin → $c (sin sesión tiene que mandar a entrar: 307)"; [ "$c" = "307" ] || exit 1
+          echo "/admin → $c (sin sesión muestra la entrada del admin)"; [ "$c" = "200" ] || exit 1

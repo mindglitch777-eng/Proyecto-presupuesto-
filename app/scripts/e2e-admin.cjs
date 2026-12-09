@@ -12,9 +12,12 @@ const BASE = process.env.BASE || "http://127.0.0.1:3100";
 
   // Sin la cookie de prueba y sin sesión: manda a entrar
   await page.goto(BASE + "/admin");
-  assert.match(page.url(), /\/entrar\?siguiente=%2Fadmin/);
+  await page.getByRole("heading", { name: "Admin de En Claro" }).waitFor();
+  await page.getByLabel("Usuario").waitFor();
+  assert.equal(await page.getByText("Entra por mes").count(), 0);
   assert.equal((await page.request.get(BASE + "/admin/lista-espera")).status(), 404);
-  ok("sin sesión: /admin manda a entrar y el CSV no existe");
+  await page.screenshot({ path: "capturas/admin-entrar.png" });
+  ok("sin sesión: /admin pide usuario y contraseña y el CSV no existe");
 
   await ctx.addCookies([{ name: "enclaro_prueba", value: "1", url: BASE }]);
   assert.equal((await page.request.post(BASE + "/prueba/reiniciar")).status(), 200);

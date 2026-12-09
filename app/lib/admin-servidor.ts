@@ -1,29 +1,58 @@
 import "server-only";
-import { supabaseServidor } from "@/lib/supabase/servidor";
+import { cookies } from "next/headers";
+import { createClient } from "@supabase/supabase-js";
+import { configPublica } from "@/lib/supabase/config";
 import { modoPrueba } from "@/lib/datos";
 import { type Accion, type Anotado, type Cuenta, type EstadoCuenta } from "@/lib/admin";
 
-/** Quién está mirando: "admin", "otro" (logueado pero no es el dueño) o "nadie" (sin sesión). */
-export async function quienMira(): Promise<"admin" | "otro" | "nadie"> {
+// El admin tiene usuario y contraseña propios (tabla admin_panel), separados de las cuentas de la app.
+// Al entrar, la base da un código de sesión que se guarda en una cookie que solo ve el servidor.
+export const COOKIE_PANEL = "enclaro_panel";
+const DURACION = 30 * 24 * 3600; // 30 días, igual que en la base
+
+function base() {
+  const { url, clave } = configPublica();
+  return createClient(url, clave, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+async function token() {
+  return (await cookies()).get(COOKIE_PANEL)?.value ?? "";
+}
+
+/** "admin" si tiene una sesión del panel válida; si no, "nadie" (se le muestra la pantalla de entrar). */
+export async function quienMira(): Promise<"admin" | "nadie"> {
   if (await modoPrueba()) return "admin";
-  const supabase = await supabaseServidor();
-  const { data } = await supabase.auth.getClaims();
-  if (!data?.claims?.sub) return "nadie";
-  // Quién es admin lo decide la base (tabla public.admins), no la app.
-  const { data: soy } = await supabase.rpc("soy_admin");
-  return soy === true ? "admin" : "otro";
+  const t = await token();
+  if (!/^[0-9a-f]{64}$/.test(t)) return "nadie";
+  const { data } = await base().rpc("panel_valido", { p_token: t });
+  return data === true ? "admin" : "nadie";
+}
+
+/** Entrar con usuario y contraseña. Devuelve null si entró, o el mensaje para mostrar. */
+export async function entrarPanel(usuario: string, clave: string): Promise<string | null> {
+  const { data, error } = await base().rpc("panel_entrar", { p_usuario: usuario, p_clave: clave });
+  if (error) return "No se pudo conectar. Probá de nuevo.";
+  if (data === "bloqueado") return "Demasiados intentos. Esperá 15 minutos.";
+  if (typeof data !== "string" || !/^[0-9a-f]{64}$/.test(data)) return "Usuario o contraseña incorrectos.";
+  (await cookies()).set(COOKIE_PANEL, data, { httpOnly: true, secure: true, sameSite: "strict", path: "/admin", maxAge: DURACION });
+  return null;
+}
+
+export async function salirPanel() {
+  const t = await token();
+  if (t) await base().rpc("panel_salir", { p_token: t });
+  (await cookies()).delete({ name: COOKIE_PANEL, path: "/admin" });
 }
 
 export async function cuentas(): Promise<Cuenta[]> {
   if (await modoPrueba()) return memoria.cuentas;
-  const { data, error } = await (await supabaseServidor()).rpc("admin_usuarios");
+  const { data, error } = await base().rpc("panel_usuarios", { p_token: await token() });
   if (error) throw new Error(`admin_usuarios: ${error.message}`);
   return ((data ?? []) as Cuenta[]).map((c) => ({ ...c, precio: c.precio == null ? null : Number(c.precio), cierres: Number(c.cierres) }));
 }
 
 export async function listaEspera(): Promise<Anotado[]> {
   if (await modoPrueba()) return memoria.espera;
-  const { data, error } = await (await supabaseServidor()).rpc("admin_lista_espera");
+  const { data, error } = await base().rpc("panel_lista_espera", { p_token: await token() });
   if (error) throw new Error(`admin_lista_espera: ${error.message}`);
   return (data ?? []) as Anotado[];
 }
@@ -31,7 +60,7 @@ export async function listaEspera(): Promise<Anotado[]> {
 /** Ejecuta la acción en la base y devuelve el estado nuevo. */
 export async function ejecutar(userId: string, accion: Accion, motivo: string | null): Promise<EstadoCuenta> {
   if (await modoPrueba()) return accionMemoria(userId, accion);
-  const { data, error } = await (await supabaseServidor()).rpc("admin_accion", { p_user: userId, p_accion: accion, p_motivo: motivo });
+  const { data, error } = await base().rpc("panel_accion", { p_token: await token(), p_user: userId, p_accion: accion, p_motivo: motivo });
   if (error) throw new Error(error.message);
   return data as EstadoCuenta;
 }

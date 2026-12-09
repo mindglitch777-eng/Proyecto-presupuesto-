@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
 import { Logo } from "@/components/Iconos";
 import { AccionesCuenta } from "@/components/admin/AccionesCuenta";
+import { EntrarAdmin } from "@/components/admin/EntrarAdmin";
+import { salirAdmin } from "./acciones";
 import { ConfigFaltante } from "@/lib/supabase/config";
 import { cuentas as leerCuentas, listaEspera, quienMira } from "@/lib/admin-servidor";
 import { FILTROS, NOMBRE_ESTADO, fecha, filtrar, linkWhatsapp, puedeExtenderPrueba, resumen, vencimiento, type Anotado, type Cuenta, type Filtro } from "@/lib/admin";
@@ -31,9 +32,7 @@ export default async function Admin({ searchParams }: Props) {
   let espera: Anotado[] = [];
   let falta: string | null = null;
   try {
-    const quien = await quienMira();
-    if (quien === "nadie") redirect("/entrar?siguiente=%2Fadmin");
-    if (quien === "otro") notFound(); // para cualquier otro, /admin no existe
+    if ((await quienMira()) === "nadie") return <EntrarAdmin />;
     [todas, espera] = await Promise.all([leerCuentas(), listaEspera()]);
   } catch (e) {
     if (e instanceof ConfigFaltante) falta = `Falta cargar ${e.variable} en Netlify.`;
@@ -48,7 +47,7 @@ export default async function Admin({ searchParams }: Props) {
       <div className="toldo" aria-hidden="true" />
       <header className="mx-auto flex max-w-[620px] items-center justify-between gap-3 px-5 pt-4">
         <span className="flex items-center gap-2.5"><Logo size={28} /><span className="font-display text-[17px] font-extrabold">Admin</span></span>
-        <a href="/app" className="min-h-[44px] rounded-xl px-2 text-[14px] leading-[44px] font-semibold text-g1">Ir a la app</a>
+        <form action={salirAdmin}><button className="min-h-[44px] cursor-pointer rounded-xl px-2 text-[14px] font-semibold text-g1">Salir</button></form>
       </header>
       <main className="mx-auto flex max-w-[620px] flex-col gap-5 px-5 pt-3 pb-16">
         {falta ? <p role="alert" className="rounded-2xl border border-rojo bg-white p-4 text-[15px] font-semibold text-rojo">{falta}</p> : null}
