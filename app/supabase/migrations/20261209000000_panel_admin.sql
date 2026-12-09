@@ -49,7 +49,8 @@ begin
   if not found or fila.clave_hash <> extensions.crypt(coalesce(p_clave, ''), fila.clave_hash) then
     update public.admin_panel
        set fallos = fallos + 1,
-           bloqueado_hasta = case when fallos + 1 >= 5 then now() + interval '15 minutes' else bloqueado_hasta end;
+           bloqueado_hasta = case when fallos + 1 >= 5 then now() + interval '15 minutes' else bloqueado_hasta end
+     where usuario is not null; -- Supabase exige WHERE en los UPDATE que vienen de la web
     return null;
   end if;
   update public.admin_panel set fallos = 0, bloqueado_hasta = null where usuario = fila.usuario;

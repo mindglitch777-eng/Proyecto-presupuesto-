@@ -39,12 +39,14 @@ export async function accionAdmin(_antes: RespuestaAdmin, form: FormData): Promi
   }
 }
 
-export async function entrarAdmin(_antes: string | null, form: FormData): Promise<string | null> {
+export type EntradaAdmin = { error: string; usuario: string } | null;
+
+export async function entrarAdmin(_antes: EntradaAdmin, form: FormData): Promise<EntradaAdmin> {
   const usuario = String(form.get("usuario") ?? "").slice(0, 100);
   const clave = String(form.get("clave") ?? "").slice(0, 200);
-  if (!usuario || !clave) return "Completá usuario y contraseña.";
+  if (!usuario || !clave) return { error: "Completá usuario y contraseña.", usuario };
   const error = await entrarPanel(usuario, clave);
-  if (error) return error;
+  if (error) return { error, usuario }; // el usuario queda escrito; solo se vuelve a poner la contraseña
   redirect("/admin");
 }
 

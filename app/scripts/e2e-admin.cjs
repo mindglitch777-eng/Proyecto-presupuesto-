@@ -17,6 +17,11 @@ const BASE = process.env.BASE || "http://127.0.0.1:3100";
   assert.equal(await page.getByText("Entra por mes").count(), 0);
   assert.equal((await page.request.get(BASE + "/admin/lista-espera")).status(), 404);
   await page.screenshot({ path: "capturas/admin-entrar.png" });
+  await page.getByLabel("Usuario").fill("admin");
+  await page.getByLabel("Contraseña").fill("mal");
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await page.getByRole("alert").waitFor();
+  assert.equal(await page.getByLabel("Usuario").inputValue(), "admin", "el usuario tiene que quedar escrito después de un error");
   ok("sin sesión: /admin pide usuario y contraseña y el CSV no existe");
 
   await ctx.addCookies([{ name: "enclaro_prueba", value: "1", url: BASE }]);
