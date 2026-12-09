@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Visitar la app
         run: |
-          URL=https://en-claro-14do.netlify.app/fundadores
+          URL=https://en-claro.mindglitch777.workers.dev/fundadores
           curl -fsS -o /dev/null -w "1ra visita: %{http_code}\n" "$URL"
           sleep 35
           curl -fsS -o /dev/null -w "2da visita: %{http_code}\n" "$URL"

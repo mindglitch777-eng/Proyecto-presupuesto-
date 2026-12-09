@@ -114,7 +114,7 @@ export function csvListaEspera(filas: Anotado[]): string {
 }
 
 /** Link de WhatsApp con un saludo listo para mandar. */
-export function linkWhatsapp(numero: string, nombre: string, sitio = "https://en-claro-14do.netlify.app"): string {
+export function linkWhatsapp(numero: string, nombre: string, sitio = "https://en-claro.mindglitch777.workers.dev"): string {
   const texto = `Hola ${nombre.trim().split(" ")[0]}, te escribo de En Claro: ya podés usar la app. Si te registrás desde este link sos socio fundador, $12.900 por mes para siempre: ${sitio}/fundadores`;
   return `https://wa.me/${numero.replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;
 }

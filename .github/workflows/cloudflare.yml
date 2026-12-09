@@ -1,0 +1,54 @@
+# Publica la app de En Claro (carpeta app/) en Cloudflare Workers: https://en-claro.mindglitch777.workers.dev
+# Corre sola cuando cambia algo de app/ en la rama de la app, o a mano desde Actions → "Publicar app" → Run workflow.
+# Necesita el secreto CLOUDFLARE_API_TOKEN (plantilla "Edit Cloudflare Workers") en Settings → Secrets → Actions.
+name: Publicar app
+
+on:
+  push:
+    branches: [ccr-a2a72fb7-oo68gx]
+    paths: ["app/**", ".github/workflows/cloudflare.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-app
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Revisar que esté el secreto
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Falta el secreto CLOUDFLARE_API_TOKEN: cargalo en Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+      - name: Armar y publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 0f3f43b2f153770dd376fa6e30a54a71
+        run: npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy
+      - name: Revisar que la app responda
+        run: |
+          sleep 10
+          for p in / /fundadores /entrar; do
+            c=$(curl -s -o /dev/null -w "%{http_code}" "https://en-claro.mindglitch777.workers.dev$p")
+            echo "$p → $c"; [ "$c" = "200" ] || exit 1
+          done
+          c=$(curl -s -o /dev/null -w "%{http_code}" "https://en-claro.mindglitch777.workers.dev/admin")
+          echo "/admin → $c (sin sesión tiene que mandar a entrar: 307)"; [ "$c" = "307" ] || exit 1

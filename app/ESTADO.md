@@ -5,9 +5,10 @@
 
 ## Links
 
-- App en producción: https://en-claro-14do.netlify.app
-- Socios fundadores: https://en-claro-14do.netlify.app/fundadores
-- Admin (solo el dueño): https://en-claro-14do.netlify.app/admin
+- App en producción (Cloudflare Workers, gratis): https://en-claro.mindglitch777.workers.dev
+- Socios fundadores: https://en-claro.mindglitch777.workers.dev/fundadores
+- Admin (solo el dueño): https://en-claro.mindglitch777.workers.dev/admin
+- Vieja en Netlify (congelada en la versión del 20/11 porque se acabaron los créditos): https://en-claro-14do.netlify.app
 - Informe de pruebas: https://claude.ai/artifact/3757SvLftn3ZRyv4wnvQvC
 - Fuente única del producto: `app/BRIEF.md` · Errores conocidos y arreglos: `app/PROBLEMAS.md`
 
@@ -43,7 +44,7 @@
 ## Cómo se habilita a alguien que pagó (mientras no haya cobro automático)
 
 1. La persona paga con el link de Mercado Pago de `/suscribirme` y te pasa el **mail con el que se registró**.
-2. Entrá a https://en-claro-14do.netlify.app/admin con tu cuenta, buscá el mail y tocá **«Pagó: +30 días»**.
+2. Entrá a https://en-claro.mindglitch777.workers.dev/admin con tu cuenta, buscá el mail y tocá **«Pagó: +30 días»**.
    Si paga antes de vencer, los 30 días se suman al final y no pierde días. El plan y el precio no se tocan.
 3. La persona recarga la app y ya tiene acceso.
 
@@ -53,7 +54,12 @@ Si el admin no anda, el mismo cambio por SQL (pedíselo al chat de Claude con el
 select public.admin_accion(u.id, 'pagado', 'pagó por link') from auth.users u where lower(u.email) = lower('mail@ejemplo.com');
 ```
 
-## Variables en Netlify
+## Publicación
+
+- Cada push que toca `app/` en la rama `ccr-a2a72fb7-oo68gx` publica solo con `.github/workflows/cloudflare.yml` (secreto `CLOUDFLARE_API_TOKEN` en GitHub). También a mano: Actions → «Publicar app» → Run workflow.
+- Configuración: `app/wrangler.jsonc`, `app/open-next.config.ts`; valores públicos en `app/.env.production`. Probar local: `npm run cf:preview`.
+
+## Variables (antes en Netlify)
 
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (solo servidor), `NEXT_PUBLIC_LINK_PAGO_FUNDADOR` ($12.900),
 `NEXT_PUBLIC_LINK_PAGO` ($19.900), `NEXT_PUBLIC_WHATSAPP`, `APP_URL`, `HOST_CANONICO`. Nunca `ENCLARO_MODO_PRUEBA` en producción.
