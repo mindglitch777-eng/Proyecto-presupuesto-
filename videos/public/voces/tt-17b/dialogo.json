@@ -1,0 +1,48 @@
+{
+ "firmas": {
+  "s_f1": "8bd865ff329c7b1f",
+  "s_f2": "8add4a4d2f92d92a",
+  "s_f3": "59c3efb93dbbe6b5",
+  "s_f4": "150d4d250cc76ed9",
+  "s_f5": "bd3b0b6864672eff",
+  "s_f6": "f0e5c8fc47b178ed",
+  "s_f7": "1461783abdf02f30"
+ },
+ "frases": {
+  "f1": {
+   "quien": "s_f1",
+   "texto": "¡KIOSQUERO! Vendés todo el día… ¿y no sabés cuánto ganaste? Armé esto para vos.",
+   "dur": 6.66
+  },
+  "f2": {
+   "quien": "s_f2",
+   "texto": "Le decís 'vendí 120 mil, le pagué al proveedor'… y listo. Ganancia en la mano.",
+   "dur": 6.46
+  },
+  "f3": {
+   "quien": "s_f3",
+   "texto": "¿Cuánto te deben? Lo ves todo. Un toque y les llega el recordatorio por WhatsApp.",
+   "dur": 4.88
+  },
+  "f4": {
+   "quien": "s_f4",
+   "texto": "Y sabés cuál es el producto que más plata te deja. Ese, a la vista.",
+   "dur": 4.6
+  },
+  "f5": {
+   "quien": "s_f5",
+   "texto": "Y ves la plata que tenés dormida en el depósito.",
+   "dur": 2.84
+  },
+  "f6": {
+   "quien": "s_f6",
+   "texto": "Probala 7 días gratis. Los primeros 100 pagan 12.900 por mes.",
+   "dur": 5.18
+  },
+  "f7": {
+   "quien": "s_f7",
+   "texto": "Escribime y te la dejo andando yo.",
+   "dur": 2.5
+  }
+ }
+}
