@@ -43,6 +43,7 @@ import { SalirDeLaPC, durTT13 } from "./tt/SalirDeLaPC";
 import { CuantoTeDeben, durTT14 } from "./tt/CuantoTeDeben";
 import { LaTorre as TorreTT15, durTT15 } from "./tt/LaTorre";
 import { ElProveedor, durTT16 } from "./tt/ElProveedor";
+import { MiBarrio, durTT17b } from "./tt/MiBarrio";
 import { SinEscribir, durTT17 } from "./tt/SinEscribir";
 import { LlegasAl20, durTT18 } from "./tt/LlegasAl20";
 import { KioscoVsKiosco, durTT19 } from "./tt/KioscoVsKiosco";
@@ -403,6 +404,15 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{ guion: "tt-18", gancho: 0, voz: null, palabras: null }}
+    />
+    <Composition
+      id="Video-tt-17-Barrio"
+      component={MiBarrio}
+      durationInFrames={Math.round(durTT17b() * FPS)}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ guion: "tt-17b", gancho: 0, voz: null, palabras: null }}
     />
     <Composition
       id="Video-tt-17-SinEscribir"
