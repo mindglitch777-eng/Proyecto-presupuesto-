@@ -11,3 +11,6 @@ public/lector/
 supabase/.temp/
 supabase/.branches/
 .supa.env
+.open-next/
+.wrangler/
+.dev.vars

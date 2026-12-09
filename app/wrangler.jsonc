@@ -1,0 +1,15 @@
+// Cloudflare Workers: la app de En Claro (Next.js con OpenNext). Se publica con `npm run cf:deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "en-claro",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Variables del servidor (las NEXT_PUBLIC_ van en .env.production porque se meten en la app al armarla).
+  "vars": {
+    "APP_URL": "https://en-claro.mindglitch777.workers.dev",
+    "HOST_CANONICO": ""
+  }
+}
