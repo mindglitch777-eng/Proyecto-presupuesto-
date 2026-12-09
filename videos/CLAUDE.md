@@ -211,6 +211,13 @@
 - Las demos `tt-*` se graban como las `fb-*` (`app/scripts/grabar-v8.cjs`, toques de dedo y micrófono simulado); `tocar` lleva el botón al
   centro si queda tapado por la barra de abajo.
 
+## TT-17 "Armé esta app para los kioscos de mi barrio" (09/12)
+- `Video-tt-17-Barrio` (`src/tt/MiBarrio.tsx`): 7 escenas atadas a 7 frases de Orus (`guiones/dialogos/tt-17b.json`, voces en `public/voces/tt-17b/`).
+  Cámara 2D por claves con latigazo de entrada en cada escena (`latigo`), desenfoque solo en los movimientos rápidos (`vel − 0,55`).
+  Pantallas reales reusadas: cierre por voz y resultado (`tomas/tt-18`), Fiados + "Recordale por WhatsApp" (`tomas/p3`), ranking de Precios (`tomas/v8-12`).
+  Barra fija de WhatsApp desde el precio; subtítulos grandes por tramos de 4 palabras repartidos por letras dentro de cada frase.
+- Si la instalación de voz en Actions se cuelga (pasó: 20 min en "Instalar ffmpeg…"), cancelar y volver a correr la corrida.
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
