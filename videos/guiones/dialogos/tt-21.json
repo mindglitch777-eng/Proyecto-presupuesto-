@@ -36,11 +36,6 @@
    "nombre": "Orus",
    "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años cómplice y con energía, hablándole directo al que mira, a velocidad natural, sin apurarte. Leé exactamente esto:",
    "respaldo": false
-  },
-  "s_f3": {
-   "nombre": "Kore",
-   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño, como una mujer argentina de 35 años que llama a su pareja desde la puerta de la cocina, de noche, cansada pero cariñosa, a velocidad natural. Leé exactamente esto:",
-   "respaldo": false
   }
  },
  "frases": [
@@ -53,11 +48,6 @@
    "id": "f2",
    "quien": "s_f2",
    "texto": "Código, precio, cantidad… código, precio, cantidad…"
-  },
-  {
-   "id": "f3",
-   "quien": "s_f3",
-   "texto": "¿Venís a comer?"
   },
   {
    "id": "f4",

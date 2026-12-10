@@ -16,7 +16,8 @@ import { O, Tito } from "./personajes";
 // contada como un secuestro de dibujo animado: el kiosco es el villano, la computadora lo ata con cables, le crece la barba,
 // la milanesa se congela, el ticket de 3 metros no dice la ganancia. Truco: pantalla real de la app (tt-18). Guion: guiones/TT-21-KIOSCO-REHEN.md.
 
-const FR = dialogo.frases as Record<string, { dur: number }>;
+// La línea de la pareja ("¿Venís a comer?") va en globos de texto, sin voz: 1,7 s fijos.
+const FR = { ...(dialogo.frases as Record<string, { dur: number }>), f3: { dur: 1.7 } };
 const IDS = ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8"];
 const AIRE: Record<string, number> = { f1: 0.15, f2: 0.12, f3: 0.12, f4: 0.12, f5: 0.45, f6: 0.15, f7: 0.15, f8: 0.1 };
 const linea = () => lineaDeVoz(FR, IDS, AIRE, 0.2);
@@ -171,7 +172,7 @@ const Cables: React.FC<{ t: number; cortado: number }> = ({ t, cortado }) => (
 const Pieza: React.FC<{ children: React.ReactNode }> = ({ children }) => <>{children}</>;
 
 function tramoSub(t: number, T: Record<string, number>, d: (id: string) => number) {
-  for (const id of IDS) {
+  for (const id of IDS.filter((x) => x !== "f3")) {
     const a = T[id], dd = d(id);
     if (t < a - 0.05 || t > a + dd + 0.15) continue;
     const pal = TXT[id].split(" ");
@@ -297,21 +298,39 @@ export const Rehen: React.FC<VideoProps> = () => {
   }
 
   // ===== 3 · "¿Venís a comer?": la puerta, la silueta, la milanesa humeando =====
-  sonidos.push({ en: a3 - 0.05, sfx: "whoosh", vol: 0.5 }, { en: a3 + 0.02, sfx: "cajon", vol: 0.45 });
+  const no3 = a3 + 0.85;
+  sonidos.push({ en: a3 - 0.05, sfx: "whoosh", vol: 0.5 }, { en: a3 + 0.02, sfx: "cajon", vol: 0.45 }, { en: a3 + 0.3, sfx: "click", vol: 0.5 }, { en: no3 - 0.05, sfx: "whoosh", vol: 0.5 }, { en: no3, sfx: "thump", vol: 0.5 });
+  golpes.push([no3, 6]);
   if (escena === 3) {
-    const c = camara(t, [...latigo(a3, 120, 320, 1.1, -1), { t: a3 + 0.3, x: 120, y: 320, z: 1.18, r: 0, d: 1 }]);
-    const abre = entra((t - a3) / 0.3);
-    capa = (
-      <Mundo c={c}>
-        <div style={S({ left: -200, top: -200, width: 760, height: 1040, background: "#141830" })} />
-        <div style={S({ left: 50, top: 140, width: 150, height: 330, background: `linear-gradient(#FFE6A8, #FFB347)`, border: `6px solid ${O}` })}>
-          <div style={S({ left: 75, top: 330, width: 0, height: 0 })}><Silueta w={118} /></div>
-        </div>
-        <div style={S({ left: 50, top: 140, width: 150, height: 330, background: "#5A3A22", border: `6px solid ${O}`, transformOrigin: "0 50%", transform: `perspective(400px) rotateY(${-abre * 70}deg)` })} />
-        <div style={S({ left: 0, top: 470, width: 360, height: 300, background: "#0B0E1C" })} />
-        <div style={S({ left: 200 + 150 * (1 - abre), top: 260 - 160, width: 260, height: 300, opacity: 0 })} />
-      </Mundo>
+    const globo = (texto: string, desde: number, x: number, y: number, cola: number, color = BLANCO) => (
+      <div style={S({ left: x, top: y, transform: `scale(${sp(t - desde, 1.2, 18, 0.45)}) rotate(${cola * -3}deg)`, transformOrigin: `${cola < 0 ? "20%" : "80%"} 100%` })}>
+        <div style={S({ left: 0, top: 0, padding: "8px 14px", borderRadius: 18, background: color, border: `4px solid ${O}`, font: `900 24px ${DISP}`, color: O, whiteSpace: "nowrap", boxShadow: "0 6px 0 #0006" })}>{texto}</div>
+        <div style={S({ left: cola < 0 ? 22 : 130, top: 46, width: 0, height: 0, borderLeft: "10px solid transparent", borderRight: "10px solid transparent", borderTop: `18px solid ${O}` })} />
+      </div>
     );
+    if (t < no3) {
+      const c = camara(t, [...latigo(a3, 120, 320, 1.1, -1), { t: a3 + 0.3, x: 130, y: 320, z: 1.2, r: 0, d: 0.6 }]);
+      const abre = entra((t - a3) / 0.3);
+      capa = (
+        <Mundo c={c}>
+          <div style={S({ left: -200, top: -200, width: 760, height: 1040, background: "#141830" })} />
+          <div style={S({ left: 50, top: 140, width: 150, height: 330, background: "linear-gradient(#FFE6A8, #FFB347)", border: `6px solid ${O}` })}>
+            <div style={S({ left: 75, top: 330, width: 0, height: 0 })}><Silueta w={118} /></div>
+          </div>
+          <div style={S({ left: 50, top: 140, width: 150, height: 330, background: "#5A3A22", border: `6px solid ${O}`, transformOrigin: "0 50%", transform: `perspective(400px) rotateY(${-abre * 70}deg)` })} />
+          <div style={S({ left: -200, top: 470, width: 760, height: 300, background: "#0B0E1C" })} />
+          {t > a3 + 0.3 && globo("¿Venís a comer?", a3 + 0.3, 30, 110, -1)}
+        </Mundo>
+      );
+    } else {
+      const c = camara(t, [...latigo(no3, 150, 330, 1.35), { t: no3 + 0.3, x: 150, y: 320, z: 1.45, r: 0, d: 0.6 }]);
+      capa = (
+        <Mundo c={c}>
+          <Cuarto t={t} barba={0.58} tecla={1} hojas={4} />
+          <div style={S({ left: 0, top: 0, transform: `translateX(${Math.sin(t * 40) * 4}px)` })}>{globo("¡NO PUEDO!", no3 + 0.05, 52, 170, 1, "#FFE0E0")}</div>
+        </Mundo>
+      );
+    }
   }
 
   // ===== 4 · La milanesa se congela · ENTER gigante =====
