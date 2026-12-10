@@ -231,6 +231,9 @@
 ## TT-23 "Le preguntamos a 3 kiosqueros cuánto ganan" (10/12)
 - `Video-tt-23-CuantoGanan` (`src/tt/tres/CuantoGanan.tsx`): `Microfono` de notero, `Zocalo` de TV, `Respuestas` (3 casilleros que se llenan). Reusa `Fachada` (ahora con `toldo` y `pared`), `Elba` y `Papelito` de `Carteles.tsx`. Voces con una toma por personaje (4 pedidos a Gemini para 10 frases).
 
+## TT-24 "Vendía bien y cerró igual" (10/12)
+- `Video-tt-24-Hospital` (`src/tt/tres/Hospital.tsx`): `KioscoPaciente` (ojos triste/x/feliz, termómetro, curita, `palido`), `Monitor` de latidos con % (línea plana en "¡Lo perdemos!"), `Gorro` de cirujano. La curva de salud baja 88 → 0 por escenas y vuelve a 100 con el rayo. El corte de la toma de Rubén salió mal (f5 corto, f8 largo) y se arregló a mano con ffmpeg sobre los mp3.
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
