@@ -1,0 +1,54 @@
+{
+ "firmas": {
+  "s_f1": "6ce91bb318d654e9",
+  "s_f2": "742802402f0c8e6e",
+  "s_f3": "56d522d029f9f50d",
+  "s_f4": "a3762337ebb6eff2",
+  "s_f5": "05212a6fc186165c",
+  "s_f6": "25b2a1be653d678b",
+  "s_f7": "496a88c6b907f432",
+  "s_f8": "9b9e67f2c241339f"
+ },
+ "frases": {
+  "f1": {
+   "quien": "s_f1",
+   "texto": "¡Cinco carteles para no fiar… y el quinto es el único que funciona!",
+   "dur": 4.8
+  },
+  "f2": {
+   "quien": "s_f2",
+   "texto": "Uno: hoy no se fía, mañana sí… y al otro día: ¡ya es mañana!",
+   "dur": 4.86
+  },
+  "f3": {
+   "quien": "s_f3",
+   "texto": "Dos: solo a mayores de cien años… y vino doña Elba, con documento.",
+   "dur": 4.82
+  },
+  "f4": {
+   "quien": "s_f4",
+   "texto": "Tres: si fío, que me parta un rayo… y chamuscado, siguió anotando.",
+   "dur": 5.5
+  },
+  "f5": {
+   "quien": "s_f5",
+   "texto": "Cuatro: la lista de deudores en la puerta… ahora nadie le habla, y nadie pagó.",
+   "dur": 6.98
+  },
+  "f6": {
+   "quien": "s_f6",
+   "texto": "Y el cuaderno ya suma noventa y seis mil pesos.",
+   "dur": 5.16
+  },
+  "f7": {
+   "quien": "s_f7",
+   "texto": "El quinto no es un cartel: la app te dice quién te debe, y con un toque le mandás un recordatorio por WhatsApp.",
+   "dur": 6.82
+  },
+  "f8": {
+   "quien": "s_f8",
+   "texto": "Mandáselo al que le fía a todo el barrio… ¿y tu cartel qué dice?",
+   "dur": 4.08
+  }
+ }
+}
