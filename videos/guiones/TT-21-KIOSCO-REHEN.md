@@ -1,11 +1,13 @@
-# TT-21 · "Tu sistema te tomó de rehén" (≈ 31 s, 2D)
+# TT-21 · "Tu kiosco te tiene de rehén" (≈ 31 s, 2D)
 
 > Variante del TT-13 (el que más vistas tuvo): **el mismo dolor**, cargar todo en la computadora de noche y no saber cuánto ganaste,
-> contado desde otro ángulo. En el TT-13 la computadora es una herramienta lenta; acá es **un secuestrador**: te ata a la silla
-> mientras tu familia cena. Humor exagerado de dibujo animado con dolor humano real (la hora, la cena fría) y alivio al final.
+> contado desde otro ángulo. **El secuestrador es el kiosco** (palabras simples, cualquiera lo entiende): la persiana es una boca,
+> el toldo son cejas enojadas y la computadora es su arma, que te ata a la silla con los cables mientras tu familia cena.
+> Humor exagerado de dibujo animado con dolor humano real (la hora, la cena fría) y alivio al final.
 > Protagonista: **Tito** (el de las ojeras, de la lámina de los 3 kiosqueros), así la serie tiene caras que se repiten.
 
-- **Gancho (tipo 2, contradicción):** "TU SISTEMA TE TOMÓ DE REHÉN" (6 palabras) + reloj 00:47 + contador de productos cargados.
+- **Gancho (tipo 2, contradicción):** "TU KIOSCO TE TIENE DE REHÉN" (6 palabras) + reloj 00:47 + contador de productos cargados.
+- Ganchos alternativos para probar en otra publicación (sección 10.4): "SON LAS 12 Y SEGUÍS EN EL KIOSCO" · "TU KIOSCO NO TE DEJA IR A CENAR".
 - **Disparadores de compartir:** identidad ("ese soy yo a la medianoche") + mandárselo a alguien ("al que sigue cargando a medianoche") + risa.
 - **Palabra clave:** "cerrar la caja" / "cargar ventas" (cuadro 0, voz y descripción).
 - **Voces:** narrador Orus (segunda persona, humor con bronca). La pareja, una sola línea, voz femenina de Gemini (Kore), desde la puerta, en silueta.
@@ -14,7 +16,7 @@
 
 | Seg. | Voz | Qué se ve (exagerado) | Sonido |
 |---|---|---|---|
-| 0–2,5 | **Orus:** "Son las doce y cuarenta… y seguís cargando ventas." | **Cuadro 0:** Tito atado a la silla por los cables de la computadora, que se mueven como tentáculos. El monitor tiene ojos enojados (mismo estilo que el cuaderno monstruo). Reloj de pared **00:47** con las agujas girando. Contador arriba: **"PRODUCTOS CARGADOS: 1.847"** corriendo. Cae gigante **"TU SISTEMA TE TOMÓ DE REHÉN"**. | Golpe + bip-bip del lector como ametralladora |
+| 0–2,5 | **Orus:** "Son las doce y cuarenta… y el kiosco no te suelta." | **Cuadro 0:** el kiosco de noche con cara de villano (persiana-boca con dientes, toldo-cejas enojadas). Adentro, Tito atado a la silla por los cables de la computadora, que se mueven como tentáculos. Reloj de pared **00:47** con las agujas girando. Contador arriba: **"PRODUCTOS CARGADOS: 1.847"** corriendo. Cae gigante **"TU KIOSCO TE TIENE DE REHÉN"**. | Golpe + bip-bip del lector como ametralladora |
 | 2,5–5 | **Orus:** "Código, precio, cantidad… código, precio, cantidad…" | El lector de códigos dispara; los códigos de barra llueven. El teclado se estira como acordeón. **A Tito le crece la barba hasta el piso** y le sale una telaraña en el codo. El calendario de la pared pierde hojas. | Tecleo a lo loco, bip en cada código |
 | 5–6,5 | **Pareja (Kore):** "¿Venís a comer?" | Silueta en la puerta iluminada. Corte a la mesa: el plato de milanesas echa humito… | Puerta, platos |
 | 6,5–9 | **Orus:** "Lo peor no es la hora… es lo que pasa cuando terminás." | …el humito se apaga, la milanesa se **congela con escarcha** y le cae un cartelito "FRÍA". **Re-gancho:** zoom de golpe a la cara de Tito, que termina de cargar y aprieta ENTER con todo. | Viento helado, silencio, ENTER gigante |
@@ -24,7 +26,7 @@
 | 21–26 | **Orus:** "Mandáselo al que sigue cargando a medianoche. Comentá KIOSCO." | Tito se sienta a la mesa con la familia (siluetas de espaldas), la milanesa se descongela y vuelve a humear. Arriba: **"¿A qué hora terminás vos?"** y la caja de comentario que escribe "KIOSCO". Chip: "7 días gratis · $12.900 por mes, primeros 100". | Cubiertos, risas de fondo, tecleo |
 | 26–27 | — | **Loop:** la cámara vuelve a la pared y el reloj salta a **00:47**: queda igual que el cuadro 0. | Bip del lector |
 
-**Palabras de voz:** 9 + 6 + 3 + 11 + 9 + 13 + 11 + 9 = **71**, unos 31 s a velocidad natural (sin acelerar).
+**Palabras de voz:** 10 + 6 + 3 + 11 + 9 + 13 + 11 + 9 = **72**, unos 31 s a velocidad natural (sin acelerar).
 **Detalle para volver a ver:** la barba de Tito crece un poco más en cada corte y el reloj adelanta solo cada vez que la cámara vuelve a la pared.
 **Números en pantalla:** 1.847 productos (contador de la escena), $120.000 y $24.000 (salen de la pantalla real de la demo tt-18), 2 h × 30 = 60 h = 5 días de 12 h de kiosco.
 
@@ -48,7 +50,7 @@
 | 14 | CTA con precio "por mes" (en pantalla; en TikTok el precio también va en el comentario fijado) | ½ |
 | 15 | Último cuadro = cuadro 0 | ✔ |
 | 16 | Palabra clave en pantalla, voz y descripción | ✔ |
-| 17 | 71 palabras ≈ 31 s | ✔ |
+| 17 | 72 palabras ≈ 31 s | ✔ |
 | 18 | Una unidad por número, rojo/verde | ✔ |
 | 19 | Ningún plano quieto > 1,5 s | ✔ |
 | 20 | Sin "(ejemplo)", sin marcas | ✔ |
