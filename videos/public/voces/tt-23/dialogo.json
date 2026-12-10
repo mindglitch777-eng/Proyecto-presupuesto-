@@ -2,7 +2,8 @@
  "firmas": {
   "notero": "b62f1f5de66a5545",
   "nora": "719818167c5ecee3",
-  "ruben": "1be79e1ea23f2d6b"
+  "ruben": "1be79e1ea23f2d6b",
+  "tito": "f0510d471a7cf81e"
  },
  "frases": {
   "f1": {
@@ -49,6 +50,11 @@
    "quien": "ruben",
    "texto": "¡Un montón!… creo… ¿cuenta lo que me deben?",
    "dur": 3.32
+  },
+  "f5": {
+   "quien": "tito",
+   "texto": "A ver… vendí ciento veinte, menos el preventista, menos la luz, menos… ¿me prestás los dedos?",
+   "dur": 7.92
   }
  }
 }
