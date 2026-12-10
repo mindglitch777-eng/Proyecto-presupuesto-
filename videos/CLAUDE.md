@@ -218,6 +218,10 @@
   Barra fija de WhatsApp desde el precio; subtítulos grandes por tramos de 4 palabras repartidos por letras dentro de cada frase.
 - Si la instalación de voz en Actions se cuelga (pasó: 20 min en "Instalar ffmpeg…"), cancelar y volver a correr la corrida.
 
+## TT-20 "Los 3 kiosqueros" (10/12)
+- `Video-tt-20-TresKiosqueros` (`src/tt/tres/TresKiosqueros.tsx`): 8 escenas atadas a 8 frases de Orus. Personajes SVG reutilizables en `src/tt/tres/personajes.tsx` (`Ruben` feliz/llora/shock, `Tito` manija/panico/aplastado, `Nora` sospecha/calma/gana; `busto` para primeros planos, `t` para animar). Lámina: composición `Lamina-3-Kiosqueros`.
+- Usa las piezas exportadas de `MiBarrio.tsx` (cámara, `Tel`, `Golpe`, `Chip`, `Subtitulo`). `Voces` ahora deja sonar cada frase hasta 9 s (antes 6: cortaba frases largas).
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
