@@ -24,7 +24,7 @@ export const Voces: React.FC<{ carpeta: string; T: Record<string, number>; ids: 
   return (
     <>
       {ids.filter((id) => archivos.includes(`voces/${carpeta}/${id}.mp3`)).map((id) => (
-        <Sequence key={id} from={Math.round(T[id] * fps)} durationInFrames={Math.round(6 * fps)} layout="none">
+        <Sequence key={id} from={Math.round(T[id] * fps)} durationInFrames={Math.round(9 * fps)} layout="none">
           <Html5Audio src={staticFile(`voces/${carpeta}/${id}.mp3`)} volume={1} />
         </Sequence>
       ))}

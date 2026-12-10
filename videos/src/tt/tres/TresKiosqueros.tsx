@@ -508,7 +508,7 @@ export const TresKiosqueros: React.FC<VideoProps> = () => {
             return (
               <React.Fragment key={i}>
                 <Pj x={p.x} y={p.y} w={p.w} sx={s} sy={s * (i === 2 ? 0.7 : 1)} rot={Math.sin(t * 4 + i) * 3}>{p.el}</Pj>
-                <div style={S({ left: p.x - 20 + (i === 1 ? 44 : 0), top: p.y + (i === 1 ? -230 : 6), width: 40, height: 40, borderRadius: 20, background: p.col, border: `3px solid ${O}`, font: `900 24px/34px ${DISP}`, color: BLANCO, textAlign: "center", transform: `scale(${s})` })}>{p.l}</div>
+                <div style={S({ left: p.x - 20 + (i === 1 ? 46 : 0), top: p.y + (i === 1 ? 14 : 6), width: 40, height: 40, borderRadius: 20, background: p.col, border: `3px solid ${O}`, font: `900 24px/34px ${DISP}`, color: BLANCO, textAlign: "center", transform: `scale(${s})` })}>{p.l}</div>
               </React.Fragment>
             );
           })}
