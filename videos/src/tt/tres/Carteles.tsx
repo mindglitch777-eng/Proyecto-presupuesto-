@@ -46,7 +46,7 @@ const COLORES = ["#E5383B", "#2F6FD6", "#16794A", "#B15C8A", "#F5A524", "#6D4C9F
 
 // ---------- piezas ----------
 /** Cartel de cartón escrito con fibrón. */
-const Cartel: React.FC<{ texto: string; w?: number; rot?: number; tachado?: number }> = ({ texto, w = 156, rot = -4, tachado = 0 }) => (
+export const Cartel: React.FC<{ texto: string; w?: number; rot?: number; tachado?: number }> = ({ texto, w = 156, rot = -4, tachado = 0 }) => (
   <div style={S({ left: -w / 2, top: -w * 0.38, width: w, height: w * 0.76, transform: `rotate(${rot}deg)` })}>
     <div style={S({ inset: 0, background: "#E9C98F", border: `4px solid ${O}`, borderRadius: 4, boxShadow: "0 8px 0 #0005, inset 0 0 0 6px #D9B474" })} />
     <div style={S({ left: w / 2 - 5, top: -12, width: 10, height: 10, borderRadius: "50%", background: "#888", border: `3px solid ${O}` })} />
@@ -60,7 +60,7 @@ const Cartel: React.FC<{ texto: string; w?: number; rot?: number; tachado?: numb
 );
 
 /** Doña Elba: 101 años, rodete, anteojos, bastón. Pies en (0, 0), ancho w. */
-const Elba: React.FC<{ w: number; t: number; paso: number }> = ({ w, t, paso }) => (
+export const Elba: React.FC<{ w: number; t: number; paso: number }> = ({ w, t, paso }) => (
   <svg viewBox="0 0 100 170" width={w} height={w * 1.7} style={{ left: -w / 2, top: -w * 1.7, overflow: "visible" }}>
     <line x1={80} y1={92} x2={86 + Math.sin(paso) * 3} y2={168} stroke="#5A3A22" strokeWidth={6} strokeLinecap="round" />
     <rect x={34} y={130} width={10} height={36} rx={4} fill="#E6B89C" transform={`rotate(${Math.sin(paso) * 10} 39 130)`} />
@@ -80,12 +80,12 @@ const Elba: React.FC<{ w: number; t: number; paso: number }> = ({ w, t, paso }) 
 );
 
 /** La fachada del kiosco de Rubén: toldo, ventana-mostrador con Rubén adentro, persiana donde se cuelgan los carteles. */
-const Fachada: React.FC<{ t: number; ruben: React.ReactNode; noche?: number; hollin?: number; cuaderno?: number }> = ({ t, ruben, noche = 0, hollin = 0, cuaderno = 0 }) => (
+export const Fachada: React.FC<{ t: number; ruben: React.ReactNode; noche?: number; hollin?: number; cuaderno?: number; toldo?: string; pared?: string }> = ({ t, ruben, noche = 0, hollin = 0, cuaderno = 0, toldo = ROJO, pared = "#F3E6CF" }) => (
   <>
     <div style={S({ left: -300, top: -300, width: 960, height: 1240, background: "linear-gradient(#7FC8FF, #D6F0FF)" })} />
     <div style={S({ left: -300, top: 470, width: 960, height: 500, background: "#B9B2A6", borderTop: `5px solid ${O}` })} />
     <div style={S({ left: -300, top: 560, width: 960, height: 400, background: "#7d7a74" })} />
-    <div style={S({ left: 14, top: 96, width: 332, height: 376, background: "#F3E6CF", border: `5px solid ${O}` })} />
+    <div style={S({ left: 14, top: 96, width: 332, height: 376, background: pared, border: `5px solid ${O}` })} />
     {/* ventana con Rubén */}
     <div style={S({ left: 30, top: 176, width: 160, height: 220, background: "#FFF6D8", border: `5px solid ${O}`, overflow: "hidden" })}>
       {[0, 1, 2].map((r) => <div key={r} style={S({ left: 0, right: 0, top: 30 + r * 46, height: 4, background: "#C9B08A" })} />)}
@@ -105,7 +105,7 @@ const Fachada: React.FC<{ t: number; ruben: React.ReactNode; noche?: number; hol
       {Array.from({ length: 16 }, (_, i) => <div key={i} style={S({ left: 0, right: 0, top: 10 + i * 18, height: 3, background: "#7C808C" })} />)}
     </div>
     {/* toldo */}
-    <div style={S({ left: 0, top: 128, width: 360, height: 52, border: `5px solid ${O}`, background: `repeating-linear-gradient(90deg, ${ROJO} 0 30px, #fff 30px 60px)`, borderRadius: "0 0 14px 14px", transform: `skewX(${Math.sin(t * 2) * 1.5}deg)` })} />
+    <div style={S({ left: 0, top: 128, width: 360, height: 52, border: `5px solid ${O}`, background: `repeating-linear-gradient(90deg, ${toldo} 0 30px, #fff 30px 60px)`, borderRadius: "0 0 14px 14px", transform: `skewX(${Math.sin(t * 2) * 1.5}deg)` })} />
     {noche > 0 && <div style={S({ left: -300, top: -300, width: 960, height: 1240, background: "#0A0F2E", opacity: noche * 0.72 })} />}
     {hollin > 0 && <div style={S({ left: 30, top: 176, width: 160, height: 220, background: "radial-gradient(circle at 50% 45%, #000a, transparent 70%)", opacity: hollin })} />}
   </>
@@ -128,7 +128,7 @@ const Casilleros: React.FC<{ t: number; tachados: number[]; activo: number; cinc
   </div>
 );
 
-const Globo: React.FC<{ t: number; desde: number; x: number; y: number; texto: string; color?: string; size?: number }> = ({ t, desde, x, y, texto, color = BLANCO, size = 22 }) =>
+export const Globo: React.FC<{ t: number; desde: number; x: number; y: number; texto: string; color?: string; size?: number }> = ({ t, desde, x, y, texto, color = BLANCO, size = 22 }) =>
   t < desde ? null : (
     <div style={S({ left: x, top: y, transform: `scale(${sp(t - desde, 1.2, 18, 0.45)})`, transformOrigin: "30% 100%" })}>
       <div style={S({ left: 0, top: 0, padding: "6px 12px", borderRadius: 16, background: color, border: `4px solid ${O}`, font: `900 ${size}px ${DISP}`, color: O, whiteSpace: "nowrap", boxShadow: "0 5px 0 #0006" })}>{texto}</div>
@@ -136,7 +136,7 @@ const Globo: React.FC<{ t: number; desde: number; x: number; y: number; texto: s
     </div>
   );
 
-const Papelito: React.FC<{ rot: number }> = ({ rot }) => (
+export const Papelito: React.FC<{ rot: number }> = ({ rot }) => (
   <div style={S({ left: -20, top: -12, width: 40, height: 24, background: "#FFFBEA", border: `2px solid ${O}`, transform: `rotate(${rot}deg)`, font: `13px/20px ${MARKER}`, color: ROJO, textAlign: "center" })}>FIADO</div>
 );
 
