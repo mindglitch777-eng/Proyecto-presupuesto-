@@ -1,0 +1,88 @@
+{
+ "id": "tt-20",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "s_f1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator de carrera argentino de 35 años: arrancá con muchísima fuerza, como presentando una pelea, y terminá con suspenso en la pregunta, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator argentino de 35 años contando una historia de barrio con humor: pícaro, con mucha energía y sonrisa en la voz, remates con picardía, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator argentino de 35 años: un remate de humor, con una pausa cómica en los puntos suspensivos y tono de 'pobre tipo', a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator argentino de 35 años contando una historia de barrio con humor: pícaro, con mucha energía y sonrisa en la voz, remates con picardía, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f5": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator argentino de 35 años: un remate de humor, con una pausa cómica en los puntos suspensivos y tono de 'pobre tipo', a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f6": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator argentino de 35 años: bajá la voz como contando un chisme del barrio, con misterio y picardía, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f7": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator argentino de 35 años: revelación sorprendida y feliz, cada parte con más fuerza, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f8": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator argentino de 35 años: pregunta cómplice al que mira, con sonrisa, y cierre con energía, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "s_f1",
+   "texto": "¡Tres kiosqueros, misma cuadra! Uno solo llega a fin de mes, ¿cuál?"
+  },
+  {
+   "id": "f2",
+   "quien": "s_f2",
+   "texto": "Rubén, el buenazo: le fía a todo el barrio."
+  },
+  {
+   "id": "f3",
+   "quien": "s_f3",
+   "texto": "El cuaderno creció tanto… que se lo comió."
+  },
+  {
+   "id": "f4",
+   "quien": "s_f4",
+   "texto": "Tito: le compra todo al preventista."
+  },
+  {
+   "id": "f5",
+   "quien": "s_f5",
+   "texto": "Depósito lleno… y la caja vacía."
+  },
+  {
+   "id": "f6",
+   "quien": "s_f6",
+   "texto": "Y Nora… dicen que es tacaña, pero de noche hace algo raro."
+  },
+  {
+   "id": "f7",
+   "quien": "s_f7",
+   "texto": "Le habla al celular, y sabe cuánto ganó, a quién cobrarle y qué le deja plata."
+  },
+  {
+   "id": "f8",
+   "quien": "s_f8",
+   "texto": "¿Vos sos Rubén, Tito o Nora? Comentá KIOSCO y probala siete días gratis."
+  }
+ ]
+}
