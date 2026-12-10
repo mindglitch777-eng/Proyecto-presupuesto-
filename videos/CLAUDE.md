@@ -234,6 +234,9 @@
 ## TT-24 "Vendía bien y cerró igual" (10/12)
 - `Video-tt-24-Hospital` (`src/tt/tres/Hospital.tsx`): `KioscoPaciente` (ojos triste/x/feliz, termómetro, curita, `palido`), `Monitor` de latidos con % (línea plana en "¡Lo perdemos!"), `Gorro` de cirujano. La curva de salud baja 88 → 0 por escenas y vuelve a 100 con el rayo. El corte de la toma de Rubén salió mal (f5 corto, f8 largo) y se arregló a mano con ffmpeg sobre los mp3.
 
+## TT-25 "¿Quién se lleva cuánto?" (10/12)
+- `Video-tt-25-QuienSeLleva` (`src/tt/tres/Torta.tsx`): `Torta` vista desde arriba en diagonal (`scaleY`), porciones como cuñas SVG con `clipPath` (el "$1.000" se parte de verdad) y costados dibujados en una pasada aparte (si no, el costado de una porción tapa la cara de la siguiente). Invitados: `Preventista`, `CasaGalera`, `Enchufe`, `Posnet` que muerde, `Polilla`, `Gorrito`. La misma torta es el gráfico de la comparación.
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
