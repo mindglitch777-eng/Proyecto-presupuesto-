@@ -1,0 +1,48 @@
+{
+ "firmas": {
+  "s_f1": "6673732247e43ee5",
+  "s_f2": "e5c7e87189e54b67",
+  "s_f4": "18e2d9c1464fc599",
+  "s_f5": "964f1569bd578083",
+  "s_f6": "771c0f9d6e268b0c",
+  "s_f7": "2cedb924849ef503",
+  "s_f8": "ddf1b884fde512b7"
+ },
+ "frases": {
+  "f1": {
+   "quien": "s_f1",
+   "texto": "¡Son las doce y cuarenta… y el kiosco no te suelta!",
+   "dur": 3.98
+  },
+  "f2": {
+   "quien": "s_f2",
+   "texto": "Código, precio, cantidad… código, precio, cantidad…",
+   "dur": 7.46
+  },
+  "f4": {
+   "quien": "s_f4",
+   "texto": "Lo peor no es la hora… es lo que pasa cuando terminás.",
+   "dur": 5.82
+  },
+  "f5": {
+   "quien": "s_f5",
+   "texto": "Te dice cuánto vendiste… ¿y cuánto ganaste? Ni idea.",
+   "dur": 3.88
+  },
+  "f6": {
+   "quien": "s_f6",
+   "texto": "Dos horas por noche: sesenta por mes… cinco días enteros de kiosco, regalados.",
+   "dur": 7.44
+  },
+  "f7": {
+   "quien": "s_f7",
+   "texto": "Ahora mirá: veinte segundos hablándole al celular… y sabés cuánto ganaste.",
+   "dur": 4.5
+  },
+  "f8": {
+   "quien": "s_f8",
+   "texto": "Mandáselo al que sigue cargando a medianoche. Comentá KIOSCO.",
+   "dur": 4.12
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "tt-21",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "s_f1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta un secuestro con humor: arrancá con mucha fuerza y bronca cómplice, como dando una noticia de último momento, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años imitando a alguien agotado que repite lo mismo como un robot, cada vez más cansado y monótono, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años bajando la voz con suspenso pícaro, como anticipando lo peor, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f5": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años con ironía y humor: la primera parte seria, la pregunta con picardía y 'Ni idea' seco, como remate de chiste, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f6": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años con bronca contenida, cada número con más peso, y 'regalados' fuerte, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f7": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años con alivio y entusiasmo, como mostrando un truco que cambia todo, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f8": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años cómplice y con energía, hablándole directo al que mira, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f3": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño, como una mujer argentina de 35 años que llama a su pareja desde la puerta de la cocina, de noche, cansada pero cariñosa, a velocidad natural. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "s_f1",
+   "texto": "¡Son las doce y cuarenta… y el kiosco no te suelta!"
+  },
+  {
+   "id": "f2",
+   "quien": "s_f2",
+   "texto": "Código, precio, cantidad… código, precio, cantidad…"
+  },
+  {
+   "id": "f3",
+   "quien": "s_f3",
+   "texto": "¿Venís a comer?"
+  },
+  {
+   "id": "f4",
+   "quien": "s_f4",
+   "texto": "Lo peor no es la hora… es lo que pasa cuando terminás."
+  },
+  {
+   "id": "f5",
+   "quien": "s_f5",
+   "texto": "Te dice cuánto vendiste… ¿y cuánto ganaste? Ni idea."
+  },
+  {
+   "id": "f6",
+   "quien": "s_f6",
+   "texto": "Dos horas por noche: sesenta por mes… cinco días enteros de kiosco, regalados."
+  },
+  {
+   "id": "f7",
+   "quien": "s_f7",
+   "texto": "Ahora mirá: veinte segundos hablándole al celular… y sabés cuánto ganaste."
+  },
+  {
+   "id": "f8",
+   "quien": "s_f8",
+   "texto": "Mandáselo al que sigue cargando a medianoche. Comentá KIOSCO."
+  }
+ ]
+}

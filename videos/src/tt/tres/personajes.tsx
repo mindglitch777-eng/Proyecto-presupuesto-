@@ -252,20 +252,20 @@ export const Ruben: React.FC<Props<ExprA>> = ({ expr, t = 0, busto, style }) => 
 
 // ─────────────────────────── B · TITO, "EL COMPULSIVO" ───────────────────────────
 // Flaco, largo, pelo parado, ojos de no dormir. Le compra todo al preventista: la torre de cajas se le viene encima.
-export const Tito: React.FC<Props<ExprB>> = ({ expr, t = 0, busto, style }) => {
+export const Tito: React.FC<Props<ExprB> & { atado?: boolean; barba?: number; cajas?: boolean }> = ({ expr, t = 0, busto, style, atado = false, barba = 0, cajas = true }) => {
   const aplast = expr === "aplastado";
   const tiemb = expr === "panico" ? Math.sin(t * 60) * 2 : 0;
   return (
     <Lienzo vb={busto ? "80 0 240 290" : "0 0 400 640"} style={style}>
       <ellipse cx={210} cy={626} rx={140} ry={13} fill="rgba(0,0,0,.18)" />
       {/* torre de cajas que se balancea */}
-      <g transform={`rotate(${Math.sin(t * 2) * 2.5} 330 600)`}>
+      {!atado && cajas && <g transform={`rotate(${Math.sin(t * 2) * 2.5} 330 600)`}>
         <Caja x={332} y={576} />
         <Caja x={338} y={512} rot={4} txt="OFERTA" />
         <Caja x={328} y={448} rot={-5} txt="x 48" />
         <Caja x={344} y={384} rot={7} />
         <Caja x={332} y={322} rot={-9} txt="LLEVÁ 3" />
-      </g>
+      </g>}
       {/* piernas largas */}
       <rect x={164} y={430} width={32} height={182} rx={12} fill="#3B4A6B" stroke={O} strokeWidth={SW} />
       <rect x={206} y={430} width={32} height={182} rx={12} fill="#3B4A6B" stroke={O} strokeWidth={SW} />
@@ -280,6 +280,7 @@ export const Tito: React.FC<Props<ExprB>> = ({ expr, t = 0, busto, style }) => {
       {/* cuello con nuez */}
       <rect x={186} y={248} width={28} height={60} fill={PIEL} stroke={O} strokeWidth={SW} />
       <circle cx={202} cy={284} r={6} fill={PIEL_S} />
+      {!atado && <>
       {/* brazo izquierdo: el celular en la oreja (el preventista del otro lado) */}
       <Brazo d="M160 314 Q92 336 106 216" manga="#E7E3DA" ancho={26} />
       <rect x={88} y={150} width={30} height={56} rx={7} fill="#232323" stroke={O} strokeWidth={SW} transform="rotate(-14 103 178)" />
@@ -293,6 +294,15 @@ export const Tito: React.FC<Props<ExprB>> = ({ expr, t = 0, busto, style }) => {
         <rect x={286} y={170} width={30} height={13} rx={6.5} fill={PIEL} stroke={O} strokeWidth={4} transform="rotate(-35 300 176)" />
         <Bola cx={320} cy={186} rx={24} ry={22} fill={PIEL} sombra={PIEL_S} luz={false} />
       </g>
+      </>}
+      {atado && (
+        <g fill="none" strokeLinecap="round">
+          {[330, 372, 414].map((y, i) => {
+            const d = `M108 ${y + 6} Q150 ${y - 10 + Math.sin(t * 5 + i) * 6} 200 ${y} T292 ${y + 4}`;
+            return <g key={i}><path d={d} stroke={O} strokeWidth={22} /><path d={d} stroke={["#3A3F55", "#C62828", "#4B5563"][i]} strokeWidth={13} /></g>;
+          })}
+        </g>
+      )}
       {/* cabeza */}
       <g transform={`translate(${tiemb} 0) ${aplast ? "translate(0 60) scale(1 .72) translate(0 -60)" : ""}`}>
         <ellipse cx={116} cy={168} rx={16} ry={25} fill={PIEL} stroke={O} strokeWidth={SW} />
@@ -332,6 +342,14 @@ export const Tito: React.FC<Props<ExprB>> = ({ expr, t = 0, busto, style }) => {
             <path d="M160 248 Q200 236 240 248" stroke={O} strokeWidth={6} fill="none" strokeLinecap="round" />
             <path d="M206 246 Q206 286 222 284 Q236 280 228 246 Z" fill="#E0606A" stroke={O} strokeWidth={4} />
           </g>
+        )}
+        {barba > 0.01 && (
+          <path
+            d={`M146 222 Q150 270 ${170 + Math.sin(t * 3) * 4} ${250 + barba * 360} Q200 ${270 + barba * 380} ${230 + Math.sin(t * 3 + 1) * 4} ${250 + barba * 360} Q250 270 254 222 Q200 250 146 222 Z`}
+            fill="#2B2320"
+            stroke={O}
+            strokeWidth={SW}
+          />
         )}
         <path d="M200 150 Q246 208 218 226 Q200 232 190 216 Z" fill="#E9A07C" stroke={O} strokeWidth={SW} />
         {(expr === "manija" || expr === "panico") && (
