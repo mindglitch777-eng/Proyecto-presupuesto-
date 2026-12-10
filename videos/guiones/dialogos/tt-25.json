@@ -1,0 +1,83 @@
+{
+ "id": "tt-25",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "locutor": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de programa de humor, canchero, con picardía y ritmo de redes, voz grave de 40 años, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "tito": {
+   "nombre": "Puck",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 40 años, acelerado, entusiasmado y exagerado, que festeja en un cumpleaños, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "ruben": {
+   "nombre": "Umbriel",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 60 años, gordito y buenazo, generoso y alegre, que reparte torta a todos, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una mujer argentina de 45 años, firme y segura, canchera y segura, que explica con una sonrisa de superada, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "locutor",
+   "texto": "De cada mil pesos que vende un kiosco… ¿quién se lleva cuánto?"
+  },
+  {
+   "id": "f2",
+   "quien": "tito",
+   "texto": "¡Llegó la torta! ¡Mil pesos de venta, a repartir!"
+  },
+  {
+   "id": "f3",
+   "quien": "locutor",
+   "texto": "Primero el preventista, que se lleva la porción más grande."
+  },
+  {
+   "id": "f4",
+   "quien": "locutor",
+   "texto": "Después el alquiler, la luz… y la tarjeta, que muerde."
+  },
+  {
+   "id": "f5",
+   "quien": "ruben",
+   "texto": "¡Y una porcioncita para el Tano, otra para la Marta, anotalo en el cuaderno!"
+  },
+  {
+   "id": "f6",
+   "quien": "locutor",
+   "texto": "¿Y para el dueño?"
+  },
+  {
+   "id": "f7",
+   "quien": "tito",
+   "texto": "¿Esto? ¿Esto es lo mío?"
+  },
+  {
+   "id": "f8",
+   "quien": "locutor",
+   "texto": "Y ni la miga le dejaron."
+  },
+  {
+   "id": "f9",
+   "quien": "nora",
+   "texto": "Yo corto distinto: la app me dice qué producto me deja porción grande, y cuál me deja miga."
+  },
+  {
+   "id": "f10",
+   "quien": "locutor",
+   "texto": "No importa cuánto vendés: importa cuánto te queda de cada venta."
+  },
+  {
+   "id": "f11",
+   "quien": "locutor",
+   "texto": "¿Cuánto te queda a vos de cada mil pesos? Contalo en los comentarios."
+  }
+ ]
+}

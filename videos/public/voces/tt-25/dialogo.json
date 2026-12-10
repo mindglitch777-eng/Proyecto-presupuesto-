@@ -1,0 +1,65 @@
+{
+ "firmas": {
+  "locutor": "a9e7a25931f7c645",
+  "tito": "9dd68c77f3be26fc",
+  "ruben": "aa365e8a028bfba4",
+  "nora": "d84dce83a0bc4aef"
+ },
+ "frases": {
+  "f1": {
+   "quien": "locutor",
+   "texto": "De cada mil pesos que vende un kiosco… ¿quién se lleva cuánto?",
+   "dur": 4.02
+  },
+  "f3": {
+   "quien": "locutor",
+   "texto": "Primero el preventista, que se lleva la porción más grande.",
+   "dur": 3.78
+  },
+  "f4": {
+   "quien": "locutor",
+   "texto": "Después el alquiler, la luz… y la tarjeta, que muerde.",
+   "dur": 4.44
+  },
+  "f6": {
+   "quien": "locutor",
+   "texto": "¿Y para el dueño?",
+   "dur": 0.84
+  },
+  "f8": {
+   "quien": "locutor",
+   "texto": "Y ni la miga le dejaron.",
+   "dur": 1.58
+  },
+  "f10": {
+   "quien": "locutor",
+   "texto": "No importa cuánto vendés: importa cuánto te queda de cada venta.",
+   "dur": 4.5
+  },
+  "f11": {
+   "quien": "locutor",
+   "texto": "¿Cuánto te queda a vos de cada mil pesos? Contalo en los comentarios.",
+   "dur": 3.68
+  },
+  "f2": {
+   "quien": "tito",
+   "texto": "¡Llegó la torta! ¡Mil pesos de venta, a repartir!",
+   "dur": 4.36
+  },
+  "f7": {
+   "quien": "tito",
+   "texto": "¿Esto? ¿Esto es lo mío?",
+   "dur": 1.5
+  },
+  "f5": {
+   "quien": "ruben",
+   "texto": "¡Y una porcioncita para el Tano, otra para la Marta, anotalo en el cuaderno!",
+   "dur": 6.52
+  },
+  "f9": {
+   "quien": "nora",
+   "texto": "Yo corto distinto: la app me dice qué producto me deja porción grande, y cuál me deja miga.",
+   "dur": 6.8
+  }
+ }
+}
