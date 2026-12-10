@@ -45,6 +45,7 @@ import { LaTorre as TorreTT15, durTT15 } from "./tt/LaTorre";
 import { ElProveedor, durTT16 } from "./tt/ElProveedor";
 import { MiBarrio, durTT17b } from "./tt/MiBarrio";
 import { LaminaTresKiosqueros } from "./tt/tres/Lamina";
+import { TresKiosqueros, durTT20 } from "./tt/tres/TresKiosqueros";
 import { SinEscribir, durTT17 } from "./tt/SinEscribir";
 import { LlegasAl20, durTT18 } from "./tt/LlegasAl20";
 import { KioscoVsKiosco, durTT19 } from "./tt/KioscoVsKiosco";
@@ -415,6 +416,7 @@ export const Root: React.FC = () => (
       height={1920}
       defaultProps={{ guion: "tt-17b", gancho: 0, voz: null, palabras: null }}
     />
+    <Composition id="Video-tt-20-TresKiosqueros" component={TresKiosqueros} durationInFrames={Math.round(durTT20() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-20", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Lamina-3-Kiosqueros" component={LaminaTresKiosqueros} durationInFrames={1} fps={FPS} width={1080} height={1920} />
     <Composition
       id="Video-tt-17-SinEscribir"

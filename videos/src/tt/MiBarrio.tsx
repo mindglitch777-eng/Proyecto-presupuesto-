@@ -38,14 +38,14 @@ const VIOLETA = "#3B0FA8", VIOLETA2 = "#16053F", MAGENTA = "#FF2E88", AMARILLO =
 const NARANJA = "#FF6B1A", CIELO = "#1E6BFF", NOCHE = "#0D1030", BLANCO = "#FFFFFF", ORO = "#FFC400", WA = "#25D366";
 const TELEFONO = "3756 43-2246";
 
-const S = (x: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...x });
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const ip = (t: number, a: number, b: number) => clamp((t - a) / Math.max(0.001, b - a), 0, 1);
-const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const S = (x: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...x });
+export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+export const ip = (t: number, a: number, b: number) => clamp((t - a) / Math.max(0.001, b - a), 0, 1);
+export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // ---------- cámara 2D por claves (latigazo expo in-out, velocidad para el desenfoque) ----------
-type K = { t: number; x: number; y: number; z: number; r: number; d?: number };
-function camara(t: number, ks: K[]) {
+export type K = { t: number; x: number; y: number; z: number; r: number; d?: number };
+export function camara(t: number, ks: K[]) {
   let i = 0;
   while (i + 1 < ks.length && ks[i + 1].t <= t) i++;
   const a = ks[Math.max(0, i - 1)], b = ks[i];
@@ -54,13 +54,13 @@ function camara(t: number, ks: K[]) {
   const vel = i === 0 ? 0 : Math.sin(Math.PI * p) * Math.min(1, Math.hypot(b.x - a.x, b.y - a.y) / 150 + Math.abs(b.z - a.z) * 0.7);
   return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), z: lerp(a.z, b.z, e), r: lerp(a.r, b.r, e), blur: Math.max(0, vel - 0.55) * 9 };
 }
-const Mundo: React.FC<{ c: ReturnType<typeof camara>; children: React.ReactNode }> = ({ c, children }) => (
+export const Mundo: React.FC<{ c: ReturnType<typeof camara>; children: React.ReactNode }> = ({ c, children }) => (
   <div style={S({ left: 0, top: 0, width: 360, height: 640, transformOrigin: "0 0", transform: `translate(180px, 320px) rotate(${c.r}deg) scale(${c.z}) translate(${-c.x}px, ${-c.y}px)`, filter: c.blur > 0.4 ? `blur(${c.blur}px)` : undefined })}>{children}</div>
 );
 /** Entrada en latigazo: la cámara llega desde un costado, girada, y frena en el encuadre. */
-const latigo = (a: number, x: number, y: number, z: number, lado = 1): K[] => [{ t: -9, x: x + 260 * lado, y: y - 40, z: z * 0.9, r: 9 * lado }, { t: a, x, y, z, r: 0, d: 0.32 }];
+export const latigo = (a: number, x: number, y: number, z: number, lado = 1): K[] => [{ t: -9, x: x + 260 * lado, y: y - 40, z: z * 0.9, r: 9 * lado }, { t: a, x, y, z, r: 0, d: 0.32 }];
 
-const FondoColor: React.FC<{ t: number; a: string; b: string; rayas?: string }> = ({ t, a, b, rayas = "#ffffff0f" }) => (
+export const FondoColor: React.FC<{ t: number; a: string; b: string; rayas?: string }> = ({ t, a, b, rayas = "#ffffff0f" }) => (
   <div style={S({ left: -200, top: -200, width: 760, height: 1040 })}>
     <div style={S({ inset: 0, background: `radial-gradient(60% 45% at 50% 45%, ${a}, ${b})` })} />
     <div style={S({ inset: 0, background: `repeating-linear-gradient(-45deg, transparent 0 24px, ${rayas} 24px 48px)`, transform: `translateX(${(t * 34) % 67.9}px)` })} />
@@ -68,7 +68,7 @@ const FondoColor: React.FC<{ t: number; a: string; b: string; rayas?: string }> 
 );
 
 // ---------- celular con la grabación real ----------
-const Tel: React.FC<{ src: string; r: number; w: number; alto: number; barra?: boolean; children?: React.ReactNode }> = ({ src, r, w, alto, barra = false, children }) => {
+export const Tel: React.FC<{ src: string; r: number; w: number; alto: number; barra?: boolean; children?: React.ReactNode }> = ({ src, r, w, alto, barra = false, children }) => {
   const sh = w * alto, bh = barra ? (w * 24) / 360 : 0, m = 7;
   return (
     <div style={S({ left: -w / 2 - m, top: -(sh + bh) / 2 - m, width: w + 2 * m, height: sh + bh + 2 * m, borderRadius: 28, background: "linear-gradient(145deg,#2a2f45,#07080f)", boxShadow: "0 30px 60px #0009, inset 0 0 0 2px #3a3f55" })}>
@@ -85,7 +85,7 @@ const Tel: React.FC<{ src: string; r: number; w: number; alto: number; barra?: b
     </div>
   );
 };
-const Toque: React.FC<{ t: number; en: number; x: number; y: number }> = ({ t, en, x, y }) => {
+export const Toque: React.FC<{ t: number; en: number; x: number; y: number }> = ({ t, en, x, y }) => {
   const k = ip(t, en, en + 0.55);
   if (t < en || k >= 1) return null;
   return <div style={S({ left: x - 26, top: y - 26, width: 52, height: 52, borderRadius: 26, border: `4px solid ${MAGENTA}`, background: "#ff2e8833", transform: `scale(${0.5 + k * 1.4})`, opacity: 1 - k })} />;
@@ -176,7 +176,7 @@ const Avion: React.FC<{ rot: number }> = ({ rot }) => (
     <path d="M16 15 L34 0 L13 13 Z" fill="#d9e1ee" />
   </svg>
 );
-const IconoWA: React.FC<{ size: number }> = ({ size }) => (
+export const IconoWA: React.FC<{ size: number }> = ({ size }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" style={{ position: "static", display: "block" }}>
     <path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#fff" />
     <path d="M11.5 9.5c.4-.9 1-.9 1.4-.9h1c.3 0 .7 0 1 .8l1 2.4c.1.3.1.6-.1.9l-.7.9c-.2.3-.3.5 0 .9.9 1.5 2.1 2.6 3.7 3.4.3.2.6.1.8-.1l1-1.2c.3-.3.6-.3.9-.2l2.4 1.1c.4.2.6.4.6.7 0 .9-.3 1.9-1.2 2.5-.9.6-2.4.9-4.5 0-2.6-1.1-5-3.3-6.3-5.9-1.1-2.1-.7-3.9-.1-4.9z" fill={WA} />
@@ -220,7 +220,7 @@ const CajaCarton: React.FC<{ t: number; abre: number; i: number }> = ({ t, abre,
 };
 
 // ---------- textos ----------
-const Golpe: React.FC<{ t: number; desde: number; hasta?: number; texto: React.ReactNode; top: number; size?: number; color?: string; fondo?: string; rot?: number; sombra?: string }> = ({ t, desde, hasta = 999, texto, top, size = 52, color = BLANCO, fondo, rot = 0, sombra = "#0007" }) => {
+export const Golpe: React.FC<{ t: number; desde: number; hasta?: number; texto: React.ReactNode; top: number; size?: number; color?: string; fondo?: string; rot?: number; sombra?: string }> = ({ t, desde, hasta = 999, texto, top, size = 52, color = BLANCO, fondo, rot = 0, sombra = "#0007" }) => {
   const d = t - desde;
   if (d < 0 || t >= hasta) return null;
   const sal = hasta - t < 0.12 ? (hasta - t) / 0.12 : 1;
@@ -232,7 +232,7 @@ const Golpe: React.FC<{ t: number; desde: number; hasta?: number; texto: React.R
     </div>
   );
 };
-const Chip: React.FC<{ t: number; desde: number; hasta: number; texto: string; top: number; fondo?: string; color?: string; size?: number }> = ({ t, desde, hasta, texto, top, fondo = NOCHE, color = AMARILLO, size = 20 }) => {
+export const Chip: React.FC<{ t: number; desde: number; hasta: number; texto: string; top: number; fondo?: string; color?: string; size?: number }> = ({ t, desde, hasta, texto, top, fondo = NOCHE, color = AMARILLO, size = 20 }) => {
   if (t < desde || t >= hasta) return null;
   const s = sp(t - desde, 1.12, 18, 0.5) * (hasta - t < 0.1 ? (hasta - t) / 0.1 : 1);
   return (
@@ -262,7 +262,7 @@ function tramoSub(t: number, T: Record<string, number>, d: (id: string) => numbe
   }
   return null;
 }
-const Subtitulo: React.FC<{ t: number; tramo: { texto: string; desde: number } | null; top: number }> = ({ t, tramo, top }) => {
+export const Subtitulo: React.FC<{ t: number; tramo: { texto: string; desde: number } | null; top: number }> = ({ t, tramo, top }) => {
   if (!tramo) return null;
   const s = 0.9 + 0.1 * entra((t - tramo.desde) / 0.12);
   return (

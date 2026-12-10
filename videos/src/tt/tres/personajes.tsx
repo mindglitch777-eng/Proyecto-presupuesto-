@@ -32,7 +32,7 @@ const Bola: React.FC<{ cx: number; cy: number; rx: number; ry?: number; fill: st
   );
 };
 
-const estrella = (cx: number, cy: number, R: number, r: number, n = 5, rot = 0) =>
+export const estrella = (cx: number, cy: number, R: number, r: number, n = 5, rot = 0) =>
   Array.from({ length: n * 2 }, (_, i) => {
     const a = rot - Math.PI / 2 + (i * Math.PI) / n;
     const d = i % 2 ? r : R;
@@ -100,7 +100,7 @@ const Brazo: React.FC<{ d: string; manga: string; ancho?: number }> = ({ d, mang
   </g>
 );
 
-const Gota: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+export const Gota: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
   <path
     transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}
     d="M0 -16 Q11 0 9 7 Q6 15 0 15 Q-6 15 -9 7 Q-11 0 0 -16 Z"
@@ -110,7 +110,7 @@ const Gota: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x,
   />
 );
 
-const Caja: React.FC<{ x: number; y: number; rot?: number; txt?: string }> = ({ x, y, rot = 0, txt = "PROMO" }) => (
+export const Caja: React.FC<{ x: number; y: number; rot?: number; txt?: string }> = ({ x, y, rot = 0, txt = "PROMO" }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot})`}>
     <rect x={-48} y={-32} width={96} height={64} rx={4} fill="#C99457" stroke={O} strokeWidth={SW} />
     <rect x={-48} y={-32} width={96} height={14} fill="#B07C42" stroke={O} strokeWidth={3} />
