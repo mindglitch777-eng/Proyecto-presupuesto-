@@ -1,0 +1,48 @@
+{
+ "firmas": {
+  "s_f1": "292bbde9030a2b2c",
+  "s_f2": "a878f1b397c934b1",
+  "s_f3": "9bc82db96fcb24f2",
+  "s_f4": "beeaf6d413339e05",
+  "s_f5": "0f7942f78861acaf",
+  "s_f6": "dcf47fd4b8ddcda0",
+  "s_f8": "89b8bb466d26e51f"
+ },
+ "frases": {
+  "f1": {
+   "quien": "s_f1",
+   "texto": "¡Tres kiosqueros, misma cuadra! Uno solo llega a fin de mes, ¿cuál?",
+   "dur": 4.82
+  },
+  "f2": {
+   "quien": "s_f2",
+   "texto": "Rubén, el buenazo: le fía a todo el barrio.",
+   "dur": 3.78
+  },
+  "f3": {
+   "quien": "s_f3",
+   "texto": "El cuaderno creció tanto… que se lo comió.",
+   "dur": 4.14
+  },
+  "f4": {
+   "quien": "s_f4",
+   "texto": "Tito: le compra todo al preventista.",
+   "dur": 2.94
+  },
+  "f5": {
+   "quien": "s_f5",
+   "texto": "Depósito lleno… y la caja vacía.",
+   "dur": 3.76
+  },
+  "f6": {
+   "quien": "s_f6",
+   "texto": "Y Nora… dicen que es tacaña, pero de noche hace algo raro.",
+   "dur": 6.58
+  },
+  "f8": {
+   "quien": "s_f8",
+   "texto": "¿Vos sos Rubén, Tito o Nora? Comentá KIOSCO y probala siete días gratis.",
+   "dur": 6.02
+  }
+ }
+}
