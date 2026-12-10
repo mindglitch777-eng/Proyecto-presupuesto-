@@ -40,13 +40,13 @@ const MARKER = `"Permanent Marker", ${BODY}`;
 
 // ---------- piezas ----------
 /** Personaje parado con los pies en (x, y) y ancho w. */
-const Pj: React.FC<{ x: number; y: number; w: number; rot?: number; sx?: number; sy?: number; children: React.ReactElement<{ style?: React.CSSProperties }> }> = ({ x, y, w, rot = 0, sx = 1, sy = 1, children }) => (
+export const Pj: React.FC<{ x: number; y: number; w: number; rot?: number; sx?: number; sy?: number; children: React.ReactElement<{ style?: React.CSSProperties }> }> = ({ x, y, w, rot = 0, sx = 1, sy = 1, children }) => (
   <div style={S({ left: x - w / 2, top: y - w * 1.55, width: w, height: w * 1.6, transformOrigin: "50% 97%", transform: `rotate(${rot}deg) scale(${sx}, ${sy})` })}>
     {React.cloneElement(children, { style: { width: w, height: w * 1.6 } })}
   </div>
 );
 
-const KioscoFrente: React.FC<{ color: string; letra: string; w: number; luz?: number }> = ({ color, letra, w, luz = 0 }) => (
+export const KioscoFrente: React.FC<{ color: string; letra: string; w: number; luz?: number }> = ({ color, letra, w, luz = 0 }) => (
   <svg viewBox="0 0 120 160" width={w} height={(w * 160) / 120} style={{ overflow: "visible" }}>
     <rect x={6} y={30} width={108} height={126} fill="#F3E6CF" stroke={O} strokeWidth={4} />
     <rect x={20} y={62} width={80} height={56} fill={luz > 0 ? `rgba(124,255,178,${0.35 + luz * 0.6})` : "#BFE3F2"} stroke={O} strokeWidth={4} />
@@ -61,7 +61,7 @@ const KioscoFrente: React.FC<{ color: string; letra: string; w: number; luz?: nu
   </svg>
 );
 
-const Vecino: React.FC<{ color: string; paso: number; bolsa?: boolean }> = ({ color, paso, bolsa }) => (
+export const Vecino: React.FC<{ color: string; paso: number; bolsa?: boolean }> = ({ color, paso, bolsa }) => (
   <svg viewBox="0 0 60 120" width={42} height={84} style={{ overflow: "visible", left: -21, top: -84 }}>
     <rect x={20} y={70} width={8} height={40} rx={4} fill="#3B3B4A" transform={`rotate(${Math.sin(paso) * 18} 24 72)`} />
     <rect x={32} y={70} width={8} height={40} rx={4} fill="#3B3B4A" transform={`rotate(${-Math.sin(paso) * 18} 36 72)`} />
@@ -96,7 +96,7 @@ const Camion: React.FC<{ w: number; rueda: number }> = ({ w, rueda }) => (
 );
 
 /** El cuaderno de fiados monstruo: tapa de arriba con ojos, mandíbula abierta con dientes de hoja. */
-const CuadernoMonstruo: React.FC<{ w: number; boca: number; t: number }> = ({ w, boca, t }) => {
+export const CuadernoMonstruo: React.FC<{ w: number; boca: number; t: number }> = ({ w, boca, t }) => {
   const h = w * 1.2, gap = boca * h * 0.45;
   const mitad = (arriba: boolean) => (
     <div style={S({ left: -w / 2, top: arriba ? -h / 2 - gap / 2 : gap / 2, width: w, height: h / 2, background: "#1F1F1F", border: `4px solid ${O}`, borderRadius: arriba ? "10px 10px 2px 2px" : "2px 2px 10px 10px", overflow: "hidden" })}>
@@ -153,11 +153,11 @@ const Registradora: React.FC<{ abre: number; t: number }> = ({ abre, t }) => (
   </div>
 );
 
-const Moneda: React.FC<{ rot: number }> = ({ rot }) => (
+export const Moneda: React.FC<{ rot: number }> = ({ rot }) => (
   <div style={S({ left: -11, top: -11, width: 22, height: 22, borderRadius: "50%", background: `radial-gradient(circle at 35% 35%, #FFE98A, ${ORO} 60%, #B26B00)`, border: `2px solid #8A5200`, transform: `scaleX(${Math.cos(rot)})`, font: `900 12px/18px ${BODY}`, color: "#8A5200", textAlign: "center" })}>$</div>
 );
 
-const Polvo: React.FC<{ t: number; en: number; x: number; y: number; ancho?: number }> = ({ t, en, x, y, ancho = 90 }) => {
+export const Polvo: React.FC<{ t: number; en: number; x: number; y: number; ancho?: number }> = ({ t, en, x, y, ancho = 90 }) => {
   const k = ip(t, en, en + 0.6);
   if (t < en || k >= 1) return null;
   return (

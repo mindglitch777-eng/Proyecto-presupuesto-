@@ -1,0 +1,88 @@
+{
+ "id": "tt-22",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "s_f1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta una historia de barrio con humor, arrancando con mucha fuerza, como anunciando un ranking imperdible, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta una historia de barrio con humor, contando el primer intento con picardía y el remate con risa contenida, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta una historia de barrio con humor, serio en la primera parte y el remate seco, como chiste de sobremesa, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta una historia de barrio con humor, solemne como un juramento y el remate resignado y gracioso, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f5": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta una historia de barrio con humor, con suspenso, como contando el peor intento de todos, y el final con bronca, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f6": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta una historia de barrio con humor, bajando la voz, serio, cada número con peso, como una mala noticia, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f7": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta una historia de barrio con humor, con alivio y entusiasmo, como mostrando un truco que cambia todo, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "s_f8": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un narrador argentino de 35 años que cuenta una historia de barrio con humor, cómplice y con energía, hablándole directo al que mira, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "s_f1",
+   "texto": "¡Cinco carteles para no fiar… y el quinto es el único que funciona!"
+  },
+  {
+   "id": "f2",
+   "quien": "s_f2",
+   "texto": "Uno: hoy no se fía, mañana sí… y al otro día: ¡ya es mañana!"
+  },
+  {
+   "id": "f3",
+   "quien": "s_f3",
+   "texto": "Dos: solo a mayores de cien años… y vino doña Elba, con documento."
+  },
+  {
+   "id": "f4",
+   "quien": "s_f4",
+   "texto": "Tres: si fío, que me parta un rayo… y chamuscado, siguió anotando."
+  },
+  {
+   "id": "f5",
+   "quien": "s_f5",
+   "texto": "Cuatro: la lista de deudores en la puerta… ahora nadie le habla, y nadie pagó."
+  },
+  {
+   "id": "f6",
+   "quien": "s_f6",
+   "texto": "Y el cuaderno ya suma noventa y seis mil pesos."
+  },
+  {
+   "id": "f7",
+   "quien": "s_f7",
+   "texto": "El quinto no es un cartel: la app te dice quién te debe, y con un toque le mandás un recordatorio por WhatsApp."
+  },
+  {
+   "id": "f8",
+   "quien": "s_f8",
+   "texto": "Mandáselo al que le fía a todo el barrio… ¿y tu cartel qué dice?"
+  }
+ ]
+}
