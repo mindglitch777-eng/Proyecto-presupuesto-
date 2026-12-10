@@ -222,6 +222,9 @@
 - `Video-tt-20-TresKiosqueros` (`src/tt/tres/TresKiosqueros.tsx`): 8 escenas atadas a 8 frases de Orus. Personajes SVG reutilizables en `src/tt/tres/personajes.tsx` (`Ruben` feliz/llora/shock, `Tito` manija/panico/aplastado, `Nora` sospecha/calma/gana; `busto` para primeros planos, `t` para animar). Lámina: composición `Lamina-3-Kiosqueros`.
 - Usa las piezas exportadas de `MiBarrio.tsx` (cámara, `Tel`, `Golpe`, `Chip`, `Subtitulo`). `Voces` ahora deja sonar cada frase hasta 9 s (antes 6: cortaba frases largas).
 
+## TT-21 "Tu kiosco te tiene de rehén" (10/12)
+- `Video-tt-21-Rehen` (`src/tt/tres/Rehen.tsx`): `KioscoVillano`, `Cuarto` (Tito atado con `atado`/`barba`, `Monitor` con ojos y brazos, cables), `Milanesa` que se congela, ticket largo, pantalla partida 2 HORAS vs 20 SEGUNDOS. La frase f3 no tiene voz: dura 1,7 s fijos y se cuenta con globos de texto.
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
