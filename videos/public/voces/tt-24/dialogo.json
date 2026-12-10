@@ -1,0 +1,65 @@
+{
+ "firmas": {
+  "locutor": "b23e42f42fa3794f",
+  "tito": "6ed85a3ec7e8f5fc",
+  "ruben": "8d454ae93bedb215",
+  "nora": "f402e6364cd3ec9a"
+ },
+ "frases": {
+  "f1": {
+   "quien": "locutor",
+   "texto": "¡Este kiosco vendía bien… y se murió igual! ¿Qué le pasó?",
+   "dur": 4.4
+  },
+  "f6": {
+   "quien": "locutor",
+   "texto": "Y los doctores recetaron lo de siempre…",
+   "dur": 2.86
+  },
+  "f10": {
+   "quien": "locutor",
+   "texto": "No le faltaban ventas: le faltaba saber cuánto le quedaba.",
+   "dur": 3.92
+  },
+  "f11": {
+   "quien": "locutor",
+   "texto": "Mandáselo al que dice que vende bien… ¿conocés un kiosco que vendía bien y cerró?",
+   "dur": 5.04
+  },
+  "f2": {
+   "quien": "tito",
+   "texto": "¡Tranquilos, doctores! ¡Vendía re bien, vendía un montón!",
+   "dur": 4.3
+  },
+  "f4": {
+   "quien": "tito",
+   "texto": "¡Y anemia de precios! ¡Vendía todo al precio del año pasado!",
+   "dur": 4.5
+  },
+  "f7": {
+   "quien": "tito",
+   "texto": "¡Que venda más! ¡Que venda más!",
+   "dur": 2.44
+  },
+  "f3": {
+   "quien": "ruben",
+   "texto": "¡Hemorragia de fiados! ¡Se le va la plata por el cuaderno!",
+   "dur": 4.7
+  },
+  "f5": {
+   "quien": "ruben",
+   "texto": "¡Coágulo de stock! ¡Tiene el depósito lleno de plata dormida!",
+   "dur": 3.912
+  },
+  "f8": {
+   "quien": "ruben",
+   "texto": "¡Lo perdemos!",
+   "dur": 1.2
+  },
+  "f9": {
+   "quien": "nora",
+   "texto": "¡Despejen!",
+   "dur": 1.04
+  }
+ }
+}

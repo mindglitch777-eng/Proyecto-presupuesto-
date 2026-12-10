@@ -1,0 +1,83 @@
+{
+ "id": "tt-24",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "locutor": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como el locutor argentino de una serie de hospital de televisión, dramático y con humor, voz grave de 40 años, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "tito": {
+   "nombre": "Puck",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un médico argentino de 40 años, acelerado, nervioso y exagerado, como en una telenovela de hospital, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "ruben": {
+   "nombre": "Umbriel",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un médico argentino de 60 años, gordito y buenazo, alarmado y dramático, como en una telenovela de hospital, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una mujer argentina de 45 años, firme y segura, que entra a salvar la situación como heroína de serie, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "locutor",
+   "texto": "¡Este kiosco vendía bien… y se murió igual! ¿Qué le pasó?"
+  },
+  {
+   "id": "f2",
+   "quien": "tito",
+   "texto": "¡Tranquilos, doctores! ¡Vendía re bien, vendía un montón!"
+  },
+  {
+   "id": "f3",
+   "quien": "ruben",
+   "texto": "¡Hemorragia de fiados! ¡Se le va la plata por el cuaderno!"
+  },
+  {
+   "id": "f4",
+   "quien": "tito",
+   "texto": "¡Y anemia de precios! ¡Vendía todo al precio del año pasado!"
+  },
+  {
+   "id": "f5",
+   "quien": "ruben",
+   "texto": "¡Coágulo de stock! ¡Tiene el depósito lleno de plata dormida!"
+  },
+  {
+   "id": "f6",
+   "quien": "locutor",
+   "texto": "Y los doctores recetaron lo de siempre…"
+  },
+  {
+   "id": "f7",
+   "quien": "tito",
+   "texto": "¡Que venda más! ¡Que venda más!"
+  },
+  {
+   "id": "f8",
+   "quien": "ruben",
+   "texto": "¡Lo perdemos!"
+  },
+  {
+   "id": "f9",
+   "quien": "nora",
+   "texto": "¡Despejen!"
+  },
+  {
+   "id": "f10",
+   "quien": "locutor",
+   "texto": "No le faltaban ventas: le faltaba saber cuánto le quedaba."
+  },
+  {
+   "id": "f11",
+   "quien": "locutor",
+   "texto": "Mandáselo al que dice que vende bien… ¿conocés un kiosco que vendía bien y cerró?"
+  }
+ ]
+}
