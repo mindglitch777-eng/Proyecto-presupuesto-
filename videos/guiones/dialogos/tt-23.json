@@ -1,0 +1,78 @@
+{
+ "id": "tt-23",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "notero": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un notero de televisión argentino de 35 años haciendo una encuesta en la calle, con mucha energía y picardía, como en un programa de humor, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una kiosquera argentina de 45 años, tranquila, segura y seca, sin levantar la vista, con un poquito de ironía, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "ruben": {
+   "nombre": "Umbriel",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 60 años, gordito y buenazo, que se ríe nervioso porque no sabe la respuesta y va dudando, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "tito": {
+   "nombre": "Puck",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 40 años, acelerado y nervioso, haciendo cuentas en voz alta cada vez más perdido, al borde del colapso, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "notero",
+   "texto": "¡Salimos a la calle a preguntarle a tres kiosqueros cuánto ganan por día!"
+  },
+  {
+   "id": "f2",
+   "quien": "notero",
+   "texto": "Primero Rubén: ¿cuánto ganás por día?"
+  },
+  {
+   "id": "f3",
+   "quien": "ruben",
+   "texto": "¡Un montón!… creo… ¿cuenta lo que me deben?"
+  },
+  {
+   "id": "f4",
+   "quien": "notero",
+   "texto": "Segundo Tito: ¿cuánto ganás por día?"
+  },
+  {
+   "id": "f5",
+   "quien": "tito",
+   "texto": "A ver… vendí ciento veinte, menos el preventista, menos la luz, menos… ¿me prestás los dedos?"
+  },
+  {
+   "id": "f6",
+   "quien": "notero",
+   "texto": "Y la tercera nos dejó mudos… Nora, ¿cuánto ganaste hoy?"
+  },
+  {
+   "id": "f7",
+   "quien": "nora",
+   "texto": "Hoy, veinticuatro mil."
+  },
+  {
+   "id": "f8",
+   "quien": "notero",
+   "texto": "¿Y cómo sabés?"
+  },
+  {
+   "id": "f9",
+   "quien": "nora",
+   "texto": "Se lo digo al celular cuando cierro: veinte segundos."
+  },
+  {
+   "id": "f10",
+   "quien": "notero",
+   "texto": "Mandáselo al kiosquero que contesta un montón… ¿vos sabrías contestar?"
+  }
+ ]
+}
