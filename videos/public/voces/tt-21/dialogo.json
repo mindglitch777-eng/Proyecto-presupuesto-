@@ -6,7 +6,8 @@
   "s_f5": "964f1569bd578083",
   "s_f6": "771c0f9d6e268b0c",
   "s_f7": "2cedb924849ef503",
-  "s_f8": "ddf1b884fde512b7"
+  "s_f8": "ddf1b884fde512b7",
+  "s_f3": "1868719536ad4c56"
  },
  "frases": {
   "f1": {
@@ -43,6 +44,11 @@
    "quien": "s_f8",
    "texto": "Mandáselo al que sigue cargando a medianoche. Comentá KIOSCO.",
    "dur": 4.12
+  },
+  "f3": {
+   "quien": "s_f3",
+   "texto": "¿Venís a comer?",
+   "dur": 1.22
   }
  }
 }
