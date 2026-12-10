@@ -228,6 +228,9 @@
 ## TT-22 "5 carteles para no fiar" (10/12)
 - `Video-tt-22-Carteles` (`src/tt/tres/Carteles.tsx`): `Fachada` del kiosco de Rubén (persiana donde se clavan los carteles), `Cartel` de cartón con tachado, `Elba` (101 años), `Casilleros` 1-5 fijos arriba (el 5 tapado hasta el truco). Los remates caen en la fracción `REMATE` de cada frase, medida con silencedetect sobre las voces. Usa piezas exportadas de `TresKiosqueros.tsx` (`Pj`, `Vecino`, `CuadernoMonstruo`, `Moneda`).
 
+## TT-23 "Le preguntamos a 3 kiosqueros cuánto ganan" (10/12)
+- `Video-tt-23-CuantoGanan` (`src/tt/tres/CuantoGanan.tsx`): `Microfono` de notero, `Zocalo` de TV, `Respuestas` (3 casilleros que se llenan). Reusa `Fachada` (ahora con `toldo` y `pared`), `Elba` y `Papelito` de `Carteles.tsx`. Voces con una toma por personaje (4 pedidos a Gemini para 10 frases).
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
