@@ -1,0 +1,83 @@
+{
+ "id": "tt-26",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "locutor": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de un programa de misterio a la noche, en voz baja y con suspenso, con picardía y humor, voz grave de 40 años, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "tito": {
+   "nombre": "Puck",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 40 años, acelerado y exagerado, que pasa de festejar a hacerse el distraído, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "ruben": {
+   "nombre": "Umbriel",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 60 años, gordito y buenazo, confiado e ingenuo, que jura que le van a pagar, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una mujer argentina de 45 años, firme y segura, tranquila y segura, que lo dice con una sonrisa de superada, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "locutor",
+   "texto": "Abrimos el cajón de un kiosco a las diez de la noche… ¿cuánto le quedó?"
+  },
+  {
+   "id": "f2",
+   "quien": "tito",
+   "texto": "¡Mirá esto! ¡Trescientos diez mil pesos! ¡Hoy la rompí!"
+  },
+  {
+   "id": "f3",
+   "quien": "locutor",
+   "texto": "Pero entonces, aparecieron las manos."
+  },
+  {
+   "id": "f4",
+   "quien": "locutor",
+   "texto": "El proveedor, el alquiler, la luz, la tarjeta…"
+  },
+  {
+   "id": "f5",
+   "quien": "ruben",
+   "texto": "¡Y el fiado! ¡Eso te lo pagan el lunes, seguro!"
+  },
+  {
+   "id": "f6",
+   "quien": "locutor",
+   "texto": "Y falta la mano que más se lleva…"
+  },
+  {
+   "id": "f7",
+   "quien": "tito",
+   "texto": "¿Yo? ¡Si saqué para el súper nomás!"
+  },
+  {
+   "id": "f8",
+   "quien": "locutor",
+   "texto": "Le quedaron cuarenta y un mil pesos… y una polilla."
+  },
+  {
+   "id": "f9",
+   "quien": "nora",
+   "texto": "Yo eso lo sé todas las noches en veinte segundos, hablándole al celular."
+  },
+  {
+   "id": "f10",
+   "quien": "locutor",
+   "texto": "Entraron trescientos diez mil: le quedaron cuarenta y uno."
+  },
+  {
+   "id": "f11",
+   "quien": "locutor",
+   "texto": "¿Cuánto creés que le queda a tu kiosco de cada cien mil pesos? Comentalo."
+  }
+ ]
+}

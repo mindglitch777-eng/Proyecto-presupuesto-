@@ -160,7 +160,7 @@ const Posnet: React.FC<{ t: number; muerde: number }> = ({ t, muerde }) => {
     </svg>
   );
 };
-const Polilla: React.FC<{ t: number }> = ({ t }) => {
+export const Polilla: React.FC<{ t: number }> = ({ t }) => {
   const ala = Math.sin(t * 40) * 0.7;
   return (
     <svg viewBox="-50 -40 100 80" width={80} height={64} style={{ left: -40, top: -32, overflow: "visible" }}>
