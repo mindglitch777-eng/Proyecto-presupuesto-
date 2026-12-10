@@ -47,6 +47,7 @@ import { MiBarrio, durTT17b } from "./tt/MiBarrio";
 import { LaminaTresKiosqueros } from "./tt/tres/Lamina";
 import { TresKiosqueros, durTT20 } from "./tt/tres/TresKiosqueros";
 import { Rehen, durTT21 } from "./tt/tres/Rehen";
+import { Carteles, durTT22 } from "./tt/tres/Carteles";
 import { SinEscribir, durTT17 } from "./tt/SinEscribir";
 import { LlegasAl20, durTT18 } from "./tt/LlegasAl20";
 import { KioscoVsKiosco, durTT19 } from "./tt/KioscoVsKiosco";
@@ -419,6 +420,7 @@ export const Root: React.FC = () => (
     />
     <Composition id="Video-tt-20-TresKiosqueros" component={TresKiosqueros} durationInFrames={Math.round(durTT20() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-20", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Video-tt-21-Rehen" component={Rehen} durationInFrames={Math.round(durTT21() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-21", gancho: 0, voz: null, palabras: null }} />
+    <Composition id="Video-tt-22-Carteles" component={Carteles} durationInFrames={Math.round(durTT22() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-22", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Lamina-3-Kiosqueros" component={LaminaTresKiosqueros} durationInFrames={1} fps={FPS} width={1080} height={1920} />
     <Composition
       id="Video-tt-17-SinEscribir"
