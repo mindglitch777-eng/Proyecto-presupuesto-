@@ -4,7 +4,7 @@
  "personajes": {
   "locutor": {
    "nombre": "Orus",
-   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de un programa de misterio a la noche, en voz baja y con suspenso, con picardía y humor, voz grave de 40 años, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de un programa de misterio con humor, voz grave, intrigante y con picardía, con ritmo de redes, voz grave de 40 años, a velocidad natural, sin apurarte. Dejá una pausa de un segundo entre cada frase. Leé exactamente esto:",
    "respaldo": false
   },
   "tito": {
@@ -20,6 +20,16 @@
   "nora": {
    "nombre": "Kore",
    "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una mujer argentina de 45 años, firme y segura, tranquila y segura, que lo dice con una sonrisa de superada, a velocidad natural, sin apurarte. Dejá un silencio largo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "locutor2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de un programa de misterio con humor, voz grave, intrigante y con picardía, con ritmo de redes, voz grave de 40 años, a velocidad natural, sin apurarte. Dejá una pausa de un segundo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "locutor3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de un programa de misterio con humor, voz grave, intrigante y con picardía, con ritmo de redes, voz grave de 40 años, a velocidad natural, sin apurarte. Dejá una pausa de un segundo entre cada frase. Leé exactamente esto:",
    "respaldo": false
   }
  },
@@ -51,7 +61,7 @@
   },
   {
    "id": "f6",
-   "quien": "locutor",
+   "quien": "locutor2",
    "texto": "Y falta la mano que más se lleva…"
   },
   {
@@ -61,7 +71,7 @@
   },
   {
    "id": "f8",
-   "quien": "locutor",
+   "quien": "locutor2",
    "texto": "Le quedaron cuarenta y un mil pesos… y una polilla."
   },
   {
@@ -71,12 +81,12 @@
   },
   {
    "id": "f10",
-   "quien": "locutor",
+   "quien": "locutor3",
    "texto": "Entraron trescientos diez mil: le quedaron cuarenta y uno."
   },
   {
    "id": "f11",
-   "quien": "locutor",
+   "quien": "locutor3",
    "texto": "¿Cuánto creés que le queda a tu kiosco de cada cien mil pesos? Comentalo."
   }
  ]

@@ -1,12 +1,67 @@
 {
  "firmas": {
-  "nora": "f801015837ded320"
+  "nora": "f801015837ded320",
+  "locutor": "d78292d90dcf403a",
+  "tito": "49e1c901323cc8db",
+  "ruben": "68d884c36d6b0864",
+  "locutor2": "8c46168c056cbd3c",
+  "locutor3": "dbb396e586cab135"
  },
  "frases": {
   "f9": {
    "quien": "nora",
    "texto": "Yo eso lo sé todas las noches en veinte segundos, hablándole al celular.",
    "dur": 5.32
+  },
+  "f1": {
+   "quien": "locutor",
+   "texto": "Abrimos el cajón de un kiosco a las diez de la noche… ¿cuánto le quedó?",
+   "dur": 4.68
+  },
+  "f3": {
+   "quien": "locutor",
+   "texto": "Pero entonces, aparecieron las manos.",
+   "dur": 2.88
+  },
+  "f4": {
+   "quien": "locutor",
+   "texto": "El proveedor, el alquiler, la luz, la tarjeta…",
+   "dur": 4.08
+  },
+  "f6": {
+   "quien": "locutor2",
+   "texto": "Y falta la mano que más se lleva…",
+   "dur": 2.96
+  },
+  "f8": {
+   "quien": "locutor2",
+   "texto": "Le quedaron cuarenta y un mil pesos… y una polilla.",
+   "dur": 4.18
+  },
+  "f10": {
+   "quien": "locutor3",
+   "texto": "Entraron trescientos diez mil: le quedaron cuarenta y uno.",
+   "dur": 5.26
+  },
+  "f11": {
+   "quien": "locutor3",
+   "texto": "¿Cuánto creés que le queda a tu kiosco de cada cien mil pesos? Comentalo.",
+   "dur": 5.9
+  },
+  "f2": {
+   "quien": "tito",
+   "texto": "¡Mirá esto! ¡Trescientos diez mil pesos! ¡Hoy la rompí!",
+   "dur": 4.3
+  },
+  "f7": {
+   "quien": "tito",
+   "texto": "¿Yo? ¡Si saqué para el súper nomás!",
+   "dur": 2.16
+  },
+  "f5": {
+   "quien": "ruben",
+   "texto": "¡Y el fiado! ¡Eso te lo pagan el lunes, seguro!",
+   "dur": 3.66
   }
  }
 }
