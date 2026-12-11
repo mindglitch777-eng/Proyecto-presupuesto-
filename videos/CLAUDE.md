@@ -237,6 +237,11 @@
 ## TT-25 "¿Quién se lleva cuánto?" (10/12)
 - `Video-tt-25-QuienSeLleva` (`src/tt/tres/Torta.tsx`): `Torta` vista desde arriba en diagonal (`scaleY`), porciones como cuñas SVG con `clipPath` (el "$1.000" se parte de verdad) y costados dibujados en una pasada aparte (si no, el costado de una porción tapa la cara de la siguiente). Invitados: `Preventista`, `CasaGalera`, `Enchufe`, `Posnet` que muerde, `Polilla`, `Gorrito`. La misma torta es el gráfico de la comparación.
 
+## TT-26 "Abrimos el cajón de Tito" (11/12)
+- `Video-tt-26-Cajon` (`src/tt/tres/Cajon.tsx`): pirámide de `Fajo` sobre el mostrador (cada fajo tiene dueño: `DUENIO`), `Brazo` de dibujo animado con etiqueta que agarra y se lleva sus fajos, cajón con luz dorada, tablero fijo ENTRÓ / LE QUEDÓ con cinta que se arranca. Reusa `Polilla` de `Torta.tsx`.
+- **Voces:** con "en voz baja y con suspenso" y 7 frases, Gemini devolvió tomas de 140-158 s con silencios de 20 s y el corte salió mal (una frase de 9 palabras en 0,4 s). Se arregló partiendo al locutor en 3 personajes con la misma voz (`locutor`, `locutor2`, `locutor3`, 2-3 frases cada uno) y pidiendo "una pausa de un segundo" en vez de "un silencio largo". Controlar siempre que la duración de cada frase sea razonable (~2,5 palabras/s).
+- Las dos claves de Gemini del dueño son del plan gratis (10 voces por día cada una).
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
