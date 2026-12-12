@@ -1,0 +1,60 @@
+{
+ "firmas": {
+  "casero": "d16d36b6bff45bbe",
+  "ruben": "eee11b3199d07e3a",
+  "nora": "a5c318da3ce3ffc6",
+  "loc1": "11fe1d4d37abb611",
+  "loc2": "6ce6349721c5d586",
+  "loc3": "38cbc3e7023bd9fc",
+  "loc4": "765175062b8887b2",
+  "loc5": "cb740009fa599c22",
+  "loc6": "fde906ae2f91d2d0"
+ },
+ "frases": {
+  "f1": {
+   "quien": "casero",
+   "texto": "¡Rubén! ¡Es día diez! ¡¿Y mi alquiler?!",
+   "dur": 3.76
+  },
+  "f3": {
+   "quien": "ruben",
+   "texto": "¡Pero si la caja estuvo llena todos los días!",
+   "dur": 3.02
+  },
+  "f8": {
+   "quien": "nora",
+   "texto": "Yo no me entero el día diez: lo sé cada noche, y decido a tiempo.",
+   "dur": 4.44
+  },
+  "f2": {
+   "quien": "loc1",
+   "texto": "Vendió todo el mes… y no llega al alquiler.",
+   "dur": 3.22
+  },
+  "f4": {
+   "quien": "loc2",
+   "texto": "¿Llena? Rebobinemos el mes… Día tres: le fió a medio barrio.",
+   "dur": 4.92
+  },
+  "f5": {
+   "quien": "loc3",
+   "texto": "Día doce: el proveedor le subió todo, y él no tocó un solo precio.",
+   "dur": 4.7
+  },
+  "f6": {
+   "quien": "loc4",
+   "texto": "Y el día que más plata perdió… fue el día del récord.",
+   "dur": 3.44
+  },
+  "f7": {
+   "quien": "loc5",
+   "texto": "Le faltan ciento veinte mil: cinco días de laburo, regalados.",
+   "dur": 4.82
+  },
+  "f9": {
+   "quien": "loc6",
+   "texto": "¿Qué día del mes te llega a vos? Comentalo, y mandáselo a tu socio.",
+   "dur": 4.04
+  }
+ }
+}

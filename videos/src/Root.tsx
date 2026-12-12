@@ -1,3 +1,4 @@
+import { Alquiler, durTT27 } from "./tt/tres/Alquiler";
 import React from "react";
 import { Composition, staticFile, type CalculateMetadataFunction } from "remotion";
 import { Video, videoSchema, type VideoProps } from "./Video";
@@ -429,6 +430,7 @@ export const Root: React.FC = () => (
     <Composition id="Video-tt-24-Hospital" component={Hospital} durationInFrames={Math.round(durTT24() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-24", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Video-tt-25-QuienSeLleva" component={QuienSeLleva} durationInFrames={Math.round(durTT25() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-25", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Video-tt-26-Cajon" component={CajonTito} durationInFrames={Math.round(durTT26() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-26", gancho: 0, voz: null, palabras: null }} />
+    <Composition id="Video-tt-27-Alquiler" component={Alquiler} durationInFrames={Math.round(durTT27() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-27", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Lamina-3-Kiosqueros" component={LaminaTresKiosqueros} durationInFrames={1} fps={FPS} width={1080} height={1920} />
     <Composition
       id="Video-tt-17-SinEscribir"

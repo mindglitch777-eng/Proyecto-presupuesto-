@@ -242,6 +242,10 @@
 - **Voces:** con "en voz baja y con suspenso" y 7 frases, Gemini devolvió tomas de 140-158 s con silencios de 20 s y el corte salió mal (una frase de 9 palabras en 0,4 s). Se arregló partiendo al locutor en 3 personajes con la misma voz (`locutor`, `locutor2`, `locutor3`, 2-3 frases cada uno) y pidiendo "una pausa de un segundo" en vez de "un silencio largo". Controlar siempre que la duración de cada frase sea razonable (~2,5 palabras/s).
 - Las dos claves de Gemini del dueño son del plan gratis (10 voces por día cada una).
 
+## TT-27 "Día 10: no llega al alquiler" (12/12)
+- `Video-tt-27-Alquiler` (`src/tt/tres/Alquiler.tsx`): animación exagerada con `rebote` (estirar y aplastar tras un golpe), `Impacto` (estrella de historieta), `Rayas` (líneas de velocidad de manga), `Almanaque` (hoja con sello), `Casero` (dueño del local furioso con vapor), `BilleteAlas`, `Interior` (góndolas con etiquetas, flechas de aumento y escarcha). Grano de película con `feTurbulence` por cuadro.
+- **Voces:** el locutor Charon con 3 frases en una toma devolvió 655 s de audio roto; con **una frase por toma** salió perfecto. Regla: locutor siempre una frase por personaje (`loc1`…`loc6`). Una toma puede llevar dos partes y la escena se corta adentro por el silencio medido (f4: "Rebobinemos" / "Día tres").
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de

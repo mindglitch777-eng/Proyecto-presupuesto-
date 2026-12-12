@@ -1,0 +1,98 @@
+{
+ "id": "tt-27",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "casero": {
+   "nombre": "Fenrir",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como el dueño de un local argentino de 60 años, furioso, gritando y golpeando la persiana, exagerado como dibujo animado, a velocidad natural, sin apurarte. Dejá una pausa de un segundo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "ruben": {
+   "nombre": "Umbriel",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 60 años, desesperado e indignado, que no entiende qué pasó, exagerado como dibujo animado, a velocidad natural, sin apurarte. Dejá una pausa de un segundo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una kiosquera argentina de 45 años, firme, segura y tranquila, con una sonrisa de superada, a velocidad natural, sin apurarte. Dejá una pausa de un segundo entre cada frase. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc1": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes agresivo y picante, voz grave y potente, con bronca contenida y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc2": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes agresivo y picante, voz grave y potente, con bronca contenida y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc3": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes agresivo y picante, voz grave y potente, con bronca contenida y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc4": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes agresivo y picante, voz grave y potente, con bronca contenida y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc5": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes agresivo y picante, voz grave y potente, con bronca contenida y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc6": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes agresivo y picante, voz grave y potente, con bronca contenida y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "casero",
+   "texto": "¡Rubén! ¡Es día diez! ¡¿Y mi alquiler?!"
+  },
+  {
+   "id": "f2",
+   "quien": "loc1",
+   "texto": "Vendió todo el mes… y no llega al alquiler."
+  },
+  {
+   "id": "f3",
+   "quien": "ruben",
+   "texto": "¡Pero si la caja estuvo llena todos los días!"
+  },
+  {
+   "id": "f4",
+   "quien": "loc2",
+   "texto": "¿Llena? Rebobinemos el mes… Día tres: le fió a medio barrio."
+  },
+  {
+   "id": "f5",
+   "quien": "loc3",
+   "texto": "Día doce: el proveedor le subió todo, y él no tocó un solo precio."
+  },
+  {
+   "id": "f6",
+   "quien": "loc4",
+   "texto": "Y el día que más plata perdió… fue el día del récord."
+  },
+  {
+   "id": "f7",
+   "quien": "loc5",
+   "texto": "Le faltan ciento veinte mil: cinco días de laburo, regalados."
+  },
+  {
+   "id": "f8",
+   "quien": "nora",
+   "texto": "Yo no me entero el día diez: lo sé cada noche, y decido a tiempo."
+  },
+  {
+   "id": "f9",
+   "quien": "loc6",
+   "texto": "¿Qué día del mes te llega a vos? Comentalo, y mandáselo a tu socio."
+  }
+ ]
+}
