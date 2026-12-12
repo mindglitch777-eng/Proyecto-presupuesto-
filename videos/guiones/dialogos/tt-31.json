@@ -1,0 +1,68 @@
+{
+ "id": "tt-31",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "loc1": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes picante y gracioso, voz grave y potente, con picardía y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc2": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes picante y gracioso, voz grave y potente, con picardía y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc3": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 40 años de un video de redes picante y gracioso, voz grave y potente, con picardía y remates filosos, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "ruben": {
+   "nombre": "Umbriel",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 60 años, buenazo y desorientado, exagerado como dibujo animado, tranquilo y confiado, como quien no se preocupa por nada. Dejá una pausa de un segundo entre cada frase, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una kiosquera argentina de 45 años, firme, segura y tranquila, con una sonrisa de superada, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "loc1",
+   "texto": "Lo que creés que te deben, contra lo que te deben de verdad."
+  },
+  {
+   "id": "f2",
+   "quien": "ruben",
+   "texto": "Marta me debe poquito."
+  },
+  {
+   "id": "f3",
+   "quien": "ruben",
+   "texto": "Juan, unos pesitos."
+  },
+  {
+   "id": "f4",
+   "quien": "ruben",
+   "texto": "¿Rosa? ¡Nada!"
+  },
+  {
+   "id": "f5",
+   "quien": "loc2",
+   "texto": "Noventa y seis mil, y él creía que eran ocho."
+  },
+  {
+   "id": "f6",
+   "quien": "nora",
+   "texto": "Yo los tengo a todos anotados, y les mando el recordatorio por WhatsApp con un toque."
+  },
+  {
+   "id": "f7",
+   "quien": "loc3",
+   "texto": "¿Cuánto creés que te deben a vos? Escribime por WhatsApp y probala gratis."
+  }
+ ]
+}

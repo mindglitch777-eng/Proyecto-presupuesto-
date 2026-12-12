@@ -1,0 +1,68 @@
+{
+ "id": "tt-29",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "rel1": {
+   "nombre": "Fenrir",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator de fútbol argentino de 40 años, eufórico y gracioso, con la emoción de una final, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "rel2": {
+   "nombre": "Fenrir",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator de fútbol argentino de 40 años, eufórico y gracioso, con la emoción de una final, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "rel3": {
+   "nombre": "Fenrir",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un relator de fútbol argentino de 40 años, eufórico y gracioso, con la emoción de una final, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "ruben": {
+   "nombre": "Umbriel",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 60 años, buenazo y desorientado, exagerado como dibujo animado, que se pierde en sus propias cuentas y se desespera. Dejá una pausa de un segundo entre cada frase, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una kiosquera argentina de 45 años, firme, segura y tranquila, con una sonrisa de superada. La primera frase se la dicta al celular, clara y tranquila. Dejá una pausa de un segundo entre cada frase, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "rel1",
+   "texto": "¡Carrera de cierre de caja: Rubén con cuaderno y calculadora, contra Nora con el celular!"
+  },
+  {
+   "id": "f2",
+   "quien": "ruben",
+   "texto": "Ciento veinte… menos cuarenta… ¿y la luz? ¿Dónde anoté la luz?"
+  },
+  {
+   "id": "f3",
+   "quien": "nora",
+   "texto": "Vendí 120 mil, le pagué 40 al proveedor."
+  },
+  {
+   "id": "f4",
+   "quien": "rel2",
+   "texto": "¡Diez segundos y ya sabe cuánto ganó hoy: veinticuatro mil!"
+  },
+  {
+   "id": "f5",
+   "quien": "ruben",
+   "texto": "¡Pará, pará! ¡Se me terminó la birome!"
+  },
+  {
+   "id": "f6",
+   "quien": "nora",
+   "texto": "Yo no anoto nada: le hablo, y la cuenta la hace la app."
+  },
+  {
+   "id": "f7",
+   "quien": "rel3",
+   "texto": "¿Cuánto tardás vos en cerrar la caja? Escribime por WhatsApp y probala gratis."
+  }
+ ]
+}

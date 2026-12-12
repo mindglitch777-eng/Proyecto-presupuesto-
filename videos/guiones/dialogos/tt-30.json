@@ -1,0 +1,78 @@
+{
+ "id": "tt-30",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "loc1": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como el conductor argentino de un programa de juegos de la tele, con suspenso, picardía y mucha energía, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc2": {
+   "nombre": "Charon",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como el conductor argentino de un programa de juegos de la tele, con suspenso, picardía y mucha energía, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una kiosquera argentina de 45 años, firme, segura y tranquila, con una sonrisa de superada, que le toma examen a su vecino como maestra de escuela, divertida. Dejá una pausa de un segundo entre cada frase, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "ruben": {
+   "nombre": "Umbriel",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 60 años, buenazo y desorientado, exagerado como dibujo animado, que contesta muy seguro y le erra a todo. Dejá una pausa de un segundo entre cada frase, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "nora2": {
+   "nombre": "Kore",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como una kiosquera argentina de 45 años, firme, segura y tranquila, con una sonrisa de superada, canchera, como quien gana un concurso sin despeinarse, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "loc1",
+   "texto": "Tres preguntas: si no sabés contestar la segunda, tu kiosco pierde plata."
+  },
+  {
+   "id": "f2",
+   "quien": "nora",
+   "texto": "Uno: ¿cuánto te quedó ayer, después de pagar todo?"
+  },
+  {
+   "id": "f3",
+   "quien": "ruben",
+   "texto": "¡Lo que hay en la caja: ochenta mil!"
+  },
+  {
+   "id": "f4",
+   "quien": "nora",
+   "texto": "Dos: ¿qué producto te deja menos ganancia?"
+  },
+  {
+   "id": "f5",
+   "quien": "ruben",
+   "texto": "¡Ninguno, todos me dejan!"
+  },
+  {
+   "id": "f6",
+   "quien": "nora",
+   "texto": "Tres: ¿cuánto te deben de fiado?"
+  },
+  {
+   "id": "f7",
+   "quien": "ruben",
+   "texto": "Y… poquito."
+  },
+  {
+   "id": "f8",
+   "quien": "nora2",
+   "texto": "Yo las contesto en tres segundos: está todo en el celular."
+  },
+  {
+   "id": "f9",
+   "quien": "loc2",
+   "texto": "¿Cuántas sacaste vos? Escribime por WhatsApp y probala gratis."
+  }
+ ]
+}
