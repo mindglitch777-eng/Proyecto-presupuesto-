@@ -1,0 +1,36 @@
+{
+ "firmas": {
+  "ruben": "cb0c98008063952d",
+  "nora": "27c091a1dec3370a",
+  "marta": "9b3f3073b183adc9",
+  "loc3": "c21d51f76fb72f96",
+  "loc5": "b67d3de8d879773d"
+ },
+ "frases": {
+  "f2": {
+   "quien": "ruben",
+   "texto": "¿Cómo le cobro a Marta, si es mi vecina de toda la vida?",
+   "dur": 3.94
+  },
+  "f6": {
+   "quien": "nora",
+   "texto": "Yo toco un botón, y le llega un recordatorio amable por WhatsApp, sin cara de nada.",
+   "dur": 5.62
+  },
+  "f7": {
+   "quien": "marta",
+   "texto": "¡Ay, Rubén, me había olvidado! Tomá, nene.",
+   "dur": 4.12
+  },
+  "f4": {
+   "quien": "loc3",
+   "texto": "Y la peor de todas: esperar a que se acuerde sola.",
+   "dur": 3.16
+  },
+  "f8": {
+   "quien": "loc5",
+   "texto": "¿A quién le tenés que cobrar vos? No digas el nombre… o sí. Mandáselo a quien le fiás.",
+   "dur": 5.78
+  }
+ }
+}
