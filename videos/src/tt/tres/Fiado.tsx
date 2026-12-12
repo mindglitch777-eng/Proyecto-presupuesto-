@@ -42,7 +42,7 @@ const TXT: Record<string, string> = {
 const ROJO = "#E5262F", VERDE = "#16C172", AMARILLO = "#FFE21A", BLANCO = "#fff", WA = "#25D366";
 
 /** Marta: la vecina de toda la vida. Rulos violetas, anteojos, saco rosa y changuito. Pies abajo al centro (viewBox 200×320). */
-const Marta: React.FC<{ t: number; expr: "dulce" | "susto" | "corre"; saluda?: number; style?: React.CSSProperties }> = ({ t, expr, saluda = 0, style }) => {
+export const Marta: React.FC<{ t: number; expr: "dulce" | "susto" | "corre"; saluda?: number; style?: React.CSSProperties }> = ({ t, expr, saluda = 0, style }) => {
   const brazo = saluda > 0 ? -60 + Math.sin(t * 14) * 25 : 10;
   const paso = expr === "corre" ? Math.sin(t * 30) * 30 : 0;
   return (

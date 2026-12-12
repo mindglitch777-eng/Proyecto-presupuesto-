@@ -1,3 +1,6 @@
+import { CierreMasRapido, durTT29 } from "./tt/tres/Carrera";
+import { Examen, durTT30 } from "./tt/tres/Examen";
+import { CreesVsEs, durTT31 } from "./tt/tres/CreesVsEs";
 import { FiadoSinVerguenza, durTT28 } from "./tt/tres/Fiado";
 import { Alquiler, durTT27 } from "./tt/tres/Alquiler";
 import React from "react";
@@ -433,6 +436,9 @@ export const Root: React.FC = () => (
     <Composition id="Video-tt-26-Cajon" component={CajonTito} durationInFrames={Math.round(durTT26() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-26", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Video-tt-27-Alquiler" component={Alquiler} durationInFrames={Math.round(durTT27() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-27", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Video-tt-28-Fiado" component={FiadoSinVerguenza} durationInFrames={Math.round(durTT28() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-28", gancho: 0, voz: null, palabras: null }} />
+    <Composition id="Video-tt-29-Carrera" component={CierreMasRapido} durationInFrames={Math.round(durTT29() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-29", gancho: 0, voz: null, palabras: null }} />
+    <Composition id="Video-tt-30-Examen" component={Examen} durationInFrames={Math.round(durTT30() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-30", gancho: 0, voz: null, palabras: null }} />
+    <Composition id="Video-tt-31-CreesVsEs" component={CreesVsEs} durationInFrames={Math.round(durTT31() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ guion: "tt-31", gancho: 0, voz: null, palabras: null }} />
     <Composition id="Lamina-3-Kiosqueros" component={LaminaTresKiosqueros} durationInFrames={1} fps={FPS} width={1080} height={1920} />
     <Composition
       id="Video-tt-17-SinEscribir"
