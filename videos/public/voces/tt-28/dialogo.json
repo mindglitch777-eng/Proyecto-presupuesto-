@@ -4,7 +4,10 @@
   "nora": "27c091a1dec3370a",
   "marta": "9b3f3073b183adc9",
   "loc3": "c21d51f76fb72f96",
-  "loc5": "b67d3de8d879773d"
+  "loc5": "b67d3de8d879773d",
+  "loc1": "465237ef3e54652f",
+  "loc2": "389e6f5a228d6bf6",
+  "loc4": "5473af0bceeaea4e"
  },
  "frases": {
   "f2": {
@@ -31,6 +34,21 @@
    "quien": "loc5",
    "texto": "¿A quién le tenés que cobrar vos? No digas el nombre… o sí. Mandáselo a quien le fiás.",
    "dur": 5.78
+  },
+  "f1": {
+   "quien": "loc1",
+   "texto": "Le deben noventa y seis mil… y le da vergüenza cobrar.",
+   "dur": 4.3
+  },
+  "f3": {
+   "quien": "loc2",
+   "texto": "Probó con indirectas… probó poner cara de crisis…",
+   "dur": 3.82
+  },
+  "f5": {
+   "quien": "loc4",
+   "texto": "Cuatro días de laburo, fiados.",
+   "dur": 2.34
   }
  }
 }
