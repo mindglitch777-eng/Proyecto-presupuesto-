@@ -41,11 +41,11 @@ const TXT: Record<string, string> = {
 };
 
 const ROJO = "#E5262F", VERDE = "#16C172", AMARILLO = "#FFE21A", BLANCO = "#fff", HIELO = "#9BE3FF";
-const SOMBRA = "drop-shadow(0 7px 0 #0003) drop-shadow(0 0 1px #0006)";
+export const SOMBRA = "drop-shadow(0 7px 0 #0003) drop-shadow(0 0 1px #0006)";
 
 // ---------- animación exagerada ----------
 /** Estirar y aplastar después de un golpe en `en`: devuelve [sx, sy]. */
-const rebote = (t: number, en: number, fuerza = 0.35): [number, number] => {
+export const rebote = (t: number, en: number, fuerza = 0.35): [number, number] => {
   const d = t - en;
   if (d < 0 || d > 1.2) return [1, 1];
   const k = Math.exp(-6 * d) * Math.cos(d * 26) * fuerza;
@@ -53,7 +53,7 @@ const rebote = (t: number, en: number, fuerza = 0.35): [number, number] => {
 };
 
 /** Estrella de impacto de historieta con texto. */
-const Impacto: React.FC<{ t: number; en: number; x: number; y: number; texto?: string; color?: string; r?: number }> = ({ t, en, x, y, texto = "¡PUM!", color = AMARILLO, r = 46 }) => {
+export const Impacto: React.FC<{ t: number; en: number; x: number; y: number; texto?: string; color?: string; r?: number }> = ({ t, en, x, y, texto = "¡PUM!", color = AMARILLO, r = 46 }) => {
   const d = t - en;
   if (d < 0 || d > 0.5) return null;
   const s = d < 0.06 ? 0.4 + d * 12 : 1.1 - (d - 0.06) * 0.4;
@@ -70,7 +70,7 @@ const Impacto: React.FC<{ t: number; en: number; x: number; y: number; texto?: s
 };
 
 /** Líneas de velocidad de manga alrededor de un punto. */
-const Rayas: React.FC<{ t: number; x: number; y: number; color?: string; op?: number }> = ({ t, x, y, color = "#fff", op = 0.5 }) => (
+export const Rayas: React.FC<{ t: number; x: number; y: number; color?: string; op?: number }> = ({ t, x, y, color = "#fff", op = 0.5 }) => (
   <svg viewBox="-400 -400 800 800" width={800} height={800} style={{ position: "absolute", left: x - 400, top: y - 400, opacity: op }}>
     {Array.from({ length: 44 }, (_, i) => {
       const a = (i / 44) * Math.PI * 2 + rnd(i) * 0.1;
@@ -84,7 +84,7 @@ const Rayas: React.FC<{ t: number; x: number; y: number; color?: string; op?: nu
 );
 
 /** Hoja de almanaque. */
-const Almanaque: React.FC<{ n: number | string; w?: number; sello?: string; selloK?: number; rot?: number; color?: string }> = ({ n, w = 110, sello, selloK = 0, rot = 0, color = ROJO }) => (
+export const Almanaque: React.FC<{ n: number | string; w?: number; sello?: string; selloK?: number; rot?: number; color?: string }> = ({ n, w = 110, sello, selloK = 0, rot = 0, color = ROJO }) => (
   <div style={S({ left: -w / 2, top: -w * 0.6, width: w, height: w * 1.2, transform: `rotate(${rot}deg)`, filter: SOMBRA })}>
     <div style={S({ inset: 0, borderRadius: w * 0.08, background: "linear-gradient(#fffdf6, #efe7d4)", border: `${w * 0.035}px solid ${O}`, overflow: "hidden" })}>
       <div style={S({ left: 0, right: 0, top: 0, height: w * 0.3, background: color, borderBottom: `${w * 0.035}px solid ${O}`, font: `900 ${w * 0.17}px/${w * 0.3}px ${DISP}`, color: BLANCO, textAlign: "center", letterSpacing: "0.08em" })}>DÍA</div>
@@ -142,7 +142,7 @@ const Casero: React.FC<{ t: number; furia: number }> = ({ t, furia }) => {
 };
 
 /** Billete con alas que aletean (para el récord que se va volando). */
-const BilleteAlas: React.FC<{ t: number; i: number }> = ({ t, i }) => {
+export const BilleteAlas: React.FC<{ t: number; i: number }> = ({ t, i }) => {
   const al = Math.sin(t * 28 + i) * 35;
   return (
     <div style={S({ left: -24, top: -14 })}>
@@ -156,7 +156,7 @@ const BilleteAlas: React.FC<{ t: number; i: number }> = ({ t, i }) => {
 };
 
 /** Adentro del kiosco: pared con luz cálida, góndolas con productos y etiquetas, mostrador. */
-const Interior: React.FC<{ t: number; children?: React.ReactNode; frio?: number; flechas?: number; tinte?: number; ruben?: React.ReactNode }> = ({ t, children, frio = 0, flechas = 0, tinte = 0, ruben }) => {
+export const Interior: React.FC<{ t: number; children?: React.ReactNode; frio?: number; flechas?: number; tinte?: number; ruben?: React.ReactNode }> = ({ t, children, frio = 0, flechas = 0, tinte = 0, ruben }) => {
   const COL = ["#E5383B", "#F5A524", "#2F6FD6", "#16794A", "#B15C8A", "#FFD23F"];
   return (
     <>

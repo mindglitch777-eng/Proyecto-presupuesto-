@@ -246,6 +246,10 @@
 - `Video-tt-27-Alquiler` (`src/tt/tres/Alquiler.tsx`): animación exagerada con `rebote` (estirar y aplastar tras un golpe), `Impacto` (estrella de historieta), `Rayas` (líneas de velocidad de manga), `Almanaque` (hoja con sello), `Casero` (dueño del local furioso con vapor), `BilleteAlas`, `Interior` (góndolas con etiquetas, flechas de aumento y escarcha). Grano de película con `feTurbulence` por cuadro.
 - **Voces:** el locutor Charon con 3 frases en una toma devolvió 655 s de audio roto; con **una frase por toma** salió perfecto. Regla: locutor siempre una frase por personaje (`loc1`…`loc6`). Una toma puede llevar dos partes y la escena se corta adentro por el silencio medido (f4: "Rebobinemos" / "Día tres").
 
+## TT-28 "Cómo cobrar un fiado sin pasar vergüenza" (12/12)
+- `Video-tt-28-Fiado` (`src/tt/tres/Fiado.tsx`): reusa las piezas exportadas de `Alquiler.tsx` (`rebote`, `Impacto`, `Rayas`, `Almanaque`, `Interior`). Nuevas: `Marta` (la vecina, con `saluda` y `corre`), `Vergonzometro`, `Telarana`, y `rubor` (mancha roja con `mixBlendMode: multiply` sobre la cara del Pj: un filtro sepia/hue-rotate pintaba a Rubén entero de dorado).
+- Cuando la clave del chat se queda sin cuota, se commitean las voces que salieron y el job Voz de Actions pide las que faltan con la clave de GitHub (las que ya están se saltean por firma).
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de
