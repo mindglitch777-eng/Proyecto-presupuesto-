@@ -1,4 +1,46 @@
 {
- "firmas": {},
- "frases": {}
+ "firmas": {
+  "loc1": "9c43801202b49905",
+  "loc2": "aa645c38d78eaea7",
+  "loc3": "149741044b63bd34",
+  "ruben": "827c061d68d75b0c",
+  "nora": "2d00758cf51f2cd6"
+ },
+ "frases": {
+  "f1": {
+   "quien": "loc1",
+   "texto": "Lo que creés que te deben, contra lo que te deben de verdad.",
+   "dur": 4.72
+  },
+  "f5": {
+   "quien": "loc2",
+   "texto": "Noventa y seis mil, y él creía que eran ocho.",
+   "dur": 3.76
+  },
+  "f7": {
+   "quien": "loc3",
+   "texto": "¿Cuánto creés que te deben a vos? Escribime por WhatsApp y probala gratis.",
+   "dur": 4.64
+  },
+  "f2": {
+   "quien": "ruben",
+   "texto": "Marta me debe poquito.",
+   "dur": 1.64
+  },
+  "f3": {
+   "quien": "ruben",
+   "texto": "Juan, unos pesitos.",
+   "dur": 1.56
+  },
+  "f4": {
+   "quien": "ruben",
+   "texto": "¿Rosa? ¡Nada!",
+   "dur": 1.18
+  },
+  "f6": {
+   "quien": "nora",
+   "texto": "Yo los tengo a todos anotados, y les mando el recordatorio por WhatsApp con un toque.",
+   "dur": 5.16
+  }
+ }
 }
