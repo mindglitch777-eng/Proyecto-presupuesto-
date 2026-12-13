@@ -16,6 +16,7 @@ import { Modelo } from "./glb";
 // luz con sombras, fondo desenfocado y física exagerada (todo calculado desde el tiempo). Pantalla real de la app: demo an-02.
 // Voces: guiones/dialogos/an-02.json (Orus). Variante 0 = el teclado cae del cielo; variante 1 = el celular cae sobre el teclado.
 
+const CIELO = "#eef2f7";
 const AZUL = "#2F6BFF", CELESTE = "#5CB8FF", NEGRO = "#04060B", WA = "#25D366", BLANCO = "#ffffff";
 const K3 = "assets/3d";
 const MOD = {
@@ -115,6 +116,7 @@ const P_CEL2 = [0.78, 2.0, 0.45]; // celular en la toma 2
 const P_CEL3 = [0.1, 1.95, 0.9]; // celular centrado (tomas 3 y 5)
 const BOCA = [-0.4, 1.75, -0.55];
 const OF = -30; // oficina de la pantalla partida
+const MON = [-0.35, 0.3, 0.12]; // pantalla del monitor respecto del modelo
 
 type Cam = { pos: number[]; target: number[]; fov: number; roll?: number };
 type TT = ReturnType<typeof tiemposAN02>;
@@ -124,7 +126,7 @@ function camara(t: number, k: TT, variante: number): Cam {
   if (t < s2) {
     if (variante === 1) {
       const a = eOut(ip(t, 0, s2));
-      return { pos: V([0.3, 4.2, 3.6], [0.15, 2.3, 6.4], a), target: [0, 1.15, 0], fov: lerp(46, 40, a), roll: Math.sin(t * 40) * 0.02 * Math.exp(-t * 4) };
+      return { pos: V([0.0, 2.5, 5.2], [0.15, 2.3, 6.4], a), target: [0, 1.3, 0], fov: lerp(44, 40, a), roll: Math.sin(t * 40) * 0.02 * Math.exp(-t * 4) };
     }
     const a = eOut(ip(t, 0.12, s2));
     return { pos: V([0.0, 1.6, 5.0], [0.15, 2.3, 6.4], a), target: V([0, 1.3, 0], [0.1, 1.45, 0], a), fov: lerp(44, 40, a), roll: lerp(-0.06, 0, a) };
@@ -137,7 +139,7 @@ function camara(t: number, k: TT, variante: number): Cam {
   }
   if (t < s4) {
     const a = eIO(ip(t, s3, s3 + 0.55));
-    const ang = lerp(-0.85, 0.55, eIO(ip(t, s3 + 0.3, s4 - 1.6)));
+    const ang = lerp(-0.35, 0.3, eIO(ip(t, s3 + 0.3, s4 - 1.6)));
     const r = lerp(3.0, 2.3, eIO(ip(t, s3, s4 - 1.2)));
     const orb = [P_CEL3[0] + Math.sin(ang) * r, P_CEL3[1] + 0.25 - 0.15 * ip(t, s3, s4), P_CEL3[2] + Math.cos(ang) * r];
     const cerca = eIO(ip(t, s4 - 1.4, s4 - 0.2));
@@ -165,11 +167,14 @@ const Pantalla: React.FC<{ src: string }> = ({ src }) => {
 const Celular: React.FC<{ src: string | null; cartel?: React.ReactNode; brillo?: number }> = ({ src, cartel, brillo = 0 }) => (
   <group>
     <mesh geometry={cajaR(0.082, H_P + 0.012, 0.0085, 0.01, 4)} castShadow>
-      <meshPhysicalMaterial color="#14171c" metalness={0.9} roughness={0.22} clearcoat={1} emissive={AZUL} emissiveIntensity={brillo * 0.35} />
+      <meshPhysicalMaterial color="#14171c" metalness={0.9} roughness={0.22} clearcoat={1} />
     </mesh>
     <mesh position={[0, 0, 0.0043]}><planeGeometry args={[W_P + 0.002, H_P + 0.002]} /><meshBasicMaterial color="#030303" /></mesh>
     <mesh position={[0, H_P / 2 - H_P * (12 / 640), 0.0045]}><planeGeometry args={[W_P, H_P * (24 / 640)]} /><meshBasicMaterial color="#0d0f12" /></mesh>
+    <mesh position={[0.0425, 0.03, 0]}><boxGeometry args={[0.003, 0.018, 0.004]} /><meshStandardMaterial color="#2a2e36" metalness={0.9} roughness={0.3} /></mesh>
+    <mesh position={[-0.0425, 0.04, 0]}><boxGeometry args={[0.003, 0.012, 0.004]} /><meshStandardMaterial color="#2a2e36" metalness={0.9} roughness={0.3} /></mesh>
     {src ? <Pantalla key={src} src={src} /> : null}
+    <mesh position={[0, H_P / 2 - 0.0045, 0.0049]} geometry={cajaR(0.018, 0.0045, 0.0004, 0.002, 2)}><meshBasicMaterial color="#000" /></mesh>
     {cartel}
     <mesh position={[0, 0, 0.0052]}><planeGeometry args={[W_P, H_P]} /><meshPhysicalMaterial transparent opacity={0.05} roughness={0.02} color="#ffffff" depthWrite={false} /></mesh>
   </group>
@@ -217,7 +222,7 @@ const Tarjeta: React.FC<{ id: string; rot: string; num: string; color?: string }
   });
   return (
     <group>
-      <mesh geometry={cajaR(0.5, 0.25, 0.02, 0.025, 3)}><meshPhysicalMaterial color="#0a1840" emissive={AZUL} emissiveIntensity={0.9} metalness={0.4} roughness={0.2} clearcoat={1} /></mesh>
+      <mesh geometry={cajaR(0.5, 0.25, 0.02, 0.025, 3)}><meshStandardMaterial color={AZUL} roughness={0.5} /></mesh>
       <mesh position={[0, 0, 0.0105]}><planeGeometry args={[0.48, 0.23]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
     </group>
   );
@@ -229,41 +234,49 @@ const TARJETAS = [
   { id: "d", rot: "FIADO · TANO", num: "$8.000", palabra: 20 },
 ];
 
-/** Teclas del teclado gigante que revientan y rebotan por el kiosco. */
-const N_TECLAS = 90;
-const Teclas: React.FC<{ t: number; t0: number; centro: number[]; pocas?: boolean; antes?: boolean }> = ({ t, t0, centro, pocas = false, antes = false }) => {
-  const ref = React.useRef<THREE.InstancedMesh>(null);
-  const geo = useMemo(() => cajaR(0.13, 0.08, 0.13, 0.02, 2), []);
-  const m = useMemo(() => new THREE.Matrix4(), []);
-  const n = pocas ? 14 : N_TECLAS;
-  const pose = () => {
-    const im = ref.current;
-    if (!im) return;
-    const q = new THREE.Quaternion(), s = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
-    for (let i = 0; i < n; i++) {
-      const col = i % 15, fila = Math.floor(i / 15);
-      const p0 = [centro[0] - 1.05 + col * 0.15, centro[1], centro[2] - 0.38 + fila * 0.15];
-      const ang = rnd(i) * Math.PI * 2, fuerza = (pocas ? 1.2 : 2.3) + rnd(i + 9) * 3.2;
-      const v0 = [Math.cos(ang) * fuerza, (pocas ? 3 : 4.5) + rnd(i + 3) * 5, Math.sin(ang) * fuerza * 0.8 + 1.2];
-      const x = t - t0 - rnd(i + 7) * 0.06;
-      const [px, py, pz, gira] = tiro(x, p0, v0, 0.04);
-      p.set(px, py, pz);
-      const w = Math.max(0, x) * (6 + rnd(i + 5) * 10) * (0.3 + 0.7 * gira);
-      q.setFromEuler(new THREE.Euler(w * (rnd(i + 1) - 0.5) * 2, w, w * (rnd(i + 2) - 0.5)));
-      s.setScalar(x > 0 || antes ? 1 : 0.0001);
-      m.compose(p, q, s);
-      im.setMatrixAt(i, m);
-    }
-    im.instanceMatrix.needsUpdate = true;
-  };
-  pose();
-  useFrame(pose, -1);
+/** Teclas con letras (QWERTY, ENTER, espacio): en el teclado hasta que revientan y rebotan por el kiosco. */
+type TeclaDef = { ch: string; x: number; z: number; w: number };
+const TECLAS: TeclaDef[] = (() => {
+  const L: TeclaDef[] = [];
+  ["1234567890", "QWERTYUIOP", "ASDFGHJKLÑ", "ZXCVBNM,.-"].forEach((f, r) => [...f].forEach((ch, c) => L.push({ ch, x: -0.92 + r * 0.05 + c * 0.152, z: -0.36 + r * 0.152, w: 0.135 })));
+  L.push({ ch: "ENTER", x: 0.86, z: -0.13, w: 0.27 }, { ch: "", x: -0.02, z: 0.25, w: 0.92 }, { ch: "CTRL", x: -0.86, z: 0.25, w: 0.22 }, { ch: "ALT", x: -0.6, z: 0.25, w: 0.2 }, { ch: "ESC", x: 0.78, z: -0.36, w: 0.2 }, { ch: "⇧", x: 0.78, z: 0.1, w: 0.27 });
+  return L;
+})();
+const Tecla: React.FC<{ ch: string; w: number }> = ({ ch, w }) => {
+  const ancho = Math.round((w / 0.135) * 128);
+  const tex = useLienzo(`tecla-${ch}-${ancho}`, ancho, 128, (x, cw, chh) => {
+    x.fillStyle = "#eef1f6"; x.fillRect(0, 0, cw, chh);
+    x.fillStyle = "#1a2030"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = `800 ${ch.length > 1 ? 40 : 70}px "Space Grotesk", sans-serif`; x.fillText(ch, cw / 2, chh / 2 + 4);
+  });
   return (
-    <instancedMesh ref={ref} args={[geo, undefined, n]} castShadow receiveShadow frustumCulled={false}>
-      <meshPhysicalMaterial color="#2a3142" roughness={0.35} metalness={0.1} clearcoat={0.6} />
-    </instancedMesh>
+    <group>
+      <mesh geometry={cajaR(w - 0.012, 0.07, 0.13, 0.022, 2)} castShadow receiveShadow><meshPhysicalMaterial color="#d6dbe5" roughness={0.42} clearcoat={0.5} /></mesh>
+      <mesh position={[0, 0.0352, 0]} rotation-x={-Math.PI / 2}><planeGeometry args={[w - 0.04, 0.1]} /><meshStandardMaterial map={tex} roughness={0.5} /></mesh>
+    </group>
   );
 };
+const TecladoLetras: React.FC<{ t: number; golpe: number; revienta: number; base: number[]; impacto: number[] }> = ({ t, golpe, revienta, base, impacto }) => (
+  <group>
+    {TECLAS.map((k, i) => {
+      const salta = rnd(i + 77) < 0.22; // las que salta el celular al caer
+      const t0 = salta ? golpe : revienta;
+      const p0 = [base[0] + k.x, base[1], base[2] + k.z];
+      const dx = p0[0] - impacto[0], dz = p0[2] - impacto[2], dd = Math.hypot(dx, dz) + 0.2;
+      const f = salta ? 1.4 + rnd(i + 9) * 1.8 : 2.2 + rnd(i + 9) * 3.0;
+      const v0 = salta ? [(dx / dd) * f, 2.6 + rnd(i + 3) * 2.6, (dz / dd) * f + 0.6] : [Math.cos(rnd(i) * 6.28) * f, 4.5 + rnd(i + 3) * 4.5, Math.sin(rnd(i) * 6.28) * f * 0.8 + 1.3];
+      const x = t - t0 - rnd(i + 7) * 0.05;
+      const [px, py, pz, gira] = tiro(x, p0, v0, 0.035);
+      const w = Math.max(0, x) * (5 + rnd(i + 5) * 9) * (0.3 + 0.7 * gira);
+      const ancha = k.w > 0.5 ? 0.35 : 1;
+      return (
+        <group key={i} position={[px, py, pz]} rotation={[w * (rnd(i + 1) - 0.5) * 2 * ancha, w * ancha, w * (rnd(i + 2) - 0.5) * ancha]}>
+          <Tecla ch={k.ch} w={k.w} />
+        </group>
+      );
+    })}
+  </group>
+);
 
 /** Montaña de facturas que sepulta al oficinista (cae desde arriba y se apila en cono). */
 const N_PAPEL = 420;
@@ -296,9 +309,34 @@ const Papeles: React.FC<{ t: number; t0: number; t1: number; centro: number[] }>
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, N_PAPEL]} castShadow receiveShadow frustumCulled={false}>
       <boxGeometry args={[0.21, 0.004, 0.29]} />
-      <meshStandardMaterial color="#eef0ea" roughness={0.85} />
+      <MaterialFactura />
     </instancedMesh>
   );
+};
+
+const MaterialFactura: React.FC = () => {
+  const tex = useLienzo("factura", 256, 352, (x, w, h) => {
+    x.fillStyle = "#f4f1e8"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#c0392b"; x.font = `800 34px "Space Grotesk", sans-serif`; x.fillText("FACTURA", 22, 46);
+    x.fillStyle = "#555"; for (let i = 0; i < 11; i++) { x.fillRect(22, 80 + i * 22, 140 + ((i * 37) % 60), 6); x.fillRect(200, 80 + i * 22, 34, 6); }
+    x.fillStyle = "#222"; x.fillRect(150, 330 - 14, 84, 10);
+  });
+  return <meshStandardMaterial map={tex} roughness={0.8} />;
+};
+
+/** Pantalla del monitor de la oficina: planilla llena de números. */
+const Planilla: React.FC = () => {
+  const tex = useLienzo("planilla", 512, 340, (x, w, h) => {
+    x.fillStyle = "#f7f8fb"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#2b5fd9"; x.fillRect(0, 0, w, 30);
+    x.strokeStyle = "#c9ced8"; x.lineWidth = 1;
+    for (let r = 0; r < 14; r++) { x.beginPath(); x.moveTo(0, 30 + r * 22); x.lineTo(w, 30 + r * 22); x.stroke(); }
+    for (let c = 0; c < 6; c++) { x.beginPath(); x.moveTo(c * 86, 30); x.lineTo(c * 86, h); x.stroke(); }
+    x.fillStyle = "#1c2230"; x.font = `600 14px "Inter", sans-serif`;
+    for (let r = 1; r < 14; r++) for (let c = 1; c < 6; c++) x.fillText(String(((r * 7919 + c * 104729) % 90000) + 1000), c * 86 + 8, 30 + r * 22 - 6);
+    x.fillStyle = "#e5383b"; x.fillRect(86 * 3 + 2, 30 + 6 * 22 + 2, 82, 18);
+  });
+  return <meshBasicMaterial map={tex} toneMapped={false} color="#dfe3ea" />;
 };
 
 /** Polvo y chispas azules del golpe. */
@@ -317,26 +355,43 @@ const Chispas: React.FC<{ t: number; t0: number; centro: number[]; n?: number }>
   );
 };
 
-/** Kiosco de fondo (estantes, latas y heladeras desenfocados) + piso brillante. */
-const Kiosco: React.FC<{ t: number }> = () => (
+/** Kiosco de fondo (pared, cartel KIOSCO de neón, estantes con gaseosas, heladeras) + piso. */
+const Kiosco: React.FC<{ t: number }> = ({ t }) => (
   <group>
-    <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[80, 80]} /><meshPhysicalMaterial color="#0a0d14" roughness={0.32} metalness={0.2} clearcoat={0.6} /></mesh>
-    {[-2.4, -0.8, 0.8, 2.4].map((x, i) => <Modelo key={i} src={MOD.estante} position={[x, 0, -3.0]} scale={2.0} />)}
+    <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[80, 80]} /><meshStandardMaterial color="#cdb894" roughness={0.85} /></mesh>
+    <mesh position={[0, 3, -3.6]} receiveShadow><planeGeometry args={[14, 6]} /><meshStandardMaterial color="#f1e9dc" roughness={0.95} /></mesh>
+    {[-2.4, -0.8, 0.8, 2.4].map((x, i) => (
+      <group key={i}>
+        <Modelo src={MOD.estante} position={[x, 0, -3.0]} scale={2.0} />
+        {[-0.5, -0.17, 0.17, 0.5].map((dx, j) => <Modelo key={j} src={(i + j) % 2 ? MOD.lata : MOD.gaseosa} position={[x + dx, 1.6, -3.0]} scale={(i + j) % 2 ? 0.75 : 0.9} />)}
+      </group>
+    ))}
     <Modelo src={MOD.heladera} position={[-3.6, 0, -2.4]} rotation={[0, 0.6, 0]} scale={2.2} />
     <Modelo src={MOD.latas} position={[2.9, 0, -1.6]} scale={2.0} />
-    {/* tira de luz azul en la pared del fondo */}
-    <mesh position={[0, 3.3, -3.9]}><boxGeometry args={[12, 0.05, 0.05]} /><meshBasicMaterial color={AZUL} toneMapped={false} /></mesh>
-    <mesh position={[0, 0.02, -3.9]}><boxGeometry args={[12, 0.03, 0.03]} /><meshBasicMaterial color={AZUL} toneMapped={false} /></mesh>
+    {/* lámpara colgante sobre el mostrador */}
+    <mesh position={[0.1, 4.1, 0.3]}><cylinderGeometry args={[0.008, 0.008, 1.6, 6]} /><meshStandardMaterial color="#111" /></mesh>
+    <mesh position={[0.1, 3.3, 0.3]}><coneGeometry args={[0.32, 0.26, 32, 1, true]} /><meshStandardMaterial color="#1d1f24" metalness={0.7} roughness={0.35} side={THREE.DoubleSide} /></mesh>
+    <mesh position={[0.1, 3.22, 0.3]}><sphereGeometry args={[0.08, 16, 16]} /><meshStandardMaterial color="#fff6e6" emissive="#fff1d6" emissiveIntensity={0.6} /></mesh>
+  </group>
+);
+
+/** Golosinas sobre el mostrador: frasco de chupetines y chocolates. */
+const Golosinas: React.FC = () => (
+  <group>
+    <group position={[0.55, TAPA, 0.55]}>
+      <mesh position={[0, 0.17, 0]}><cylinderGeometry args={[0.13, 0.13, 0.34, 24]} /><meshPhysicalMaterial color="#ffffff" transparent opacity={0.22} roughness={0.05} transmission={0} clearcoat={1} /></mesh>
+      {[0, 1, 2, 3].map((i) => <Modelo key={i} src={`${K3}/food-kit/lollypop.glb`} position={[Math.cos(i * 1.6) * 0.05, 0.08, Math.sin(i * 1.6) * 0.05]} rotation={[0.25 * Math.cos(i), i, 0.25 * Math.sin(i)]} scale={1.1} />)}
+    </group>
+    {[0, 1, 2].map((i) => <Modelo key={i} src={`${K3}/food-kit/chocolate-wrapper.glb`} position={[0.2 + i * 0.02, TAPA + i * 0.045, 0.68]} rotation={[0, 0.3 + i * 0.25, 0]} scale={0.8} />)}
   </group>
 );
 
 /** Luces: estudio + contraluces azules (máximo ~6 puntuales: con más, swangle da negro). */
 const Luces: React.FC = () => (
   <>
-    <Estudio fondo={NEGRO} niebla={[7, 15]} luz={0.6} calida={0.2} exposicion={0.95} principal={[2.5, 6, 4]} />
-    <pointLight position={[-2.5, 2.6, -1.2]} intensity={14} distance={9} color={AZUL} />
-    <pointLight position={[2.8, 2.2, -0.8]} intensity={10} distance={8} color={CELESTE} />
-    <spotLight position={[0, 5.5, 3]} angle={0.45} penumbra={0.7} intensity={22} distance={14} color="#ffffff" castShadow />
+    <Estudio fondo={CIELO} niebla={[12, 30]} luz={1.05} calida={0.3} exposicion={1.0} principal={[2.5, 7, 6]} />
+    <ambientLight intensity={0.35} color="#ffffff" />
+    <pointLight position={[0.1, 3.0, 0.35]} intensity={5} distance={6} decay={1.6} color="#fff1dc" />
   </>
 );
 
@@ -458,8 +513,7 @@ const Escena: React.FC<{ t: number; k: TT; variante: number; temblor: number[] }
           <mesh position={[0, 0.031, 0]}><boxGeometry args={[0.27, 0.002, 0.11]} /><meshBasicMaterial color={AZUL} toneMapped={false} /></mesh>
         </group>
       ) : null}
-      {variante === 1 ? <Teclas t={t} t0={golpe} centro={[0, TAPA, 0.05]} pocas /> : null}
-      <Teclas t={t} t0={revienta} centro={[0, (tecladoVivo ? yTec + latido : TAPA) + 0.13 * aplastado, 0.1]} antes />
+      <TecladoLetras t={t} golpe={variante === 1 ? golpe : -99} revienta={revienta} base={[0, (tecladoVivo ? yTec + latido : TAPA) + 0.24 * aplastado + 0.035, 0.1]} impacto={[0.15, 0, 0.1]} />
       <Chispas t={t} t0={variante === 0 ? golpe : golpe + 0.02} centro={[0, TAPA + 0.1, 0.2]} />
       <Chispas t={t} t0={revienta} centro={[0, TAPA + 0.2, 0.1]} n={60} />
       {/* celular gigante */}
@@ -512,7 +566,7 @@ const Escena: React.FC<{ t: number; k: TT; variante: number; temblor: number[] }
           a={{ pos: [OF + 0.4, 4.2, 4.6], target: [OF, 0.95, 0.1], fov: 42 }}
           b={{ pos: [-0.05, 2.15, 6.2 - 0.6 * ip(t, s4, s5)], target: [-0.05, 1.55, 0], fov: 40 }} />
       ) : (
-        <Cine t={t} foco={foco} apertura={t >= s3 && t < s4 ? 0.014 : 0.009} bloom={0.35} umbral={0.95} ca={0.002 + zoom * 0.01} zoom={zoom} flash={flash} />
+        null
       )}
     </>
   );
@@ -523,35 +577,36 @@ const Oficina: React.FC<{ t: number; t0: number; t1: number }> = ({ t, t0, t1 })
   const min = lerp(0, 14, eIO(ip(t, t0, t1 - 0.4)));
   return (
     <group>
-      <mesh position={[OF, 0.002, 0]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[14, 14]} /><meshStandardMaterial color="#141820" roughness={0.6} /></mesh>
-      <mesh position={[OF, 2.5, -2.2]}><planeGeometry args={[14, 6]} /><meshStandardMaterial color="#1a1f2b" roughness={0.9} /></mesh>
+      <mesh position={[OF, 0.002, 0]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[14, 14]} /><meshStandardMaterial color="#c9c3b8" roughness={0.85} /></mesh>
+      <mesh position={[OF, 2.5, -2.2]}><planeGeometry args={[14, 6]} /><meshStandardMaterial color="#e4e8ee" roughness={0.95} /></mesh>
       <Modelo src={MOD.oficinista} anim={t < t1 - 1.6 ? "interact-left" : "die"} t={t < t1 - 1.6 ? t * 2 : t - (t1 - 1.6)} loop={t < t1 - 1.6} position={[OF, 0, -0.1]} scale={1.9} />
       <Modelo src={MOD.escritorio} position={[OF + 0.86, 0, 0.84]} rotation={[0, Math.PI, 0]} scale={2.4} />
       <Modelo src={MOD.monitor} position={[OF - 0.4, 0.92, 0.95]} rotation={[0, Math.PI, 0]} scale={1.8} />
+      <mesh position={[OF + MON[0], 0.92 + MON[1], 0.95 + MON[2]]}><planeGeometry args={[0.6, 0.4]} /><Planilla /></mesh>
       <Modelo src={MOD.teclado} position={[OF + 0.34, 0.92, 0.5]} rotation={[0, Math.PI, 0]} scale={2.4} />
       <Papeles t={t} t0={t0 + 0.3} t1={t1 - 0.5} centro={[OF, 0, 0.25]} />
       <group position={[OF + 0.85, 2.55, -1.6]} scale={1.6}><Reloj3D hora={9 + min / 60} /></group>
-      <pointLight position={[OF + 1.5, 3, 2]} intensity={18} distance={10} color="#ffb4a8" />
+      <pointLight position={[OF + 1.5, 3.5, 3]} intensity={8} distance={12} color="#ffffff" />
     </group>
   );
 };
 
 // ---------- capa 2D (lienzo 360 × 640; nada en el 20% de abajo ni pegado a la derecha) ----------
 const ZONA = { izq: 18, der: 300 }; // ancho útil (la derecha queda para los botones de TikTok)
-const Golpe: React.FC<{ t: number; desde: number; texto: string; top: number; size: number; color?: string; fondo?: string; izq?: number; der?: number }> = ({ t, desde, texto, top, size, color = BLANCO, fondo, izq = ZONA.izq, der = ZONA.der }) => {
+const Golpe: React.FC<{ t: number; desde: number; texto: string; top: number; size: number; color?: string; fondo?: string; izq?: number; der?: number }> = ({ t, desde, texto, top, size, color = BLANCO, fondo = "#0B1A3Ae6", izq = ZONA.izq, der = ZONA.der }) => {
   const x = t - desde;
   if (x < -0.12) return null;
   const s = x < 0 ? 1.6 : 1 + 0.6 * Math.exp(-x * 14) * Math.cos(x * 30);
-  const blur = Math.max(0, 6 * (1 - x / 0.12));
+  const blur = 0;
   return (
     <div style={{ position: "absolute", left: izq, width: der - izq, top, textAlign: "center", transform: `scale(${s})`, filter: `blur(${blur}px)` }}>
-      <span style={{ display: "inline-block", padding: fondo ? "4px 12px" : 0, borderRadius: 10, background: fondo, color, font: `800 ${size}px/1 ${DISP}`, letterSpacing: "-.02em", textShadow: `0 0 18px ${AZUL}, 0 4px 14px #000` }}>{texto}</span>
+      <span style={{ display: "inline-block", padding: fondo ? "4px 12px" : 0, borderRadius: 10, background: fondo, color, font: `800 ${size}px/1 ${DISP}`, letterSpacing: "-.02em", whiteSpace: "nowrap", textShadow: "0 2px 6px #0006" }}>{texto}</span>
     </div>
   );
 };
 const Chip: React.FC<{ texto: string; top: number; color?: string; fondo?: string; op?: number; izq?: number; der?: number }> = ({ texto, top, color = BLANCO, fondo = AZUL, op = 1, izq = ZONA.izq, der = ZONA.der }) => (
   <div style={{ position: "absolute", left: izq, width: der - izq, top, textAlign: "center", opacity: op }}>
-    <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 8, background: fondo, color, font: `800 13px ${BODY}`, letterSpacing: ".08em", boxShadow: `0 0 16px ${fondo}88` }}>{texto}</span>
+    <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 8, background: fondo, color, font: `800 13px ${BODY}`, letterSpacing: ".08em", boxShadow: "0 2px 6px #0004" }}>{texto}</span>
   </div>
 );
 /** Subtítulo palabra por palabra (la palabra que se dice, grande, con caja azul). */
@@ -566,14 +621,14 @@ const SubPalabra: React.FC<{ t: number; T: Record<string, number>; top: number }
     const w = pal[i].replace(/[¡!¿?,.:]/g, "").toUpperCase();
     return (
       <div style={{ position: "absolute", left: ZONA.izq, width: ZONA.der - ZONA.izq, top, textAlign: "center", transform: `scale(${s})` }}>
-        <span style={{ display: "inline-block", padding: "3px 12px 5px", borderRadius: 9, background: "#000000b8", border: `2px solid ${AZUL}`, color: BLANCO, font: `800 30px/1 ${DISP}`, boxShadow: `0 0 20px ${AZUL}66` }}>{w}</span>
+        <span style={{ display: "inline-block", padding: "3px 12px 5px", borderRadius: 9, background: "#000000b8", border: `2px solid ${AZUL}`, color: BLANCO, font: `800 30px/1 ${DISP}`, boxShadow: "0 2px 6px #0005" }}>{w}</span>
       </div>
     );
   }
   return null;
 };
 
-export const SinTecla: React.FC<{ variante?: number }> = ({ variante = 0 }) => {
+export const SinTecla: React.FC<{ variante?: number }> = ({ variante = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -611,16 +666,16 @@ export const SinTecla: React.FC<{ variante?: number }> = ({ variante = 0 }) => {
           <Chip texto="LOS OTROS" top={70} izq={0} der={180} fondo="#5a5f6e" op={ip(t, s4 + 0.2, s4 + 0.4)} />
           <Chip texto="EN CLARO" top={70} izq={180} der={300} op={ip(t, s4 + 0.2, s4 + 0.4)} />
           <Golpe t={t} desde={s4 + 0.6} texto={`${Math.round(lerp(0, 14, eIO(ip(t, s4, s5 - 0.4))))} MIN`} top={116} size={36} color="#ff6b6b" izq={0} der={180} />
-          <Golpe t={t} desde={T.f4 + 2.6} texto={t < T.f4 + dur("f4") - 0.55 ? `${Math.min(10, Math.max(0, Math.round((t - T.f4 - 2.6) * 5)))} SEG` : "LISTO ✓"} top={116} size={t < T.f4 + dur("f4") - 0.55 ? 36 : 30} color={CELESTE} izq={180} der={300} />
+          <Golpe t={t} desde={T.f4 + 2.6} texto={t < T.f4 + dur("f4") - 0.55 ? `${Math.min(10, Math.max(0, Math.round((t - T.f4 - 2.6) * 5)))} SEG` : "LISTO ✓"} top={116} size={t < T.f4 + dur("f4") - 0.55 ? 36 : 24} color={CELESTE} izq={180} der={300} />
         </>
       ) : null}
-      {t >= s5 ? <Chip texto="7 DÍAS GRATIS" top={470} fondo={WA} op={ip(t, s5 + 0.9, s5 + 1.1)} /> : null}
-      <SubPalabra t={t} T={T} top={partida ? 440 : t >= s5 ? 30 : 418} />
+      {t >= s5 ? <Chip texto="7 DÍAS GRATIS" top={478} fondo={WA} op={ip(t, s5 + 0.9, s5 + 1.1)} /> : null}
+      <SubPalabra t={t} T={T} top={partida ? 440 : 418} />
     </div>
   );
 
   return (
-    <AbsoluteFill style={{ background: NEGRO }}>
+    <AbsoluteFill style={{ background: CIELO }}>
       <AbsoluteFill>
         <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: true }} camera={{ fov: 40, near: 0.05, far: 200 }}>
           <Escena t={t} k={k} variante={variante} temblor={tem} />
