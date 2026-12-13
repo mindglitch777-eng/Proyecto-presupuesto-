@@ -615,10 +615,10 @@ const RECORRIDOS = {
   fs.rmSync(SAL, { recursive: true, force: true });
   fs.mkdirSync(path.join(SAL, "cuadros"), { recursive: true });
   // FB: el campo de fecha en formato argentino (21/11/2026), como en un celular configurado en español
-  const b = await chromium.launch(DEMO.startsWith("fb-") || DEMO.startsWith("tt-") || DEMO.startsWith("v9") ? { args: ["--lang=es-AR"], env: { ...process.env, LANG: "es_AR.UTF-8", LANGUAGE: "es_AR" } } : {});
+  const b = await chromium.launch(DEMO.startsWith("fb-") || DEMO.startsWith("tt-") || DEMO.startsWith("an-") || DEMO.startsWith("v9") ? { args: ["--lang=es-AR"], env: { ...process.env, LANG: "es_AR.UTF-8", LANGUAGE: "es_AR" } } : {});
   let t0 = 0;
   const marcas = {}, cortes = [];
-  const FB = DEMO.startsWith("fb-") || DEMO.startsWith("tt-") || DEMO.startsWith("v9");
+  const FB = DEMO.startsWith("fb-") || DEMO.startsWith("tt-") || DEMO.startsWith("an-") || DEMO.startsWith("v9");
   // FB: pantalla de 360 × 616 (+ barra de estado de 24 px que pone el video) = 9:16 justo, a 1080 × 1848 px.
   const ctx = await b.newContext({ viewport: { width: 360, height: FB ? 616 : 780 }, deviceScaleFactor: 3, locale: "es-AR", hasTouch: false });
   await ctx.addCookies([{ name: "enclaro_prueba", value: "1", url: BASE }]);

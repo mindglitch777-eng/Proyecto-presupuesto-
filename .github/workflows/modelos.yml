@@ -29,7 +29,16 @@ jobs:
             html=$(curl -sL -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36' "https://kenney.nl/assets/$kit") || { echo "sin página"; continue; }
             echo "html: ${#html} bytes"
             zip=$(echo "$html" | grep -oE '[^"'"'"' ]+\.zip' | head -1)
-            [ -z "$zip" ] && { echo "sin zip"; echo "$html" | grep -ioE '.{0,120}download.{0,160}' | head -8; continue; }
+            if [ -z "$zip" ]; then
+              id=$(echo "$html" | grep -oE "data-download-id='[0-9a-f]+'" | head -1 | grep -oE '[0-9a-f]{8,}')
+              echo "$html" | grep -A14 'function initiateDownload' | head -16
+              for u in "https://kenney.nl/download/$id" "https://kenney.nl/data/download.php?id=$id" "https://kenney.nl/media/download/$id"; do
+                loc=$(curl -sIL -A 'Mozilla/5.0' "$u" | grep -iE '^(location|content-type|content-length):' | tr -d '\r' | tr '\n' ' ')
+                echo "$u -> $loc"
+                case "$loc" in *zip*|*octet*) zip="$u"; break ;; esac
+              done
+            fi
+            [ -z "$zip" ] && { echo "sin zip"; continue; }
             case "$zip" in http*) ;; /*) zip="https://kenney.nl$zip" ;; *) zip="https://kenney.nl/$zip" ;; esac
             echo "$zip"
             curl -sL "$zip" -o "/tmp/k/$kit.zip" && rm -rf "/tmp/k/$kit" && unzip -q "/tmp/k/$kit.zip" -d "/tmp/k/$kit" || continue
