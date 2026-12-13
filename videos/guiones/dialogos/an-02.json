@@ -1,0 +1,58 @@
+{
+ "id": "an-02",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "loc1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "kios": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un kiosquero argentino de 50 años que le cuenta el día a su celular, suelto, canchero y seguro, como quien charla con un amigo, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "loc1",
+   "texto": "¡Este kiosquero cerró la caja sin tocar una sola tecla!"
+  },
+  {
+   "id": "f2",
+   "quien": "kios",
+   "texto": "Hoy vendí ciento veinte mil, cuarenta en gaseosas, le pagué treinta a la distribuidora, y le fié ocho lucas al Tano."
+  },
+  {
+   "id": "f3",
+   "quien": "loc2",
+   "texto": "Entiende lucas, palos, todo: te arma el día solo."
+  },
+  {
+   "id": "f4",
+   "quien": "loc3",
+   "texto": "Los otros sistemas te hacen cargar todo. Acá lo decís como se lo contarías a tu señora."
+  },
+  {
+   "id": "f5",
+   "quien": "loc4",
+   "texto": "Escribime VOZ por WhatsApp, y probala siete días gratis."
+  }
+ ]
+}

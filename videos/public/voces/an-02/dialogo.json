@@ -1,0 +1,36 @@
+{
+ "firmas": {
+  "loc1": "105a8e34302c46e2",
+  "kios": "00d8b889907dd7b4",
+  "loc2": "3c329b0eca6a9e11",
+  "loc3": "e9a17ade5e333498",
+  "loc4": "96a2622950a4140f"
+ },
+ "frases": {
+  "f1": {
+   "quien": "loc1",
+   "texto": "¡Este kiosquero cerró la caja sin tocar una sola tecla!",
+   "dur": 3.94
+  },
+  "f2": {
+   "quien": "kios",
+   "texto": "Hoy vendí ciento veinte mil, cuarenta en gaseosas, le pagué treinta a la distribuidora, y le fié ocho lucas al Tano.",
+   "dur": 6.8
+  },
+  "f3": {
+   "quien": "loc2",
+   "texto": "Entiende lucas, palos, todo: te arma el día solo.",
+   "dur": 4.1
+  },
+  "f4": {
+   "quien": "loc3",
+   "texto": "Los otros sistemas te hacen cargar todo. Acá lo decís como se lo contarías a tu señora.",
+   "dur": 5.3
+  },
+  "f5": {
+   "quien": "loc4",
+   "texto": "Escribime VOZ por WhatsApp, y probala siete días gratis.",
+   "dur": 3.64
+  }
+ }
+}
