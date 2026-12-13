@@ -1,0 +1,50 @@
+name: Modelos 3D libres (Kenney, CC0)
+
+# Baja kits 3D de Kenney (dominio público, CC0) y los guarda en videos/assets/3d/<kit>/ de la misma rama.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/modelos.yml'
+
+permissions:
+  contents: write
+
+env:
+  KITS: 'furniture-kit mini-characters food-kit city-kit-commercial mini-market'
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Bajar kits
+        run: |
+          set -u
+          mkdir -p videos/assets/3d /tmp/k
+          for kit in $KITS; do
+            echo "== $kit"
+            html=$(curl -sL "https://kenney.nl/assets/$kit") || { echo "sin página"; continue; }
+            zip=$(echo "$html" | grep -oE 'https://kenney\.nl/media/pages/assets/[^"]+\.zip' | head -1)
+            [ -z "$zip" ] && { echo "sin zip"; continue; }
+            echo "$zip"
+            curl -sL "$zip" -o "/tmp/k/$kit.zip" && rm -rf "/tmp/k/$kit" && unzip -q "/tmp/k/$kit.zip" -d "/tmp/k/$kit" || continue
+            dest="videos/assets/3d/$kit"; rm -rf "$dest"; mkdir -p "$dest"
+            src=$(find "/tmp/k/$kit" -type d -name 'GLB format' | head -1)
+            if [ -n "$src" ]; then cp -r "$src"/. "$dest"/; else find "/tmp/k/$kit" -name '*.glb' -exec cp {} "$dest"/ \; ; fi
+            find "/tmp/k/$kit" -maxdepth 2 -iname 'License*.txt' -exec cp {} "$dest/LICENSE.txt" \;
+            echo "$zip" > "$dest/FUENTE.txt"
+            ls "$dest" | head -300
+            du -sh "$dest"
+          done
+      - name: Guardar en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add videos/assets/3d
+          git diff --cached --quiet && { echo "nada nuevo"; exit 0; }
+          git commit -m "Modelos 3D de Kenney (CC0) en videos/assets/3d"
+          for i in 1 2 3 4 5; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && exit 0; sleep $((i*5)); done
+          exit 1
