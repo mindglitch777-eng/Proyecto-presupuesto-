@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CLAVE_CALCULADORA } from "@/lib/calculadora";
 import { MARGEN_INICIAL, MARGEN_MAX, MARGEN_MIN, numeroDelDia } from "@/lib/numeroDelDia";
 import { conPuntos, pesos, soloDigitos } from "@/lib/formato";
-import { LUGARES_FUNDADORES, RUBROS, type Rubro } from "@/lib/listaEspera";
+import { LUGARES_FUNDADORES, RUBROS, normalizarWhatsapp, type Rubro } from "@/lib/listaEspera";
 import { leerUtm } from "./UtmCapture";
 
 /** Hace "rodar" un número hasta su nuevo valor (sin animación si la persona pidió menos movimiento). */
@@ -72,21 +72,69 @@ export function Calculadora() {
   }, [alquiler, luz, sueldos]);
 
   const [nombre, setNombre] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [web, setWeb] = useState(""); // campo escondido para robots
   const [rubro, setRubro] = useState<Rubro>("kiosco");
-  const [video, setVideo] = useState<string | undefined>();
-  useEffect(() => setVideo(leerUtm().content), []);
+  const [utm, setUtm] = useState<{ source?: string; content?: string }>({});
+  const video = utm.content;
+  useEffect(() => setUtm(leerUtm()), []);
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [numeroFundador, setNumeroFundador] = useState<number | null>(null);
 
   // El número sale de NEXT_PUBLIC_WHATSAPP (solo dígitos, con 549 adelante). Se escribe literal para que Next lo incluya.
   const numeroWpp = (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, "");
   const nombreLimpio = nombre.trim().slice(0, 60);
-  const mensaje = [
+  const armarMensaje = (numero: number | null) => [
     "Hola, estoy interesado en En Claro.",
     nombreLimpio ? `Me llamo ${nombreLimpio} y tengo ${rubro === "almacen" ? "un almacén" : rubro === "dietetica" ? "una dietética" : "un kiosco"}.` : `Tengo ${rubro === "almacen" ? "un almacén" : rubro === "dietetica" ? "una dietética" : "un kiosco"}.`,
     `Mi número del día me dio ${pesos(r.vender)}.`,
     "Quiero la aplicación.",
+    numero ? `Ya me anoté: soy el socio fundador N.° ${numero}.` : "",
     video ? `(Vi el video ${video})` : "",
   ].filter(Boolean).join(" ");
-  const linkWpp = numeroWpp ? `https://wa.me/${numeroWpp}?text=${encodeURIComponent(mensaje)}` : null;
+  const linkWpp = (numero: number | null) => (numeroWpp ? `https://wa.me/${numeroWpp}?text=${encodeURIComponent(armarMensaje(numero))}` : null);
+
+  // Primero guarda el lugar en la lista de espera y después abre WhatsApp con el mensaje listo.
+  // Si la lista no responde, igual abre WhatsApp: nadie interesado se pierde.
+  async function pedirLugar() {
+    if (enviando) return;
+    setError(null);
+    if (nombreLimpio.length < 2) return setError("Escribí tu nombre.");
+    if (!normalizarWhatsapp(whatsapp)) return setError("Revisá el WhatsApp: tiene que ser un celular con código de área, por ejemplo 3756 15 123456.");
+    setEnviando(true);
+    let numero: number | null = numeroFundador;
+    try {
+      const res = await fetch("/api/lista-espera", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre: nombreLimpio,
+          whatsapp,
+          rubro,
+          numero_del_dia: Math.round(r.vender),
+          utm_source: utm.source,
+          utm_content: utm.content,
+          web,
+        }),
+      });
+      const j = (await res.json().catch(() => ({}))) as { ok?: boolean; numero?: number; error?: string };
+      if (res.status === 400) {
+        setError(j.error ?? "Revisá los datos.");
+        setEnviando(false);
+        return;
+      }
+      if (j.ok && j.numero) {
+        numero = j.numero;
+        setNumeroFundador(j.numero);
+      }
+    } catch {
+      /* sin conexión con la lista: seguimos a WhatsApp igual */
+    }
+    setEnviando(false);
+    const link = linkWpp(numero);
+    if (link) window.location.href = link;
+  }
 
   const entrada = "min-h-[50px] w-full rounded-xl border border-linea2 bg-white px-4 py-3.5 text-[17px] font-medium text-tinta";
 
@@ -131,11 +179,19 @@ export function Calculadora() {
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-1.5">
               <h3 className="font-display text-2xl font-bold tracking-[-0.02em]">¿Querés que En Claro te diga todos los días si lo pasaste?</h3>
-              <p className="text-base leading-[1.55] text-g2">Escribinos por WhatsApp y te damos acceso. Los primeros {LUGARES_FUNDADORES} son socios fundadores.</p>
+              <p className="text-base leading-[1.55] text-g2">Dejá tu nombre y tu WhatsApp: te guardamos el lugar y te damos acceso. Los primeros {LUGARES_FUNDADORES} son socios fundadores.</p>
             </div>
             <label className="flex max-w-[460px] flex-col gap-2 text-sm font-semibold text-g1">
-              Tu nombre <span className="font-normal text-g3">(si querés)</span>
+              Tu nombre
               <input value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="given-name" maxLength={60} className={entrada} />
+            </label>
+            <label className="flex max-w-[460px] flex-col gap-2 text-sm font-semibold text-g1">
+              Tu WhatsApp <span className="font-normal text-g3">(con código de área)</span>
+              <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder="3756 15 123456" className={entrada} />
+            </label>
+            <label className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+              Tu web
+              <input value={web} onChange={(e) => setWeb(e.target.value)} tabIndex={-1} autoComplete="off" />
             </label>
             <div className="flex flex-col gap-2">
               <span className="text-sm font-semibold text-g1" id="rubro-etiqueta">Tu negocio es un</span>
@@ -148,16 +204,16 @@ export function Calculadora() {
                 ))}
               </div>
             </div>
-            {linkWpp ? (
-              <a href={linkWpp} target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] items-center gap-2.5 self-start rounded-xl bg-[#1f8a4c] px-6 py-4 text-[17px] font-semibold text-white no-underline shadow-[0_8px_24px_-8px_rgba(14,59,42,0.55)] hover:brightness-110">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-                Pedí la app por WhatsApp
-              </a>
-            ) : (
-              <p className="text-[15px] text-g2">Muy pronto vas a poder pedirla por WhatsApp desde acá.</p>
-            )}
-            <p className="text-[13px] text-g3">Se abre WhatsApp con el mensaje ya escrito. Solo tocás enviar.</p>
+            {error ? <p role="alert" className="text-[15px] font-semibold text-[#b3261e]">{error}</p> : null}
+            {numeroFundador ? (
+              <p role="status" className="text-[15px] font-semibold text-hoja">¡Listo! Sos el socio fundador N.° {numeroFundador}. Te escribimos por WhatsApp.</p>
+            ) : null}
+            <button type="button" onClick={pedirLugar} disabled={enviando}
+              className="inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 self-start rounded-xl bg-[#1f8a4c] px-6 py-4 text-[17px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(14,59,42,0.55)] hover:brightness-110 disabled:opacity-70">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+              {enviando ? "Guardando tu lugar…" : "Pedí la app por WhatsApp"}
+            </button>
+            <p className="text-[13px] text-g3">{numeroWpp ? "Te guardamos el lugar y se abre WhatsApp con el mensaje ya escrito. Solo tocás enviar." : "Te guardamos el lugar y te escribimos por WhatsApp."}</p>
           </div>
         </div>
       </div>

@@ -16,7 +16,7 @@
 
 | Qué | Dónde |
 |---|---|
-| Landing + calculadora "tu número del día" + lista de espera | `/`, `lib/calculadora.ts`, `/api/lista-espera` |
+| Landing + calculadora "tu número del día" + lista de espera (desde el 13/12 el botón de WhatsApp primero anota nombre, WhatsApp y rubro en la lista y después abre WhatsApp con el número de fundador) | `/`, `lib/calculadora.ts`, `/api/lista-espera` |
 | Registro, entrar y salir (email + contraseña). Las contraseñas **no se recuperan** (decisión del dueño) | `/registrarme`, `/entrar`, `/recuperar` (solo explica) |
 | Socios fundadores: cupo de 100 controlado por la base ($12.900; lleno → $19.900) | `/fundadores`, `cupo_fundadores()`, `lugares_fundadores()` |
 | Prueba gratis de **7 días** (desde el 02/12; antes 14) | trigger `prueba_de_7_dias` |
