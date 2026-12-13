@@ -2,7 +2,9 @@
  "firmas": {
   "rel1": "7790f609a5a9798b",
   "ruben": "8c1288e12194b077",
-  "nora": "a8beeb1e799a4904"
+  "nora": "a8beeb1e799a4904",
+  "rel2": "781a9fb701621fc5",
+  "rel3": "c3e3318d770bc0a0"
  },
  "frases": {
   "f1": {
@@ -29,6 +31,16 @@
    "quien": "nora",
    "texto": "Yo no anoto nada: le hablo, y la cuenta la hace la app.",
    "dur": 4.1
+  },
+  "f4": {
+   "quien": "rel2",
+   "texto": "¡Diez segundos y ya sabe cuánto ganó hoy: veinticuatro mil!",
+   "dur": 5.64
+  },
+  "f7": {
+   "quien": "rel3",
+   "texto": "¿Cuánto tardás vos en cerrar la caja? Escribime por WhatsApp y probala gratis.",
+   "dur": 5.14
   }
  }
 }
