@@ -135,20 +135,20 @@ function camara(t: number, k: TT, variante: number): Cam {
     const a = eIO(ip(t, s2, s2 + 0.5));
     const b = ip(t, s2 + 0.5, s3);
     const ini = { pos: [0.15, 2.3, 6.4], target: [0.1, 1.45, 0] };
-    return { pos: V(ini.pos, V([0.6, 2.5, 6.6], [0.45, 2.3, 5.5], b), a), target: V(ini.target, [0.2, 1.55, 0], a), fov: 40 };
+    return { pos: V(ini.pos, V([0.55, 2.2, 5.3], [0.45, 2.1, 4.5], b), a), target: V(ini.target, [0.25, 1.62, 0], a), fov: 40 };
   }
   if (t < s4) {
     const a = eIO(ip(t, s3, s3 + 0.55));
     const ang = lerp(-0.35, 0.3, eIO(ip(t, s3 + 0.3, s4 - 1.6)));
-    const r = lerp(3.0, 2.3, eIO(ip(t, s3, s4 - 1.2)));
-    const orb = [P_CEL3[0] + Math.sin(ang) * r, P_CEL3[1] + 0.25 - 0.15 * ip(t, s3, s4), P_CEL3[2] + Math.cos(ang) * r];
+    const r = lerp(2.35, 1.95, eIO(ip(t, s3, s4 - 1.2)));
+    const orb = [P_CEL3[0] + Math.sin(ang) * r, P_CEL3[1] + 0.2, P_CEL3[2] + Math.cos(ang) * r];
     const cerca = eIO(ip(t, s4 - 1.4, s4 - 0.2));
-    const fin = [P_CEL3[0] + 0.05, P_CEL3[1] + 0.3, P_CEL3[2] + 1.35];
-    return { pos: V(V([0.45, 2.4, 6.0], orb, a), fin, cerca), target: V([0.2, 1.55, 0], [P_CEL3[0], P_CEL3[1] + 0.12 * cerca + 0.05, P_CEL3[2]], a), fov: 38 };
+    const fin = [P_CEL3[0] + 0.03, P_CEL3[1] + 0.18, P_CEL3[2] + 1.75];
+    return { pos: V(V([0.45, 2.1, 4.5], orb, a), fin, cerca), target: V([0.25, 1.62, 0], [P_CEL3[0], P_CEL3[1] + 0.13, P_CEL3[2]], a), fov: 38 };
   }
   if (t < s5) return { pos: [0, 2, 4], target: [0, 1.5, 0], fov: 40 }; // pantalla partida: cámaras propias
   const a = eOut(ip(t, s5, s5 + 0.6));
-  return { pos: V([0.9, 2.3, 4.0], [P_CEL3[0], P_CEL3[1] - 0.1, P_CEL3[2] + 2.7], a), target: [P_CEL3[0], P_CEL3[1] - 0.22, P_CEL3[2]], fov: 36, roll: lerp(0.12, 0, a) };
+  return { pos: V([0.9, 2.3, 4.0], [P_CEL3[0], P_CEL3[1] + 0.12, P_CEL3[2] + 1.95], a), target: [P_CEL3[0], P_CEL3[1] + 0.12, P_CEL3[2]], fov: 36, roll: lerp(0.12, 0, a) };
 }
 
 // ---------- piezas 3D ----------
@@ -543,15 +543,15 @@ const Escena: React.FC<{ t: number; k: TT; variante: number; temblor: number[] }
       {/* palabras que se vuelven números (toma 3) */}
       {t >= s3 && t < s4
         ? [
-            { w: "8 LUCAS", n: "$8.000", desde: tPalabra(T, "f3", 1) - 0.1, pos: [P_CEL3[0], 2.22, 1.08] },
-            { w: "2 PALOS", n: "$2.000.000", desde: tPalabra(T, "f3", 2) - 0.05, pos: [P_CEL3[0], 1.99, 1.08] },
+            { w: "8 LUCAS", n: "$8.000", desde: tPalabra(T, "f3", 1) - 0.1, pos: [P_CEL3[0], 1.88, 1.12] },
+            { w: "2 PALOS", n: "$2.000.000", desde: tPalabra(T, "f3", 2) - 0.05, pos: [P_CEL3[0], 1.75, 1.12] },
           ].map((p, i) => {
             const nace = eOut(ip(t, p.desde, p.desde + 0.25));
             const giro = eIO(ip(t, p.desde + 0.55, p.desde + 0.95)) * Math.PI;
-            const sale = ip(t, s4 - 0.9, s4 - 0.5);
+            const sale = ip(t, p.desde + 1.7, p.desde + 2.05);
             if (nace <= 0) return null;
             return (
-              <group key={i} position={p.pos as [number, number, number]} rotation={[0, giro + Math.sin(t * 1.5 + i) * 0.1, 0]} scale={nace * (1 - sale)}>
+              <group key={i} position={p.pos as [number, number, number]} rotation={[0, giro + Math.sin(t * 1.5 + i) * 0.1, 0]} scale={0.72 * nace * (1 - sale)}>
                 <mesh geometry={cajaR(p.n.length > 7 ? 0.74 : 0.56, 0.15, 0.012, 0.03, 3)}><meshPhysicalMaterial color="#071030" emissive={AZUL} emissiveIntensity={0.25} metalness={0.4} roughness={0.25} clearcoat={1} /></mesh>
                 <group position={[0, 0, 0.035]}><Texto3D texto={p.w} size={0.07} fondo={0.03} color="#ffffff" brillo={0.4} metal={0.2} /></group>
                 <group position={[0, 0, -0.035]} rotation={[0, Math.PI, 0]}><Texto3D texto={p.n} size={0.07} fondo={0.03} color={CELESTE} brillo={1.0} metal={0.2} /></group>
@@ -606,22 +606,29 @@ const Golpe: React.FC<{ t: number; desde: number; texto: string; top: number; si
 };
 const Chip: React.FC<{ texto: string; top: number; color?: string; fondo?: string; op?: number; izq?: number; der?: number }> = ({ texto, top, color = BLANCO, fondo = AZUL, op = 1, izq = ZONA.izq, der = ZONA.der }) => (
   <div style={{ position: "absolute", left: izq, width: der - izq, top, textAlign: "center", opacity: op }}>
-    <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 8, background: fondo, color, font: `800 13px ${BODY}`, letterSpacing: ".08em", boxShadow: "0 2px 6px #0004" }}>{texto}</span>
+    <span style={{ display: "inline-block", padding: "4px 11px", borderRadius: 999, background: fondo, color, font: `700 11px ${BODY}`, letterSpacing: ".14em", boxShadow: "0 4px 12px #0B143026" }}>{texto}</span>
   </div>
 );
-/** Subtítulo palabra por palabra (la palabra que se dice, grande, con caja azul). */
-const SubPalabra: React.FC<{ t: number; T: Record<string, number>; top: number }> = ({ t, T, top }) => {
+/** Subtítulo en franja fija arriba (nunca sobre el celular): tramos de hasta 4 palabras, la que se dice en celeste. */
+const SubTramo: React.FC<{ t: number; T: Record<string, number>; top: number }> = ({ t, T, top }) => {
   for (const id of IDS) {
     const pal = TXT[id].split(/\s+/);
     if (t < T[id] - 0.05 || t > T[id] + dur(id) + 0.15) continue;
     let i = 0;
     for (let j = 0; j < pal.length; j++) if (t >= tPalabra(T, id, j) - 0.04) i = j;
-    const x = t - tPalabra(T, id, i);
-    const s = 1 + 0.18 * Math.exp(-Math.max(0, x) * 16);
-    const w = pal[i].replace(/[¡!¿?,.:]/g, "").toUpperCase();
+    const n = Math.ceil(pal.length / 4), tam = Math.ceil(pal.length / n);
+    const g = Math.floor(i / tam), desde = g * tam;
+    const tramo = pal.slice(desde, desde + tam);
+    const entra = eOut(ip(t, tPalabra(T, id, desde) - 0.06, tPalabra(T, id, desde) + 0.12));
     return (
-      <div style={{ position: "absolute", left: ZONA.izq, width: ZONA.der - ZONA.izq, top, textAlign: "center", transform: `scale(${s})` }}>
-        <span style={{ display: "inline-block", padding: "3px 12px 5px", borderRadius: 9, background: "#000000b8", border: `2px solid ${AZUL}`, color: BLANCO, font: `800 30px/1 ${DISP}`, boxShadow: "0 2px 6px #0005" }}>{w}</span>
+      <div style={{ position: "absolute", left: ZONA.izq, width: ZONA.der - ZONA.izq, top, textAlign: "center", opacity: entra, transform: `translateY(${(1 - entra) * 6}px)` }}>
+        <span style={{ display: "inline-block", padding: "6px 12px 7px", borderRadius: 12, background: "#0B1430d9", boxShadow: "0 6px 18px #0B143033", font: `700 21px/1.15 ${DISP}`, letterSpacing: "-.01em" }}>
+          {tramo.map((w, j) => {
+            const act = desde + j === i;
+            const vis = desde + j <= i;
+            return <span key={j} style={{ color: act ? CELESTE : BLANCO, opacity: vis ? 1 : 0.45, marginRight: j < tramo.length - 1 ? 6 : 0 }}>{w.replace(/[¡!¿?,.:]/g, "")}</span>;
+          })}
+        </span>
       </div>
     );
   }
@@ -657,20 +664,20 @@ export const SinTecla: React.FC<{ variante?: number }> = ({ variante = 1 }) => {
   const frente = (
     <div style={{ position: "absolute", left: 0, top: 0, width: 360, height: 640, transform: "scale(3)", transformOrigin: "0 0" }}>
       {/* toma 1: 0 TECLAS */}
-      {t < s2 ? <Golpe t={t} desde={-0.06} texto="0 TECLAS" top={92} size={58} /> : null}
-      {t >= s2 && t < s3 ? <Chip texto="SOLO HABLANDO" top={70} op={ip(t, s2 + 0.3, s2 + 0.5)} /> : null}
-      {t >= s3 && t < s4 ? <Chip texto={t < tPalabra(T, "f3", 4) ? "ENTIENDE COMO HABLÁS" : "TE ARMA EL DÍA SOLO"} top={70} op={ip(t, s3 + 0.2, s3 + 0.4)} /> : null}
+      {t < s2 ? <Golpe t={t} desde={-0.06} texto="0 TECLAS" top={34} size={54} /> : null}
+      {t >= s2 && t < s3 ? <Chip texto="SOLO HABLANDO" top={66} op={ip(t, s2 + 0.3, s2 + 0.5)} /> : null}
+      {t >= s3 && t < s4 ? <Chip texto={t < tPalabra(T, "f3", 4) ? "ENTIENDE COMO HABLÁS" : "TE ARMA EL DÍA SOLO"} top={66} op={ip(t, s3 + 0.2, s3 + 0.4)} /> : null}
       {partida ? (
         <>
           <div style={{ position: "absolute", left: 179, top: 0, width: 2, height: 640, background: AZUL, boxShadow: `0 0 12px ${AZUL}`, transform: `scaleY(${eOut(ip(t, s4, s4 + 0.35))})` }} />
-          <Chip texto="LOS OTROS" top={70} izq={0} der={180} fondo="#5a5f6e" op={ip(t, s4 + 0.2, s4 + 0.4)} />
-          <Chip texto="EN CLARO" top={70} izq={180} der={300} op={ip(t, s4 + 0.2, s4 + 0.4)} />
-          <Golpe t={t} desde={s4 + 0.6} texto={`${Math.round(lerp(0, 14, eIO(ip(t, s4, s5 - 0.4))))} MIN`} top={116} size={36} color="#ff6b6b" izq={0} der={180} />
-          <Golpe t={t} desde={T.f4 + 2.6} texto={t < T.f4 + dur("f4") - 0.55 ? `${Math.min(10, Math.max(0, Math.round((t - T.f4 - 2.6) * 5)))} SEG` : "LISTO ✓"} top={116} size={t < T.f4 + dur("f4") - 0.55 ? 36 : 24} color={CELESTE} izq={180} der={300} />
+          <Chip texto="LOS OTROS" top={66} izq={0} der={180} fondo="#5a5f6e" op={ip(t, s4 + 0.2, s4 + 0.4)} />
+          <Chip texto="EN CLARO" top={66} izq={180} der={300} op={ip(t, s4 + 0.2, s4 + 0.4)} />
+          <Golpe t={t} desde={s4 + 0.6} texto={`${Math.round(lerp(0, 14, eIO(ip(t, s4, s5 - 0.4))))} MIN`} top={96} size={36} color="#ff6b6b" izq={0} der={180} />
+          <Golpe t={t} desde={T.f4 + 2.6} texto={t < T.f4 + dur("f4") - 0.55 ? `${Math.min(10, Math.max(0, Math.round((t - T.f4 - 2.6) * 5)))} SEG` : "LISTO ✓"} top={96} size={t < T.f4 + dur("f4") - 0.55 ? 36 : 24} color={CELESTE} izq={180} der={300} />
         </>
       ) : null}
-      {t >= s5 ? <Chip texto="7 DÍAS GRATIS" top={478} fondo={WA} op={ip(t, s5 + 0.9, s5 + 1.1)} /> : null}
-      <SubPalabra t={t} T={T} top={partida ? 440 : 418} />
+      {t >= s5 ? <Chip texto="7 DÍAS GRATIS" top={66} fondo={WA} op={ip(t, s5 + 0.9, s5 + 1.1)} /> : null}
+      <SubTramo t={t} T={T} top={partida ? 148 : 104} />
     </div>
   );
 
