@@ -295,3 +295,10 @@
 ## Probar localmente
 `npm ci`, después `npx remotion render src/index.ts LaPersiana out/x.mp4 --scale=0.25`
 (en el contenedor de Claude: `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`).
+
+## Anuncios premium (AN-02 en adelante) · reglas del dueño (13/12)
+- AN-02 "Cerró la caja sin tocar una tecla" (`Video-an-02-SinTecla`, `src/an/SinTecla.tsx`, modelos Kenney CC0 con `src/an/glb.tsx`): la versión entregada es `AN-02-sin-tocar-una-tecla.mp4`.
+- Para los próximos (pedido del dueño): elegante e interesante, sin forzar lo "premium". Luz clara y cómoda (ni brillo que encandila ni formato oscuro),
+  objetos de frente que se entiendan. **El celular tiene que verse grande** (que la pantalla de la app se lea: ~70% del alto del cuadro).
+  **Los subtítulos nunca tapan el celular**: franja fija arriba, tramos de hasta 4 palabras con la palabra que se dice resaltada (`SubTramo`).
+- `en-claro-AN-02-sin-tocar-una-tecla.mp4` es una prueba con esas reglas ya aplicadas (código actual de `SinTecla.tsx`): sirve de base, no se entregó.
