@@ -1,12 +1,34 @@
 {
  "firmas": {
-  "rel1": "7790f609a5a9798b"
+  "rel1": "7790f609a5a9798b",
+  "ruben": "8c1288e12194b077",
+  "nora": "a8beeb1e799a4904"
  },
  "frases": {
   "f1": {
    "quien": "rel1",
    "texto": "¡Carrera de cierre de caja: Rubén con cuaderno y calculadora, contra Nora con el celular!",
    "dur": 7.2
+  },
+  "f2": {
+   "quien": "ruben",
+   "texto": "Ciento veinte… menos cuarenta… ¿y la luz? ¿Dónde anoté la luz?",
+   "dur": 5.6
+  },
+  "f5": {
+   "quien": "ruben",
+   "texto": "¡Pará, pará! ¡Se me terminó la birome!",
+   "dur": 2.34
+  },
+  "f3": {
+   "quien": "nora",
+   "texto": "Vendí 120 mil, le pagué 40 al proveedor.",
+   "dur": 4.0
+  },
+  "f6": {
+   "quien": "nora",
+   "texto": "Yo no anoto nada: le hablo, y la cuenta la hace la app.",
+   "dur": 4.1
   }
  }
 }
