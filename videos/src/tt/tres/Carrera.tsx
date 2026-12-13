@@ -110,7 +110,8 @@ export const CierreMasRapido: React.FC<VideoProps> = () => {
 
   // ---- tiempos de la carrera ----
   const largada = a2 - 0.05; // "¡BANG!" al terminar el relator
-  const llega = a4 + 0.75; // la app muestra la ganancia: Nora para el reloj
+  const llega = T.f4 + 0.1; // "¡Diez segundos…": Nora para el reloj (medido en public/voces/tt-29/f4)
+  const veinticuatro = T.f4 + 3.8; // "…veinticuatro mil"
   const tl = t >= loop ? 0 : t;
   const e = Math.max(0, tl - largada);
   const segRuben = e * 3 + e * e * 13; // cámara rápida: a Rubén se le va la noche
@@ -173,7 +174,7 @@ export const CierreMasRapido: React.FC<VideoProps> = () => {
   };
 
   // ===== carril de Nora (abajo): le dicta al celular (pantalla real tt-18) =====
-  const r = aGrabacion(tl, [[a3 - 0.5, 1.0], [T.f3, 1.61], [T.f3 + D(3) * 0.95, 4.02], [a4 + 0.35, 6.2], [llega, 6.45]], 9.0);
+  const r = aGrabacion(tl, [[a3 - 0.5, 1.0], [T.f3, 1.61], [T.f3 + 2.1, 2.6], [T.f3 + D(3) * 0.95, 4.02], [llega - 0.3, 6.2], [llega, 6.45]], 9.0);
   const carrilNora = (h: number) => {
     const k = clamp(h / 320, 0.75, 1.5);
     return (
@@ -182,7 +183,7 @@ export const CierreMasRapido: React.FC<VideoProps> = () => {
         <Rayas t={tl * 0.5} x={250} y={h / 2} color="#ffffff" op={termino ? 0.55 : 0.3} />
         <div style={S({ left: 0, top: (h - 320) / 2, width: 360, height: 320, transform: `scale(${k})`, transformOrigin: "50% 50%" })}>
           <div style={S({ left: -40, top: 268, width: 440, height: 80, background: "linear-gradient(#C9935A, #8B5A32)", borderTop: `5px solid ${O}` })} />
-          <Pj x={96} y={270} w={185}><Nora expr={termino ? "gana" : "calma"} t={tl} busto /></Pj>
+          <Pj x={96} y={244} w={185}><Nora expr={termino ? "gana" : "calma"} t={tl} busto /></Pj>
           <div style={S({ left: 262, top: 160, transform: `rotate(${termino ? Math.sin(tl * 4) * 2 : 3}deg) scale(${termino ? 1 + Math.exp(-(tl - llega) * 5) * 0.12 : 1})` })}>
             <Tel src="tomas/tt-18/app.mp4" r={r} w={118} alto={616 / 360} barra />
           </div>
@@ -222,7 +223,7 @@ export const CierreMasRapido: React.FC<VideoProps> = () => {
   golpes.push([0.01, 7], [largada, 10]);
   for (let x = largada + 0.3; x < a5 + D(5); x += 0.5) sonidos.push({ en: x, sfx: "tic", vol: 0.16 });
   sonidos.push({ en: a2 + D(2) * 0.6, sfx: "buzz", vol: 0.4 }, { en: a2 + D(2) * 0.3, sfx: "hoja", vol: 0.35 });
-  sonidos.push({ en: a3 - 0.05, sfx: "whoosh", vol: 0.45 }, { en: llega, sfx: "ding", vol: 0.65 }, { en: llega + 0.05, sfx: "coins", vol: 0.5 }, { en: llega + 0.1, sfx: "slam", vol: 0.5 });
+  sonidos.push({ en: a3 - 0.05, sfx: "whoosh", vol: 0.45 }, { en: llega, sfx: "ding", vol: 0.65 }, { en: llega + 0.05, sfx: "coins", vol: 0.5 }, { en: llega + 0.1, sfx: "slam", vol: 0.5 }, { en: veinticuatro, sfx: "coins", vol: 0.55 }, { en: veinticuatro, sfx: "slam", vol: 0.5 });
   golpes.push([llega, 8]);
   sonidos.push({ en: a5 + 0.1, sfx: "thump", vol: 0.6 }, ...Array.from({ length: 5 }, (_, i) => ({ en: a5 + 0.3 + i * 0.25, sfx: "papel", vol: 0.3 })));
   golpes.push([a5 + 0.1, 6]);
@@ -252,7 +253,7 @@ export const CierreMasRapido: React.FC<VideoProps> = () => {
         </>
       );
     }
-    if (escena === 4) textos = <Golpe t={t} desde={llega + 0.05} texto="$24.000" top={58} size={52} color={AMARILLO} fondo={O} sombra="#0008" rot={-3} />;
+    if (escena === 4) textos = <Golpe t={t} desde={veinticuatro} texto="$24.000" top={58} size={52} color={AMARILLO} fondo={O} sombra="#0008" rot={-3} />;
     if (escena === 6) textos = <Chip t={t} desde={a6 + 0.3} hasta={a7} texto="HABLÁS · LA APP HACE LA CUENTA" top={50} fondo={VERDE} color={BLANCO} size={17} />;
     subTop = escena === 4 || escena === 6 ? 590 : y < 330 ? 575 : 205;
     if (escena === 2) subTop = 470;
@@ -273,7 +274,7 @@ export const CierreMasRapido: React.FC<VideoProps> = () => {
         <div style={S({ left: 120, top: lerp(640, 330, sube), width: 120, height: 300, background: "linear-gradient(#FFD23F, #E0A800)", border: `5px solid ${O}`, borderRadius: "10px 10px 0 0", textAlign: "center", font: `900 54px/90px ${DISP}`, color: O })}>1</div>
         <div style={S({ left: 240, top: lerp(640, 400, sube), width: 100, height: 240, background: "linear-gradient(#d9d9e3, #a7a7b8)", border: `5px solid ${O}`, borderRadius: "10px 10px 0 0", textAlign: "center", font: `900 40px/70px ${DISP}`, color: O })}>2</div>
         <Pj x={180} y={lerp(640, 336, sube)} w={140} sx={sp(t - a7 - 0.3, 1.1)}><Nora expr="gana" t={t} /></Pj>
-        <div style={S({ left: 120, top: lerp(640, 300, sube) - 250, width: 120, textAlign: "center", font: `900 20px ${DISP}`, color: AMARILLO, textShadow: `0 3px 0 ${O}` })}>⏱ 0:10</div>
+        <div style={S({ left: 120, top: lerp(640, 330, sube) + 95, width: 120, textAlign: "center", font: `900 20px ${DISP}`, color: O })}>⏱ 0:10</div>
         {/* Rubén dormido sobre su pila de tickets */}
         <div style={S({ left: 290, top: lerp(700, 406, sube) })}>
           {Array.from({ length: 12 }, (_, i) => <div key={i} style={S({ left: -40 + rnd(i) * 80, top: -10 - (i / 12) * 50 })}><Ticket rot={rnd(i * 3) * 80 - 40} w={26} /></div>)}

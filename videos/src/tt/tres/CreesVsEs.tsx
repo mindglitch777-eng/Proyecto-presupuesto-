@@ -24,7 +24,7 @@ import { BarraWA, tramoGenerico } from "./Carrera";
 
 const FR = dialogo.frases as Record<string, { dur: number }>;
 const IDS = ["f1", "f2", "f3", "f4", "f5", "f6", "f7"];
-const AIRE: Record<string, number> = { f1: 0.1, f2: 0.25, f3: 0.6, f4: 0.6, f5: 0.6, f6: 0.3, f7: 0.15 };
+const AIRE: Record<string, number> = { f1: 0.1, f2: 0.25, f3: 1.0, f4: 1.0, f5: 1.0, f6: 0.3, f7: 0.15 };
 const linea = () => lineaDeVoz(FR, IDS, AIRE, 0.2);
 export const durTT31 = () => linea().fin + 1.2;
 const g = guionSchema.parse({ id: "tt-31", titulo: "Lo que creés vs. lo que es", duracionSeg: 30, voz: null, ganchos: [{ lineas: ["", "", ""], voz: "" }], lineas: [], sonidos: [] });
@@ -84,7 +84,7 @@ export const CreesVsEs: React.FC<VideoProps> = () => {
   // la realidad cae como un sello cuando Rubén termina cada frase
   const golpeReal = [a2 + D(2) + 0.1, a3 + D(3) + 0.1, a4 + D(4) + 0.1];
   const revela = T.f5 + 0.05; // arranca la cinta: $96.000
-  const ocho = T.f5 + D(5) * 0.62; // "…y él creía que eran ocho"
+  const ocho = T.f5 + 3.2; // "…que eran ocho" (medido en public/voces/tt-31/f5)
   const cae = ocho + 0.1; // Rubén se cae de su nube
 
   const deudor = escena >= 2 && escena <= 4 ? escena - 2 : -1;
@@ -139,7 +139,7 @@ export const CreesVsEs: React.FC<VideoProps> = () => {
               <Persona i={deudor} t={tl} x={92} y={292} s={1} />
               {tl >= golpeReal[deudor] && (
                 <>
-                  <div style={S({ left: 250, top: lerp(-120, 236, entra((tl - golpeReal[deudor]) / 0.14)) })}><Bolsa monto={fmt(DEUDA[deudor][2])} w={150 * (1 + Math.max(0, 0.15 - (tl - golpeReal[deudor])) * 2)} t={tl} /></div>
+                  <div style={S({ left: 236, top: lerp(-120, 236, entra((tl - golpeReal[deudor]) / 0.14)) })}><Bolsa monto={fmt(DEUDA[deudor][2])} w={132 * (1 + Math.max(0, 0.15 - (tl - golpeReal[deudor])) * 2)} t={tl} /></div>
                   <div style={S({ left: 160, right: 10, top: 250, textAlign: "center", font: `800 15px ${BODY}`, color: "#ffb3b8", opacity: ip(tl, golpeReal[deudor] + 0.2, golpeReal[deudor] + 0.4) })}>debe hace {DEUDA[deudor][3]} días</div>
                 </>
               )}
