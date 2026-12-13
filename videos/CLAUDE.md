@@ -250,6 +250,12 @@
 - `Video-tt-28-Fiado` (`src/tt/tres/Fiado.tsx`): reusa las piezas exportadas de `Alquiler.tsx` (`rebote`, `Impacto`, `Rayas`, `Almanaque`, `Interior`). Nuevas: `Marta` (la vecina, con `saluda` y `corre`), `Vergonzometro`, `Telarana`, y `rubor` (mancha roja con `mixBlendMode: multiply` sobre la cara del Pj: un filtro sepia/hue-rotate pintaba a Rubén entero de dorado).
 - Cuando la clave del chat se queda sin cuota, se commitean las voces que salieron y el job Voz de Actions pide las que faltan con la clave de GitHub (las que ya están se saltean por firma).
 
+## TT-29, TT-30 y TT-31 · videos para vender (13/12)
+- `Carrera.tsx` (TT-29): pantalla partida cuya franja se mueve hacia el que habla, cronómetros siempre visibles (Rubén en cámara rápida, Nora frena en 0:10), `Calculadora` que echa humo, montaña de `Ticket`. Exporta `tramoGenerico` (subtítulos) y `BarraWA` (barra de WhatsApp para anuncios).
+- `Examen.tsx` (TT-30): `Estudio` de TV con luces y `Atril` con pulsador, 3 casilleros fijos (✗ rojo / respuesta verde). El celular cambia de grabación (tt-18 → v8-12 → tt-18) con un giro corto.
+- `CreesVsEs.tsx` (TT-31): expectativa (nube rosa) arriba / realidad (rojo) abajo con franja fija, `Bolsa` con el monto real que cae cuando Rubén termina cada frase, total tapado con cinta. `Marta` ahora se exporta de `Fiado.tsx`.
+- **Cuota de voces:** el límite gratis de Gemini es de 10 pedidos por día **por proyecto de Google** (no por clave) y además hay un límite por minuto: reintentar con pausas de 75 s. Dos claves del mismo proyecto comparten la cuota.
+
 ## V10 · fórmula fija (`referencia/FORMULA-VIRAL.md`)
 - **V10-01** (`Video-V10-01`, `src/v10/V1001.tsx`, tomas en `guiones/V10-01-TOMAS.md`): rehace el V9-01 con imágenes que explican (kiosco de noche,
   ticket de $120.000, balanza, embudo del 12%, dos agujeros: vecino con bolsa y yogur vencido, pila de $7.400, app real demo `v901`, torre 3D de

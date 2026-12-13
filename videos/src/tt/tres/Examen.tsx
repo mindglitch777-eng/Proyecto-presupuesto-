@@ -23,7 +23,7 @@ import { BarraWA, tramoGenerico } from "./Carrera";
 
 const FR = dialogo.frases as Record<string, { dur: number }>;
 const IDS = ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"];
-const AIRE: Record<string, number> = { f1: 0.1, f2: 0.25, f3: 0.12, f4: 0.45, f5: 0.12, f6: 0.45, f7: 0.12, f8: 0.6, f9: 0.2 };
+const AIRE: Record<string, number> = { f1: 0.1, f2: 0.25, f3: 0.12, f4: 0.45, f5: 0.12, f6: 0.45, f7: 0.12, f8: 1.1, f9: 0.2 };
 const linea = () => lineaDeVoz(FR, IDS, AIRE, 0.2);
 export const durTT30 = () => linea().fin + 1.2;
 const g = guionSchema.parse({ id: "tt-30", titulo: "Test: 3 preguntas", duracionSeg: 35, voz: null, ganchos: [{ lineas: ["", "", ""], voz: "" }], lineas: [], sonidos: [] });
@@ -91,7 +91,7 @@ export const Examen: React.FC<VideoProps> = () => {
 
   // ---- momentos: Rubén le erra (buzzer) y Nora acierta (ding) ----
   const errA = [a3 + D(3) + 0.05, a5 + D(5) + 0.05, a7 + D(7) + 0.05];
-  const bien = [0, 1, 2].map((i) => a8 + D(8) * (0.45 + i * 0.17));
+  const bien = [0, 1, 2].map((i) => T.f8 + 1.9 + i * 0.85); // una respuesta por pantalla, después de "tres segundos"
   const pulsa = [a3 + 0.02, a5 + 0.02, a7 + 0.02];
 
   // ===== tablero fijo de 3 casilleros =====
@@ -122,7 +122,7 @@ export const Examen: React.FC<VideoProps> = () => {
   );
 
   // ===== 1 · Gancho: 3 preguntas, la 2 es la que duele =====
-  const dosLlega = T.f1 + D(1) * 0.42; // "…la segunda"
+  const dosLlega = T.f1 + 2.85; // "…la segunda" (medido en public/voces/tt-30/f1)
   sonidos.push({ en: 0, sfx: "slam", vol: 0.7 }, { en: 0.02, sfx: "riser", vol: 0.35 }, { en: dosLlega, sfx: "beep", vol: 0.6 }, { en: dosLlega + 0.3, sfx: "beep", vol: 0.6 }, { en: T.f1 + D(1) * 0.8, sfx: "piano_grave", vol: 0.45 });
   golpes.push([0.01, 8], [dosLlega, 6]);
   const pregunta = (i: number, desde: number) => (
@@ -222,7 +222,7 @@ export const Examen: React.FC<VideoProps> = () => {
         <Estudio t={t}>
           <Rayas t={t} x={250} y={340} color="#FFE21A" op={0.25} />
           <Pj x={95} y={600} w={170}><Nora expr="gana" t={t} /></Pj>
-          <div style={S({ left: 245, top: 345, transform: `rotate(${3 + Math.sin(t * 3) * 1.5}deg) scale(${sp(t - cambio, 1.12)})` })}>
+          <div style={S({ left: 245, top: 345, transform: `rotate(${3 + Math.sin(t * 3) * 1.5 + (1 - entra((t - cambio) / 0.18)) * 25}deg) scale(${lerp(0.7, 1, entra((t - cambio) / 0.18))})` })}>
             <Tel src={src} r={r} w={cual === 1 ? 140 : 160} alto={alto} barra={cual !== 1} />
           </div>
           {bien.map((b, i) => t >= b && <Impacto key={i} t={t} en={b} x={245} y={200} texto="¡BIEN!" r={40} />)}

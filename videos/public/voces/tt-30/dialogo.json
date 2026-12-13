@@ -1,4 +1,56 @@
 {
- "firmas": {},
- "frases": {}
+ "firmas": {
+  "loc1": "0c2eb3205a21dfd1",
+  "loc2": "7d3dc13d18d62aa1",
+  "ruben": "8dbd8a40f06d6a25",
+  "nora2": "84cfa90210e20cd1",
+  "nora": "63464cd11a29a77b"
+ },
+ "frases": {
+  "f1": {
+   "quien": "loc1",
+   "texto": "Tres preguntas: si no sabés contestar la segunda, tu kiosco pierde plata.",
+   "dur": 5.6
+  },
+  "f9": {
+   "quien": "loc2",
+   "texto": "¿Cuántas sacaste vos? Escribime por WhatsApp y probala gratis.",
+   "dur": 4.44
+  },
+  "f3": {
+   "quien": "ruben",
+   "texto": "¡Lo que hay en la caja: ochenta mil!",
+   "dur": 2.7
+  },
+  "f5": {
+   "quien": "ruben",
+   "texto": "¡Ninguno, todos me dejan!",
+   "dur": 2.16
+  },
+  "f7": {
+   "quien": "ruben",
+   "texto": "Y… poquito.",
+   "dur": 1.6
+  },
+  "f8": {
+   "quien": "nora2",
+   "texto": "Yo las contesto en tres segundos: está todo en el celular.",
+   "dur": 3.44
+  },
+  "f2": {
+   "quien": "nora",
+   "texto": "Uno: ¿cuánto te quedó ayer, después de pagar todo?",
+   "dur": 3.08
+  },
+  "f4": {
+   "quien": "nora",
+   "texto": "Dos: ¿qué producto te deja menos ganancia?",
+   "dur": 3.22
+  },
+  "f6": {
+   "quien": "nora",
+   "texto": "Tres: ¿cuánto te deben de fiado?",
+   "dur": 2.1
+  }
+ }
 }
