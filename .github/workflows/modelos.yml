@@ -26,9 +26,11 @@ jobs:
           mkdir -p videos/assets/3d /tmp/k
           for kit in $KITS; do
             echo "== $kit"
-            html=$(curl -sL "https://kenney.nl/assets/$kit") || { echo "sin página"; continue; }
-            zip=$(echo "$html" | grep -oE 'https://kenney\.nl/media/pages/assets/[^"]+\.zip' | head -1)
-            [ -z "$zip" ] && { echo "sin zip"; continue; }
+            html=$(curl -sL -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36' "https://kenney.nl/assets/$kit") || { echo "sin página"; continue; }
+            echo "html: ${#html} bytes"
+            zip=$(echo "$html" | grep -oE '[^"'"'"' ]+\.zip' | head -1)
+            [ -z "$zip" ] && { echo "sin zip"; echo "$html" | grep -ioE '.{0,120}download.{0,160}' | head -8; continue; }
+            case "$zip" in http*) ;; /*) zip="https://kenney.nl$zip" ;; *) zip="https://kenney.nl/$zip" ;; esac
             echo "$zip"
             curl -sL "$zip" -o "/tmp/k/$kit.zip" && rm -rf "/tmp/k/$kit" && unzip -q "/tmp/k/$kit.zip" -d "/tmp/k/$kit" || continue
             dest="videos/assets/3d/$kit"; rm -rf "$dest"; mkdir -p "$dest"
