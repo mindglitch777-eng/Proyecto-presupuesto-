@@ -143,9 +143,11 @@ function camara(t: number, k: TT): Cam {
     const d = eIO(ip(t, c.mas - 0.25, c.mas + 0.35));
     const p0 = V([-1.0, 2.4, 3.2], [-0.25, 1.95, 2.95], a);
     const p1 = V(p0, [0.45, 1.85, 2.6], b);
-    const p2 = V(p1, [0.7, 2.0, 3.2], d);
+    const p2 = V(p1, [0.95, 2.0, 3.2], d);
     const g0 = V([-0.25, 1.2, 0.0], [0.5, 1.3, 0.0], b);
-    return { pos: p2, target: V(g0, [0.7, 1.35, -0.2], d), fov: 42 };
+    const e = eIO(ip(t, c.mas + 0.35, s6 + 0.1));
+    const pd = [p2[0] + 0.15 * e, p2[1] - 0.1 * e, p2[2] - 0.7 * e];
+    return { pos: pd, target: V(g0, [0.95, 1.35, -0.25], d), fov: 42 - 4 * e, roll: Math.sin(e * Math.PI) * 0.04 };
   }
   const a = eOut(ip(t, s6, s6 + 0.6));
   return { pos: V([0.9, 2.3, 3.9], [P3[0], P3[1] + 0.12, P3[2] + 1.95], a), target: [P3[0], P3[1] + 0.12, P3[2]], fov: 36, roll: lerp(0.12, 0, a) };
@@ -385,7 +387,8 @@ const Mostrador: React.FC<{ t: number; c: ReturnType<typeof claves> }> = ({ t, c
       {/* barras ANTES / AHORA */}
       <group position={[1.05, TOPE + 0.045, -0.3]}>
         <group position={[-0.2, 0, 0]}><Barra3D alto={0.45} color="#9aa3b2" ancho={0.26} /></group>
-        <group position={[0.2, 0, 0]}><Barra3D alto={lerp(0.45, 0.85, crece)} color={VERDE} ancho={0.26} /></group>
+        <group position={[0.2, 0, 0]} scale={[1 + 0.06 * Math.max(0, Math.sin((t - c.mas) * 9)) * ip(t, c.mas + 0.6, c.mas + 0.8), 1, 1]}><Barra3D alto={lerp(0.45, 0.85, crece) + 0.05 * ip(t, c.mas + 1, c.mas + 3) + 0.02 * Math.sin(t * 6) * ip(t, c.mas + 0.8, c.mas + 1.2)} color={VERDE} ancho={0.26} /></group>
+        {Array.from({ length: 14 }, (_, i) => { const t0 = c.mas + 0.5 + i * 0.16; const x = t - t0; if (x < 0 || x > 0.6) return null; return <mesh key={i} position={[0.2 + (rnd(i) - 0.5) * 0.15, 1.6 - x * 2.2, 0]} rotation={[x * 9, i, 0]}><cylinderGeometry args={[0.04, 0.04, 0.008, 18]} /><meshStandardMaterial color="#e5b53a" metalness={0.8} roughness={0.3} /></mesh>; })}
         <mesh position={[-0.2, 0.06, 0.135]}><planeGeometry args={[0.25, 0.09]} /><meshBasicMaterial map={rAntes} toneMapped={false} /></mesh>
         <mesh position={[0.2, 0.06, 0.135]}><planeGeometry args={[0.25, 0.09]} /><meshBasicMaterial map={rAhora} toneMapped={false} /></mesh>
       </group>
@@ -497,7 +500,7 @@ export const Ganancia: React.FC = () => {
     { en: sTel - 0.1, sfx: "whoosh", vol: 0.55 }, { en: sTel + 0.25, sfx: "click", vol: 0.4 }, { en: T.f4 + 0.9, sfx: "tic", vol: 0.4 },
     ...[0, 1, 2, 3].map((i) => ({ en: T.f4 + 1.2 + i * 0.28, sfx: "click", vol: 0.3 })), { en: T.f4 + 2.5, sfx: "caja", vol: 0.6 },
     { en: s5 - 0.15, sfx: "whoosh", vol: 0.6 }, { en: c.empuja, sfx: "thump", vol: 0.6 }, { en: c.remarca - 0.05, sfx: "whoosh", vol: 0.5 }, { en: c.remarca + 0.35, sfx: "sello", vol: 0.7 },
-    { en: c.mas, sfx: "riser", vol: 0.4 }, { en: c.mas + 0.3, sfx: "coins", vol: 0.6 }, { en: c.mas + 0.45, sfx: "ding", vol: 0.5 },
+    { en: c.mas, sfx: "riser", vol: 0.4 }, { en: c.mas + 0.3, sfx: "coins", vol: 0.6 }, { en: c.mas + 1.1, sfx: "coins", vol: 0.5 }, { en: c.mas + 1.9, sfx: "coins", vol: 0.45 }, { en: c.mas + 0.45, sfx: "ding", vol: 0.5 },
     { en: s6 - 0.1, sfx: "whoosh", vol: 0.6 }, { en: s6 + 0.1, sfx: "thump", vol: 0.7 }, { en: s6 + 0.35, sfx: "ding", vol: 0.5 },
     ...Array.from({ length: 5 }, (_, i) => ({ en: s6 + 0.9 + i * 0.84, sfx: "heart", vol: 0.35 })),
   ];
