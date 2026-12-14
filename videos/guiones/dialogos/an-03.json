@@ -1,0 +1,78 @@
+{
+ "id": "an-03",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "loc1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, como quien da una alarma, enérgico, con mucha fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc5": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc6": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "marta": {
+   "nombre": "Gacrux",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño, como una vecina de barrio de 55 años que saluda al kiosquero toda simpática, sonriente y cancherita, como si no debiera nada, a velocidad natural. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f0",
+   "quien": "marta",
+   "texto": "¡Buen día, querido! ¿Todo bien?"
+  },
+  {
+   "id": "f1",
+   "quien": "loc1",
+   "texto": "¡Kiosquero, hay un vecino que te debe plata, y te saluda todos los días como si nada!"
+  },
+  {
+   "id": "f2",
+   "quien": "loc2",
+   "texto": "Y vos no te animás a cobrarle."
+  },
+  {
+   "id": "f3",
+   "quien": "loc3",
+   "texto": "En Claro te muestra quién te debe y cuánto,"
+  },
+  {
+   "id": "f4",
+   "quien": "loc4",
+   "texto": "y le manda un recordatorio por WhatsApp con un toque: vos no pasás vergüenza."
+  },
+  {
+   "id": "f5",
+   "quien": "loc5",
+   "texto": "La plata que estaba en la libreta vuelve a la caja."
+  },
+  {
+   "id": "f6",
+   "quien": "loc6",
+   "texto": "Escribime FIADO, y te la configuro yo: siete días gratis."
+  }
+ ]
+}

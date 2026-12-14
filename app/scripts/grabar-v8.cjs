@@ -445,6 +445,32 @@ const RECORRIDOS = {
     await page.waitForTimeout(3500);
     marca("fin");
   },
+  async "an-03"(page, marca) {
+    await page.goto(BASE + "/app/fiados", { waitUntil: "networkidle" });
+    // el link de WhatsApp no se abre en la grabación (el registro del recordatorio sí corre)
+    await page.evaluate(() => document.addEventListener("click", (e) => { const a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]'); if (a) e.preventDefault(); }, true));
+    marca("lista");
+    exigir(/Te deben en total\s*\$96\.000/.test(await texto(page)), "El total de fiados no da $96.000");
+    await page.waitForTimeout(1800);
+    await tocar(page, page.getByRole("button", { name: /Marta/ }));
+    await page.getByText("Recordale por WhatsApp").waitFor();
+    marca("marta");
+    await page.waitForTimeout(1600);
+    await tocar(page, page.getByText("Recordale por WhatsApp"));
+    marca("whatsapp");
+    await page.waitForTimeout(1600);
+    await tocar(page, page.getByRole("button", { name: "Me pagó" }));
+    const monto = page.getByLabel("¿Cuánto te pagó?");
+    await monto.pressSequentially("32000", { delay: 90 });
+    await page.waitForTimeout(300);
+    await tocar(page, page.getByRole("button", { name: "Guardar" }));
+    await page.waitForFunction(() => /\$64\.000/.test(document.querySelector("main")?.textContent ?? ""));
+    marca("cobro");
+    await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+    await page.waitForTimeout(2600);
+    marca("fin");
+  },
   async "an-02"(page, marca) {
     await page.goto(BASE + "/app/cierre", { waitUntil: "networkidle" });
     marca("cierre");

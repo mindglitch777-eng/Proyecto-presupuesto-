@@ -1,0 +1,48 @@
+{
+ "firmas": {
+  "loc1": "717b8a0d054203cf",
+  "loc2": "40627aea95d71882",
+  "loc3": "ab86a5febdb3079d",
+  "loc4": "fb1c82514cab796d",
+  "loc5": "45fa42bcbeab8636",
+  "loc6": "282eb32cbeea153c",
+  "marta": "a68829510163f72f"
+ },
+ "frases": {
+  "f1": {
+   "quien": "loc1",
+   "texto": "¡Kiosquero, hay un vecino que te debe plata, y te saluda todos los días como si nada!",
+   "dur": 4.88
+  },
+  "f2": {
+   "quien": "loc2",
+   "texto": "Y vos no te animás a cobrarle.",
+   "dur": 2.06
+  },
+  "f3": {
+   "quien": "loc3",
+   "texto": "En Claro te muestra quién te debe y cuánto,",
+   "dur": 3.08
+  },
+  "f4": {
+   "quien": "loc4",
+   "texto": "y le manda un recordatorio por WhatsApp con un toque: vos no pasás vergüenza.",
+   "dur": 4.28
+  },
+  "f5": {
+   "quien": "loc5",
+   "texto": "La plata que estaba en la libreta vuelve a la caja.",
+   "dur": 3.46
+  },
+  "f6": {
+   "quien": "loc6",
+   "texto": "Escribime FIADO, y te la configuro yo: siete días gratis.",
+   "dur": 4.4
+  },
+  "f0": {
+   "quien": "marta",
+   "texto": "¡Buen día, querido! ¿Todo bien?",
+   "dur": 2.62
+  }
+ }
+}
