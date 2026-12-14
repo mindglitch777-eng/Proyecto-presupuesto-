@@ -150,7 +150,7 @@ const SubTramo: React.FC<{ t: number; T: Record<string, number>; top: number }> 
       <div style={S({ left: ZONA.izq, width: ZONA.der - ZONA.izq, top, textAlign: "center", opacity: ent, transform: `translateY(${(1 - ent) * 6}px)` })}>
         <span style={{ position: "relative", display: "inline-block", padding: "5px 11px 6px", borderRadius: 12, background: "#0B1430e0", boxShadow: "0 5px 14px #0004", font: `800 20px/1.15 ${DISP}`, letterSpacing: "-.01em" }}>
           {tramo.map((w, j) => (
-            <span key={j} style={{ position: "relative", color: desde + j === i ? AMARILLO : BLANCO, opacity: desde + j <= i ? 1 : 0.45, marginRight: j < tramo.length - 1 ? 6 : 0 }}>{w.replace(/[¡!¿?,.:]/g, "")}</span>
+            <span key={j} style={{ position: "relative", color: desde + j === i ? AMARILLO : BLANCO, opacity: desde + j <= i ? 1 : 0.45, marginRight: j < tramo.length - 1 ? 6 : 0 }}>{w.replace(/^[¡¿]+|[!?,.:]+$/g, "")}</span>
           ))}
         </span>
       </div>
