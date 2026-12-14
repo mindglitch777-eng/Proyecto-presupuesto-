@@ -1,0 +1,68 @@
+{
+ "id": "an-04",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "loc1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, como quien da una alarma, enérgico, con mucha fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc5": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc6": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico, con fuerza y entusiasmo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "loc1",
+   "texto": "¡Kiosquero, lo que más vendés puede ser lo que menos plata te deja!"
+  },
+  {
+   "id": "f2",
+   "quien": "loc2",
+   "texto": "Vendés cajones de gaseosa, y a fin de mes no ves la plata."
+  },
+  {
+   "id": "f3",
+   "quien": "loc3",
+   "texto": "En Claro te dice qué producto te deja más ganancia,"
+  },
+  {
+   "id": "f4",
+   "quien": "loc4",
+   "texto": "y te sugiere el precio para no perder con la inflación."
+  },
+  {
+   "id": "f5",
+   "quien": "loc5",
+   "texto": "Empujás lo que deja, remarcás lo que hace falta: más ganancia con las mismas ventas."
+  },
+  {
+   "id": "f6",
+   "quien": "loc6",
+   "texto": "Escribime GANANCIA, y te muestro tus números: siete días gratis."
+  }
+ ]
+}

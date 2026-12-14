@@ -338,13 +338,31 @@ const semillaTt18 = () => semillaVideoV8();
 const semillaAn02 = () => semillaVideoV8();
 /** Anuncio AN-01 "El ladrón de tu kiosco" (ENCLARO_DEMO=an-01): "Vendí 180 lucas, le pagué 60 al proveedor". */
 const semillaAn01 = () => semillaVideoV8();
+/** Anuncio AN-04 "Lo que más vendés no es lo que más te deja" (ENCLARO_DEMO=an-04): la gaseosa de 1,5 L es lo que más sale pero deja 10% (en rojo); el alfajor deja 42%. */
+function semillaAn04(): Estado {
+  const e = semillaVideoV8_12();
+  const hoy = hoyArgentina();
+  const d = (n: number) => sumarDias(hoy, -n);
+  const p = (id: string, nombre: string, precio: number, costo: number, stock: number) => ({ id, nombre, precio, costo, stock, precioActualizado: d(3), ultimaVenta: hoy, creado: d(150), accionDormido: null, dormidoHasta: null });
+  e.productos = [
+    p("p1", "Gaseosa 1,5 L", 3000, 2700, 96),
+    p("p2", "Alfajor triple", 1200, 700, 60),
+    p("p3", "Cigarrillos", 4500, 3900, 40),
+    p("p4", "Caramelos sueltos", 100, 60, 400),
+    p("p5", "Turrones surtidos", 1400, 980, 70),
+    p("p6", "Yerba 500 g", 3200, 2800, 12),
+    p("p7", "Galletitas rellenas", 1500, 1120, 15),
+    p("p8", "Agua 500", 1000, 600, 30),
+  ];
+  return e;
+}
 /** TT-19 "Kiosco vs. kiosco, cap. 1: el fiado" (ENCLARO_DEMO=tt-19): 5 clientes deben $96.000; Marta paga sus $32.000 → quedan $64.000. */
 function semillaTt19(): Estado {
   const e = semillaPiloto("p3");
   return e;
 }
 
-const SEMILLAS: Record<string, () => Estado> = { v901: semillaV901, "tt-17": semillaTt17, "tt-18": semillaTt18, "an-02": semillaAn02, "an-01": semillaAn01, "an-03": () => semillaPiloto("p3"), "tt-19": semillaTt19, "fb-01": semillaFb01, "fb-02": semillaFb02, "fb-03": semillaFb03, "v8-01": semillaVideoV8, "v8-02": semillaVideoV8_02, "v8-03": semillaVideoV8_03, "v8-04": semillaVideoV8_04, "v8-05": semillaVideoV8_05, "v8-06": semillaVideoV8_06, "v8-07": semillaVideoV8_07, "v8-08": semillaVideoV8_08, "v8-09": semillaVideoV8_09, "v8-10": semillaVideoV8_10, "v8-11": semillaVideoV8_11, "v8-12": semillaVideoV8_12, "v8-13": semillaVideoV8_11, "v8-14": semillaVideoV8_11, "v9-03": semillaVideoV9_03, p1: () => semillaPiloto("p1"), p2: () => semillaPiloto("p2"), p3: () => semillaPiloto("p3"), p5: semillaP5, "v9-04": semillaV9_04 };
+const SEMILLAS: Record<string, () => Estado> = { v901: semillaV901, "tt-17": semillaTt17, "tt-18": semillaTt18, "an-02": semillaAn02, "an-01": semillaAn01, "an-03": () => semillaPiloto("p3"), "an-04": semillaAn04, "tt-19": semillaTt19, "fb-01": semillaFb01, "fb-02": semillaFb02, "fb-03": semillaFb03, "v8-01": semillaVideoV8, "v8-02": semillaVideoV8_02, "v8-03": semillaVideoV8_03, "v8-04": semillaVideoV8_04, "v8-05": semillaVideoV8_05, "v8-06": semillaVideoV8_06, "v8-07": semillaVideoV8_07, "v8-08": semillaVideoV8_08, "v8-09": semillaVideoV8_09, "v8-10": semillaVideoV8_10, "v8-11": semillaVideoV8_11, "v8-12": semillaVideoV8_12, "v8-13": semillaVideoV8_11, "v8-14": semillaVideoV8_11, "v9-03": semillaVideoV9_03, p1: () => semillaPiloto("p1"), p2: () => semillaPiloto("p2"), p3: () => semillaPiloto("p3"), p5: semillaP5, "v9-04": semillaV9_04 };
 const semillaActual = () => (SEMILLAS[process.env.ENCLARO_DEMO ?? ""] ?? semilla)();
 
 const g = globalThis as unknown as { __enclaroMemoria?: Estado };

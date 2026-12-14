@@ -1,0 +1,42 @@
+{
+ "firmas": {
+  "loc1": "0bbb8248d71055ac",
+  "loc2": "3ffae104d6f0db4e",
+  "loc3": "dbc978435fab12e5",
+  "loc4": "230863b954562f4a",
+  "loc5": "c433d4f04b36fecd",
+  "loc6": "e3f8091b699a32fc"
+ },
+ "frases": {
+  "f1": {
+   "quien": "loc1",
+   "texto": "¡Kiosquero, lo que más vendés puede ser lo que menos plata te deja!",
+   "dur": 4.64
+  },
+  "f2": {
+   "quien": "loc2",
+   "texto": "Vendés cajones de gaseosa, y a fin de mes no ves la plata.",
+   "dur": 3.88
+  },
+  "f3": {
+   "quien": "loc3",
+   "texto": "En Claro te dice qué producto te deja más ganancia,",
+   "dur": 3.72
+  },
+  "f4": {
+   "quien": "loc4",
+   "texto": "y te sugiere el precio para no perder con la inflación.",
+   "dur": 3.54
+  },
+  "f5": {
+   "quien": "loc5",
+   "texto": "Empujás lo que deja, remarcás lo que hace falta: más ganancia con las mismas ventas.",
+   "dur": 6.14
+  },
+  "f6": {
+   "quien": "loc6",
+   "texto": "Escribime GANANCIA, y te muestro tus números: siete días gratis.",
+   "dur": 4.74
+  }
+ }
+}

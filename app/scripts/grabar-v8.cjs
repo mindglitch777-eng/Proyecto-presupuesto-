@@ -634,6 +634,22 @@ const RECORRIDOS = {
     await page.waitForTimeout(2500);
     marca("fin");
   },
+  async "an-04"(page, marca) {
+    await page.goto(BASE + "/app/precios", { waitUntil: "networkidle" });
+    marca("ranking");
+    await page.getByText("Lo que te deja cada producto").waitFor();
+    await page.waitForTimeout(1500);
+    for (let i = 0; i < 9; i++) { await page.mouse.wheel(0, 80); await page.waitForTimeout(110); }
+    marca("bajos");
+    await page.waitForTimeout(1500);
+    await page.getByRole("button", { name: /^Gaseosa 1,5 L/ }).click();
+    await page.locator("#costo").fill("");
+    await page.locator("#costo").pressSequentially("3100", { delay: 90 });
+    await page.getByText("Usar ese precio").waitFor();
+    marca("precio");
+    await page.waitForTimeout(2400);
+    marca("fin");
+  },
   async "v8-12"(page, marca) {
     await page.goto(BASE + "/app/precios", { waitUntil: "networkidle" });
     marca("ranking");

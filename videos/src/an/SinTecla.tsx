@@ -356,7 +356,7 @@ export const Chispas: React.FC<{ t: number; t0: number; centro: number[]; n?: nu
 };
 
 /** Kiosco de fondo (pared, cartel KIOSCO de neón, estantes con gaseosas, heladeras) + piso. */
-export const Kiosco: React.FC<{ t: number }> = ({ t }) => (
+export const Kiosco: React.FC<{ t: number; lampara?: boolean }> = ({ t, lampara = true }) => (
   <group>
     <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[80, 80]} /><meshStandardMaterial color="#cdb894" roughness={0.85} /></mesh>
     <mesh position={[0, 3, -3.6]} receiveShadow><planeGeometry args={[14, 6]} /><meshStandardMaterial color="#f1e9dc" roughness={0.95} /></mesh>
@@ -369,9 +369,11 @@ export const Kiosco: React.FC<{ t: number }> = ({ t }) => (
     <Modelo src={MOD.heladera} position={[-3.6, 0, -2.4]} rotation={[0, 0.6, 0]} scale={2.2} />
     <Modelo src={MOD.latas} position={[2.9, 0, -1.6]} scale={2.0} />
     {/* lámpara colgante sobre el mostrador */}
+    {lampara ? <>
     <mesh position={[0.1, 4.1, 0.3]}><cylinderGeometry args={[0.008, 0.008, 1.6, 6]} /><meshStandardMaterial color="#111" /></mesh>
     <mesh position={[0.1, 3.3, 0.3]}><coneGeometry args={[0.32, 0.26, 32, 1, true]} /><meshStandardMaterial color="#1d1f24" metalness={0.7} roughness={0.35} side={THREE.DoubleSide} /></mesh>
     <mesh position={[0.1, 3.22, 0.3]}><sphereGeometry args={[0.08, 16, 16]} /><meshStandardMaterial color="#fff6e6" emissive="#fff1d6" emissiveIntensity={0.6} /></mesh>
+    </> : null}
   </group>
 );
 
