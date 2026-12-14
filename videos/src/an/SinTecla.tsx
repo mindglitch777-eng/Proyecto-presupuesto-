@@ -184,14 +184,14 @@ export const Celular: React.FC<{ src: string | null; cartel?: React.ReactNode; b
 const cuadro = (seg: number) => `tomas/an-02/cuadros/c${String(Math.max(0, Math.min(283, Math.floor(seg * 15)))).padStart(3, "0")}.jpg`;
 
 /** Pantalla final dibujada: ESCRIBIME / VOZ y botón de WhatsApp (el botón es aparte para que lata). */
-export const CartelCTA: React.FC<{ t: number; desde: number; palabra?: string }> = ({ t, desde, palabra = "VOZ" }) => {
-  const tex = useLienzo(`cta-${palabra}`, 720, 1280, (x, w, h) => {
+export const CartelCTA: React.FC<{ t: number; desde: number; palabra?: string; dm?: boolean }> = ({ t, desde, palabra = "VOZ", dm = false }) => {
+  const tex = useLienzo(`cta-${palabra}${dm ? "-dm" : ""}`, 720, 1280, (x, w, h) => {
     const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0A1A4A"); g.addColorStop(1, "#071030"); x.fillStyle = g; x.fillRect(0, 0, w, h);
     x.strokeStyle = AZUL; x.lineWidth = 10; x.strokeRect(24, 24, w - 48, h - 48);
     x.fillStyle = BLANCO; x.textAlign = "center"; x.textBaseline = "middle";
     x.font = `800 92px "Space Grotesk", sans-serif`; x.fillText("ESCRIBIME", w / 2, 300);
     x.fillStyle = CELESTE; x.font = `800 300px "Space Grotesk", sans-serif`; const an = x.measureText(palabra).width; if (an > 620) x.font = `800 ${Math.floor(300 * 620 / an)}px "Space Grotesk", sans-serif`; x.fillText(palabra, w / 2, 540);
-    x.fillStyle = "#cfe0ff"; x.font = `600 48px "Inter", sans-serif`; x.fillText("por WhatsApp", w / 2, 730);
+    x.fillStyle = "#cfe0ff"; x.font = `600 48px "Inter", sans-serif`; x.fillText(dm ? "por mensaje, acá" : "por WhatsApp", w / 2, 730);
   });
   const k = eOut(ip(t, desde, desde + 0.35));
   const late = 1 + 0.12 * Math.max(0, Math.sin((t - desde) * 7.5)) * ip(t, desde + 0.5, desde + 0.8);
@@ -199,11 +199,18 @@ export const CartelCTA: React.FC<{ t: number; desde: number; palabra?: string }>
     <group position={[0, 0, 0.0047]} scale={[1, k, 1]}>
       <mesh><planeGeometry args={[W_P, H_P]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
       <group position={[0, -H_P * 0.28, 0.0006]} scale={late}>
-        <mesh geometry={cajaR(W_P * 0.78, H_P * 0.1, 0.001, 0.006, 3)}><meshBasicMaterial color={WA} toneMapped={false} /></mesh>
-        <BotonWA />
+        <mesh geometry={cajaR(W_P * 0.78, H_P * 0.1, 0.001, 0.006, 3)}><meshBasicMaterial color={dm ? "#FE2C55" : WA} toneMapped={false} /></mesh>
+        {dm ? <BotonDM /> : <BotonWA />}
       </group>
     </group>
   );
+};
+const BotonDM: React.FC = () => {
+  const tex = useLienzo("dm-boton", 512, 96, (x, w, h) => {
+    x.fillStyle = BLANCO; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `800 50px "Space Grotesk", sans-serif`; x.fillText("ENVIAR MENSAJE", w / 2 + 30, h / 2 + 3);
+    x.beginPath(); x.ellipse(62, h / 2 - 2, 28, 22, 0, 0, Math.PI * 2); x.moveTo(44, h / 2 + 14); x.lineTo(38, h / 2 + 30); x.lineTo(58, h / 2 + 18); x.fillStyle = BLANCO; x.fill();
+  });
+  return <mesh position={[0, 0, 0.0007]}><planeGeometry args={[W_P * 0.74, W_P * 0.74 * (96 / 512)]} /><meshBasicMaterial map={tex} transparent toneMapped={false} /></mesh>;
 };
 const BotonWA: React.FC = () => {
   const tex = useLienzo("wa-num", 512, 96, (x, w, h) => {

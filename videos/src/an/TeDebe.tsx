@@ -416,7 +416,7 @@ const Gotas: React.FC<{ t: number; desde: number; hasta: number }> = ({ t, desde
 const cuadro = (seg: number) => `tomas/an-03/cuadros/c${String(Math.max(0, Math.min(151, Math.floor(seg * 15)))).padStart(3, "0")}.jpg`;
 
 // ---------- la escena ----------
-const Escena: React.FC<{ t: number; k: TT; temblor: number[] }> = ({ t, k, temblor }) => {
+const Escena: React.FC<{ t: number; k: TT; temblor: number[]; dm?: boolean }> = ({ t, k, temblor, dm = false }) => {
   const { T, s3, s4, s5 } = k;
   const c = claves(k);
   const cam = camara(t, k);
@@ -468,7 +468,7 @@ const Escena: React.FC<{ t: number; k: TT; temblor: number[] }> = ({ t, k, tembl
       <Burbuja t={t} c={c} />
       {celVisible ? (
         <group position={celPos.p as [number, number, number]} rotation={celPos.r as [number, number, number]} scale={celPos.esc}>
-          <Celular src={pantalla} cartel={t >= s5 ? <CartelCTA t={t} desde={s5 + 0.25} palabra="FIADO" /> : null} />
+          <Celular src={pantalla} cartel={t >= s5 ? <CartelCTA t={t} desde={s5 + 0.25} palabra="FIADO" dm={dm} /> : null} />
         </group>
       ) : null}
     </>
@@ -500,7 +500,7 @@ const SubTramo: React.FC<{ t: number; T: Record<string, number>; top: number }> 
   return null;
 };
 
-export const TeDebe: React.FC = () => {
+export const TeDebe: React.FC<{ dm?: boolean }> = ({ dm = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -544,7 +544,7 @@ export const TeDebe: React.FC = () => {
     <AbsoluteFill style={{ background: CIELO }}>
       <AbsoluteFill>
         <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: true }} camera={{ fov: 40, near: 0.05, far: 200 }}>
-          <Escena t={t} k={k} temblor={tem} />
+          <Escena t={t} k={k} temblor={tem} dm={dm} />
         </ThreeCanvas>
       </AbsoluteFill>
       <AbsoluteFill>{frente}</AbsoluteFill>
