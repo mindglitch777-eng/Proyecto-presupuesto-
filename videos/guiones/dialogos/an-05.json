@@ -1,0 +1,88 @@
+{
+ "id": "an-05",
+ "modelo": "gemini-2.5-flash-preview-tts",
+ "personajes": {
+  "loc1": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, como quien da una alarma urgente, con mucha fuerza, impacto y dramatismo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc2": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, desafiante y seguro, con fuerza, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc3": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, como quien revela un secreto, intrigante y con energía, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc4": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico y entusiasta, con fuerza, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc5": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, enérgico y entusiasta, marcando cada parte de la lista, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc6": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, con entusiasmo de oferta especial, con fuerza, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc7": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, con un toque de advertencia, firme, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  },
+  "loc8": {
+   "nombre": "Orus",
+   "actuacion": "Hablá en español rioplatense de Argentina, con voseo y acento porteño bien marcado, como un locutor argentino de 35 años de un anuncio de redes, cálido, cercano y con energía, como invitando a un amigo, voz potente y clara, con ritmo de redes, a velocidad natural, sin apurarte. Leé exactamente esto:",
+   "respaldo": false
+  }
+ },
+ "frases": [
+  {
+   "id": "f1",
+   "quien": "loc1",
+   "texto": "¡Cada día cierran cuarenta y tres kioscos en Argentina!"
+  },
+  {
+   "id": "f2",
+   "quien": "loc2",
+   "texto": "El tuyo no tiene por qué ser uno."
+  },
+  {
+   "id": "f3",
+   "quien": "loc3",
+   "texto": "Los que siguen abiertos tienen algo en común: saben cuánto les queda cada noche."
+  },
+  {
+   "id": "f4",
+   "quien": "loc4",
+   "texto": "En Claro te lo dice en un minuto, hablando:"
+  },
+  {
+   "id": "f5",
+   "quien": "loc5",
+   "texto": "cuánto ganaste, quién te debe, y qué producto te deja más."
+  },
+  {
+   "id": "f6",
+   "quien": "loc6",
+   "texto": "Los primeros cien kiosqueros la pagan doce mil novecientos por mes, para siempre."
+  },
+  {
+   "id": "f7",
+   "quien": "loc7",
+   "texto": "Después, pasa a diecinueve mil novecientos por mes."
+  },
+  {
+   "id": "f8",
+   "quien": "loc8",
+   "texto": "Escribime FUNDADOR, y te guardo el lugar."
+  }
+ ]
+}

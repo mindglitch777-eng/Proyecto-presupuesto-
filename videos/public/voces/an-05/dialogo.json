@@ -1,0 +1,54 @@
+{
+ "firmas": {
+  "loc1": "52b9a0ad9ed95adb",
+  "loc2": "dc0db6f2fa568f0d",
+  "loc3": "4c8c5d6e1b4740eb",
+  "loc4": "8686ca1690016c0b",
+  "loc5": "640b525eb9deeee6",
+  "loc6": "32f41f9c85234915",
+  "loc7": "eed09e4c335de791",
+  "loc8": "26ca6bde6aced046"
+ },
+ "frases": {
+  "f1": {
+   "quien": "loc1",
+   "texto": "¡Cada día cierran cuarenta y tres kioscos en Argentina!",
+   "dur": 4.82
+  },
+  "f2": {
+   "quien": "loc2",
+   "texto": "El tuyo no tiene por qué ser uno.",
+   "dur": 2.46
+  },
+  "f3": {
+   "quien": "loc3",
+   "texto": "Los que siguen abiertos tienen algo en común: saben cuánto les queda cada noche.",
+   "dur": 5.22
+  },
+  "f4": {
+   "quien": "loc4",
+   "texto": "En Claro te lo dice en un minuto, hablando:",
+   "dur": 3.04
+  },
+  "f5": {
+   "quien": "loc5",
+   "texto": "cuánto ganaste, quién te debe, y qué producto te deja más.",
+   "dur": 3.84
+  },
+  "f6": {
+   "quien": "loc6",
+   "texto": "Los primeros cien kiosqueros la pagan doce mil novecientos por mes, para siempre.",
+   "dur": 5.3
+  },
+  "f7": {
+   "quien": "loc7",
+   "texto": "Después, pasa a diecinueve mil novecientos por mes.",
+   "dur": 3.8
+  },
+  "f8": {
+   "quien": "loc8",
+   "texto": "Escribime FUNDADOR, y te guardo el lugar.",
+   "dur": 2.52
+  }
+ }
+}
