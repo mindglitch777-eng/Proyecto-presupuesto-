@@ -54,6 +54,7 @@ function tPal(T: Record<string, number>, id: string, i: number) {
   return T[id] + 0.05 + (antes / tot) * DUR[id].dur * 0.94;
 }
 
+const TT = "#FE2C55";
 const ROJO = "#E5262F", VERDE = "#16C172", AMARILLO = "#FFE21A", BLANCO = "#fff", ORO = "#FFC400", HIELO = "#A8E8FF", WA = "#25D366", CELESTE = "#7FD3FF";
 const ZONA = { izq: 18, der: 300 };
 const TELEFONO = "3756 43-2246";
@@ -251,7 +252,8 @@ const bajaDe = (tl: number, ft: number, gancho: boolean) => {
 };
 
 // ───────────────────────── video ─────────────────────────
-export const Fundador: React.FC = () => {
+/** `dm`: versión para anuncios de mensajes de TikTok (sin WhatsApp ni teléfono: botón ENVIAR MENSAJE). */
+export const Fundador: React.FC<{ dm?: boolean }> = ({ dm = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -610,6 +612,7 @@ export const Fundador: React.FC = () => {
   sonidos.push({ en: a8, sfx: "whoosh", vol: 0.5 }, ...Array.from({ length: 8 }, (_, i) => ({ en: tipeo0 + i * ((envia - 0.25 - tipeo0) / 8), sfx: "click", vol: 0.35 })), { en: envia, sfx: "whoosh", vol: 0.6 }, { en: envia + 0.15, sfx: "ding", vol: 0.55 }, { en: guardo, sfx: "thump", vol: 0.8 }, { en: guardo + 0.1, sfx: "sello", vol: 0.5 });
   golpes.push([guardo, 7]);
   const cta = (tt: number) => {
+    const boton = dm ? TT : WA;
     const letras = Math.floor(clamp((tt - tipeo0) / Math.max(0.3, envia - 0.25 - tipeo0), 0, 1) * 8);
     const enviado = tt >= envia;
     const vuela = ip(tt, envia, envia + 0.3);
@@ -634,8 +637,8 @@ export const Fundador: React.FC = () => {
         {/* chat */}
         {!enviado && (
           <div style={S({ left: 22, top: 250, width: 280, height: 58, borderRadius: 29, background: BLANCO, border: `3px solid ${O}`, boxShadow: `0 5px 0 ${O}`, transform: `scale(${sp(tt - a8, 1.08)})` })}>
-            <div style={S({ left: 18, top: 10, font: `900 30px/36px ${DISP}`, color: O })}>{"FUNDADOR".slice(0, letras)}<span style={{ position: "relative", color: WA, opacity: Math.sin(tt * 14) > 0 ? 1 : 0 }}>|</span></div>
-            <div style={S({ left: 222, top: 2, width: 48, height: 48, borderRadius: "50%", background: WA, border: `3px solid ${O}`, font: `900 22px/42px ${DISP}`, color: BLANCO, textAlign: "center" })}>➤</div>
+            <div style={S({ left: 18, top: 10, font: `900 30px/36px ${DISP}`, color: O })}>{"FUNDADOR".slice(0, letras)}<span style={{ position: "relative", color: boton, opacity: Math.sin(tt * 14) > 0 ? 1 : 0 }}>|</span></div>
+            <div style={S({ left: 222, top: 2, width: 48, height: 48, borderRadius: "50%", background: boton, border: `3px solid ${O}`, font: `900 22px/42px ${DISP}`, color: BLANCO, textAlign: "center" })}>➤</div>
           </div>
         )}
         {enviado && vuela < 1 && (
@@ -658,8 +661,17 @@ export const Fundador: React.FC = () => {
     capa = <Mundo c={c}>{cta(t)}</Mundo>;
     textos = (
       <>
-        <Titulo t={t} desde={a8 + 0.05} top={20}><Gordo size={30} color={BLANCO} fondo={WA}>ESCRIBIME</Gordo></Titulo>
-        {t >= envia && (
+        <Titulo t={t} desde={a8 + 0.05} top={20}><Gordo size={30} color={BLANCO} fondo={dm ? TT : WA}>ESCRIBIME</Gordo></Titulo>
+        {t >= envia && dm && (
+          <div style={S({ left: ZONA.izq + 6, width: ZONA.der - ZONA.izq - 12, top: 430, textAlign: "center", transform: `scale(${sp(t - envia, 1.12)})` })}>
+            <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8, height: 54, padding: "0 16px", whiteSpace: "nowrap", borderRadius: 27, background: TT, border: `3px solid ${O}`, boxShadow: "0 6px 0 #8a0f26", transform: `rotate(${Math.sin(t * 5) * 1.2}deg)` }}>
+              <span style={{ position: "relative", font: `900 26px ${DISP}`, color: BLANCO }}>💬</span>
+              <span style={{ position: "relative", font: `900 20px ${DISP}`, color: BLANCO, whiteSpace: "nowrap" }}>ENVIAR MENSAJE</span>
+            </div>
+            <div style={{ position: "relative", font: `900 30px/1 ${DISP}`, color: TT, textShadow: `0 3px 0 ${O}`, transform: `translateY(${Math.abs(Math.sin(t * 6)) * 10}px)` }}>▼</div>
+          </div>
+        )}
+        {t >= envia && !dm && (
           <div style={S({ left: ZONA.izq + 6, width: ZONA.der - ZONA.izq - 12, top: 440, height: 54, borderRadius: 27, background: WA, border: `3px solid ${O}`, boxShadow: "0 6px 0 #0a6b32", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, transform: `scale(${sp(t - envia, 1.12)}) rotate(${Math.sin(t * 5) * 1.2}deg)` })}>
             <div style={{ position: "relative" }}><IconoWA size={30} /></div>
             <span style={{ position: "relative", font: `900 23px ${DISP}`, color: BLANCO }}>{TELEFONO}</span>

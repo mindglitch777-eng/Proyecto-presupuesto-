@@ -448,6 +448,7 @@ export const Root: React.FC = () => (
     <Composition id="Video-an-03-Fiado" component={TeDebe} durationInFrames={Math.round(durAN03() * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video-an-04-Ganancia" component={Ganancia} durationInFrames={Math.round(durAN04() * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video-an-05-Fundador" component={Fundador} durationInFrames={Math.round(durAN05() * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video-an-05-Fundador-DM" component={Fundador} defaultProps={{ dm: true }} durationInFrames={Math.round(durAN05() * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video-an-02-SinTecla" component={SinTecla} durationInFrames={Math.round(durAN02() * FPS)} fps={FPS} width={1080} height={1920} defaultProps={{ variante: 1 }} />
     <Composition id="Lamina-3-Kiosqueros" component={LaminaTresKiosqueros} durationInFrames={1} fps={FPS} width={1080} height={1920} />
     <Composition
