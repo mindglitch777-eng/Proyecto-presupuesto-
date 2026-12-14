@@ -427,6 +427,24 @@ const RECORRIDOS = {
     await page.waitForTimeout(2500);
     marca("fin");
   },
+  async "an-01"(page, marca) {
+    await page.goto(BASE + "/app/cierre", { waitUntil: "networkidle" });
+    marca("cierre");
+    await page.waitForTimeout(1000);
+    await cierrePorVoz(page, marca, "Vendí 180 lucas, le pagué 60 al proveedor.", false);
+    marca("entendio");
+    await page.waitForTimeout(1500);
+    await tocar(page, page.getByRole("button", { name: "Guardar cierre" }));
+    marca("guardar");
+    await page.getByText("Ganancia de hoy").waitFor();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    marca("resultado");
+    const r = await texto(page);
+    console.log("RESULTADO:", r.slice(0, 500).replace(/\n/g, " | "));
+    exigir(/Ganancia de hoy\s*\$[\d.]+/.test(r), "No aparece la ganancia");
+    await page.waitForTimeout(3500);
+    marca("fin");
+  },
   async "an-02"(page, marca) {
     await page.goto(BASE + "/app/cierre", { waitUntil: "networkidle" });
     marca("cierre");

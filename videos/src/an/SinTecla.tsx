@@ -19,7 +19,7 @@ import { Modelo } from "./glb";
 const CIELO = "#eef2f7";
 const AZUL = "#2F6BFF", CELESTE = "#5CB8FF", NEGRO = "#04060B", WA = "#25D366", BLANCO = "#ffffff";
 const K3 = "assets/3d";
-const MOD = {
+export const MOD = {
   teclado: `${K3}/furniture-kit/computerKeyboard.glb`,
   caja: `${K3}/mini-market/cash-register.glb`,
   empleado: `${K3}/mini-characters/character-male-f.glb`,
@@ -118,7 +118,7 @@ const BOCA = [-0.4, 1.75, -0.55];
 const OF = -30; // oficina de la pantalla partida
 const MON = [-0.35, 0.3, 0.12]; // pantalla del monitor respecto del modelo
 
-type Cam = { pos: number[]; target: number[]; fov: number; roll?: number };
+export type Cam = { pos: number[]; target: number[]; fov: number; roll?: number };
 type TT = ReturnType<typeof tiemposAN02>;
 
 function camara(t: number, k: TT, variante: number): Cam {
@@ -164,7 +164,7 @@ const Pantalla: React.FC<{ src: string }> = ({ src }) => {
     </mesh>
   );
 };
-const Celular: React.FC<{ src: string | null; cartel?: React.ReactNode; brillo?: number }> = ({ src, cartel, brillo = 0 }) => (
+export const Celular: React.FC<{ src: string | null; cartel?: React.ReactNode; brillo?: number }> = ({ src, cartel, brillo = 0 }) => (
   <group>
     <mesh geometry={cajaR(0.082, H_P + 0.012, 0.0085, 0.01, 4)} castShadow>
       <meshPhysicalMaterial color="#14171c" metalness={0.9} roughness={0.22} clearcoat={1} />
@@ -184,13 +184,13 @@ const Celular: React.FC<{ src: string | null; cartel?: React.ReactNode; brillo?:
 const cuadro = (seg: number) => `tomas/an-02/cuadros/c${String(Math.max(0, Math.min(283, Math.floor(seg * 15)))).padStart(3, "0")}.jpg`;
 
 /** Pantalla final dibujada: ESCRIBIME / VOZ y botón de WhatsApp (el botón es aparte para que lata). */
-const CartelCTA: React.FC<{ t: number; desde: number }> = ({ t, desde }) => {
-  const tex = useLienzo("cta-voz", 720, 1280, (x, w, h) => {
+export const CartelCTA: React.FC<{ t: number; desde: number; palabra?: string }> = ({ t, desde, palabra = "VOZ" }) => {
+  const tex = useLienzo(`cta-${palabra}`, 720, 1280, (x, w, h) => {
     const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0A1A4A"); g.addColorStop(1, "#071030"); x.fillStyle = g; x.fillRect(0, 0, w, h);
     x.strokeStyle = AZUL; x.lineWidth = 10; x.strokeRect(24, 24, w - 48, h - 48);
     x.fillStyle = BLANCO; x.textAlign = "center"; x.textBaseline = "middle";
     x.font = `800 92px "Space Grotesk", sans-serif`; x.fillText("ESCRIBIME", w / 2, 300);
-    x.fillStyle = CELESTE; x.font = `800 300px "Space Grotesk", sans-serif`; x.fillText("VOZ", w / 2, 540);
+    x.fillStyle = CELESTE; x.font = `800 300px "Space Grotesk", sans-serif`; const an = x.measureText(palabra).width; if (an > 620) x.font = `800 ${Math.floor(300 * 620 / an)}px "Space Grotesk", sans-serif`; x.fillText(palabra, w / 2, 540);
     x.fillStyle = "#cfe0ff"; x.font = `600 48px "Inter", sans-serif`; x.fillText("por WhatsApp", w / 2, 730);
   });
   const k = eOut(ip(t, desde, desde + 0.35));
@@ -340,7 +340,7 @@ const Planilla: React.FC = () => {
 };
 
 /** Polvo y chispas azules del golpe. */
-const Chispas: React.FC<{ t: number; t0: number; centro: number[]; n?: number }> = ({ t, t0, centro, n = 40 }) => {
+export const Chispas: React.FC<{ t: number; t0: number; centro: number[]; n?: number }> = ({ t, t0, centro, n = 40 }) => {
   const x = t - t0;
   if (x < 0 || x > 1.2) return null;
   return (
@@ -356,7 +356,7 @@ const Chispas: React.FC<{ t: number; t0: number; centro: number[]; n?: number }>
 };
 
 /** Kiosco de fondo (pared, cartel KIOSCO de neón, estantes con gaseosas, heladeras) + piso. */
-const Kiosco: React.FC<{ t: number }> = ({ t }) => (
+export const Kiosco: React.FC<{ t: number }> = ({ t }) => (
   <group>
     <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[80, 80]} /><meshStandardMaterial color="#cdb894" roughness={0.85} /></mesh>
     <mesh position={[0, 3, -3.6]} receiveShadow><planeGeometry args={[14, 6]} /><meshStandardMaterial color="#f1e9dc" roughness={0.95} /></mesh>
@@ -387,7 +387,7 @@ const Golosinas: React.FC = () => (
 );
 
 /** Luces: estudio + contraluces azules (máximo ~6 puntuales: con más, swangle da negro). */
-const Luces: React.FC = () => (
+export const Luces: React.FC = () => (
   <>
     <Estudio fondo={CIELO} niebla={[12, 30]} luz={1.05} calida={0.3} exposicion={1.0} principal={[2.5, 7, 6]} />
     <ambientLight intensity={0.35} color="#ffffff" />
@@ -414,7 +414,7 @@ const PartidaLR: React.FC<{ a: Cam; b: Cam; r: number }> = ({ a, b, r }) => {
   return null;
 };
 
-const CamaraSimple: React.FC<{ c: Cam }> = ({ c }) => {
+export const CamaraSimple: React.FC<{ c: Cam }> = ({ c }) => {
   const cam = useThree((st) => st.camera) as THREE.PerspectiveCamera;
   cam.fov = c.fov; cam.near = 0.05; cam.far = 200;
   cam.position.set(c.pos[0], c.pos[1], c.pos[2]);
@@ -592,8 +592,8 @@ const Oficina: React.FC<{ t: number; t0: number; t1: number }> = ({ t, t0, t1 })
 };
 
 // ---------- capa 2D (lienzo 360 × 640; nada en el 20% de abajo ni pegado a la derecha) ----------
-const ZONA = { izq: 18, der: 300 }; // ancho útil (la derecha queda para los botones de TikTok)
-const Golpe: React.FC<{ t: number; desde: number; texto: string; top: number; size: number; color?: string; fondo?: string; izq?: number; der?: number }> = ({ t, desde, texto, top, size, color = BLANCO, fondo = "#0B1A3Ae6", izq = ZONA.izq, der = ZONA.der }) => {
+export const ZONA = { izq: 18, der: 300 }; // ancho útil (la derecha queda para los botones de TikTok)
+export const Golpe: React.FC<{ t: number; desde: number; texto: string; top: number; size: number; color?: string; fondo?: string; izq?: number; der?: number }> = ({ t, desde, texto, top, size, color = BLANCO, fondo = "#0B1A3Ae6", izq = ZONA.izq, der = ZONA.der }) => {
   const x = t - desde;
   if (x < -0.12) return null;
   const s = x < 0 ? 1.6 : 1 + 0.6 * Math.exp(-x * 14) * Math.cos(x * 30);
@@ -604,7 +604,7 @@ const Golpe: React.FC<{ t: number; desde: number; texto: string; top: number; si
     </div>
   );
 };
-const Chip: React.FC<{ texto: string; top: number; color?: string; fondo?: string; op?: number; izq?: number; der?: number }> = ({ texto, top, color = BLANCO, fondo = AZUL, op = 1, izq = ZONA.izq, der = ZONA.der }) => (
+export const Chip: React.FC<{ texto: string; top: number; color?: string; fondo?: string; op?: number; izq?: number; der?: number }> = ({ texto, top, color = BLANCO, fondo = AZUL, op = 1, izq = ZONA.izq, der = ZONA.der }) => (
   <div style={{ position: "absolute", left: izq, width: der - izq, top, textAlign: "center", opacity: op }}>
     <span style={{ display: "inline-block", padding: "4px 11px", borderRadius: 999, background: fondo, color, font: `700 11px ${BODY}`, letterSpacing: ".14em", boxShadow: "0 4px 12px #0B143026" }}>{texto}</span>
   </div>

@@ -1,0 +1,48 @@
+{
+ "firmas": {
+  "loc1": "3c3e828ff558dabf",
+  "loc2": "76819e93d7e52768",
+  "loc3": "66291c90e32d98a5",
+  "loc4": "b3f3d4e9338f6670",
+  "loc5": "1e8e25551d67c3db",
+  "loc6": "5be539714f683826",
+  "kios": "94d4db1443934296"
+ },
+ "frases": {
+  "f1": {
+   "quien": "loc1",
+   "texto": "¡Kiosquero, hay un ladrón en tu kiosco, y lo ves todos los días!",
+   "dur": 3.78
+  },
+  "f2": {
+   "quien": "loc2",
+   "texto": "No es tu empleado: es la caja que cerrás a ojo.",
+   "dur": 3.28
+  },
+  "f3": {
+   "quien": "loc3",
+   "texto": "Con En Claro, se lo decís al celular:",
+   "dur": 2.16
+  },
+  "f5": {
+   "quien": "loc4",
+   "texto": "Y en un minuto, tenés cuánto te quedó de verdad.",
+   "dur": 3.16
+  },
+  "f6": {
+   "quien": "loc5",
+   "texto": "Sin cargar productos, sin computadora: le hablás y listo.",
+   "dur": 5.22
+  },
+  "f7": {
+   "quien": "loc6",
+   "texto": "Escribime CAJA, y te la dejo andando yo: siete días gratis.",
+   "dur": 4.34
+  },
+  "f4": {
+   "quien": "kios",
+   "texto": "Vendí ciento ochenta lucas, le pagué sesenta al proveedor.",
+   "dur": 4.02
+  }
+ }
+}

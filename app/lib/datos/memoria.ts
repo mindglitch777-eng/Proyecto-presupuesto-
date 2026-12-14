@@ -336,13 +336,15 @@ function semillaV901(): Estado {
 const semillaTt18 = () => semillaVideoV8();
 /** Anuncio AN-02 "Cerró la caja sin tocar una tecla" (ENCLARO_DEMO=an-02): mismo kiosco; "Hoy vendí 120 mil, 40 en gaseosas, le pagué 30 a la distribuidora y le fié 8 lucas al Tano". */
 const semillaAn02 = () => semillaVideoV8();
+/** Anuncio AN-01 "El ladrón de tu kiosco" (ENCLARO_DEMO=an-01): "Vendí 180 lucas, le pagué 60 al proveedor". */
+const semillaAn01 = () => semillaVideoV8();
 /** TT-19 "Kiosco vs. kiosco, cap. 1: el fiado" (ENCLARO_DEMO=tt-19): 5 clientes deben $96.000; Marta paga sus $32.000 → quedan $64.000. */
 function semillaTt19(): Estado {
   const e = semillaPiloto("p3");
   return e;
 }
 
-const SEMILLAS: Record<string, () => Estado> = { v901: semillaV901, "tt-17": semillaTt17, "tt-18": semillaTt18, "an-02": semillaAn02, "tt-19": semillaTt19, "fb-01": semillaFb01, "fb-02": semillaFb02, "fb-03": semillaFb03, "v8-01": semillaVideoV8, "v8-02": semillaVideoV8_02, "v8-03": semillaVideoV8_03, "v8-04": semillaVideoV8_04, "v8-05": semillaVideoV8_05, "v8-06": semillaVideoV8_06, "v8-07": semillaVideoV8_07, "v8-08": semillaVideoV8_08, "v8-09": semillaVideoV8_09, "v8-10": semillaVideoV8_10, "v8-11": semillaVideoV8_11, "v8-12": semillaVideoV8_12, "v8-13": semillaVideoV8_11, "v8-14": semillaVideoV8_11, "v9-03": semillaVideoV9_03, p1: () => semillaPiloto("p1"), p2: () => semillaPiloto("p2"), p3: () => semillaPiloto("p3"), p5: semillaP5, "v9-04": semillaV9_04 };
+const SEMILLAS: Record<string, () => Estado> = { v901: semillaV901, "tt-17": semillaTt17, "tt-18": semillaTt18, "an-02": semillaAn02, "an-01": semillaAn01, "tt-19": semillaTt19, "fb-01": semillaFb01, "fb-02": semillaFb02, "fb-03": semillaFb03, "v8-01": semillaVideoV8, "v8-02": semillaVideoV8_02, "v8-03": semillaVideoV8_03, "v8-04": semillaVideoV8_04, "v8-05": semillaVideoV8_05, "v8-06": semillaVideoV8_06, "v8-07": semillaVideoV8_07, "v8-08": semillaVideoV8_08, "v8-09": semillaVideoV8_09, "v8-10": semillaVideoV8_10, "v8-11": semillaVideoV8_11, "v8-12": semillaVideoV8_12, "v8-13": semillaVideoV8_11, "v8-14": semillaVideoV8_11, "v9-03": semillaVideoV9_03, p1: () => semillaPiloto("p1"), p2: () => semillaPiloto("p2"), p3: () => semillaPiloto("p3"), p5: semillaP5, "v9-04": semillaV9_04 };
 const semillaActual = () => (SEMILLAS[process.env.ENCLARO_DEMO ?? ""] ?? semilla)();
 
 const g = globalThis as unknown as { __enclaroMemoria?: Estado };
