@@ -134,9 +134,7 @@ async function ultimoMail(para) {
   await p.getByRole("button", { name: "Hablar" }).click();
   await p.getByLabel("Escribilo como lo dirías").fill("Vendí 186.000, ochenta mil fueron por QR, pagué 92 mil de mercadería y 8 mil de flete, se movió la gaseosa");
   await p.getByRole("button", { name: "Entender" }).click();
-  await p.getByText("Esto es lo que entendí").waitFor();
-  await p.getByRole("button", { name: "Guardar cierre" }).click();
-  await p.getByText("Ganancia de hoy").waitFor();
+  await p.getByText("Ganancia de hoy").waitFor(); // se guarda solo: hablás y ves la ganancia
   // a la caja: 186.000 − 92.000 − 8.000 − 4.800 = 81.200 (la ganancia usa el margen, no el pago al proveedor)
   assert.match(await texto(p), /Entró a la caja: \$81\.200/);
   const { data: cierre } = await admin.from("daily_closes").select("sales_total, card_sales, source, close_expenses(category, amount)").eq("business_id", negA.id).single();
@@ -150,11 +148,10 @@ async function ultimoMail(para) {
   const cierreAyer = async (frase) => {
     await p.goto(`${BASE}/app/cierre?fecha=${ayer}`, { waitUntil: "networkidle" });
     if (await p.getByRole("button", { name: "Hablar" }).isVisible().catch(() => false)) await p.getByRole("button", { name: "Hablar" }).click();
-    else await p.getByRole("button", { name: "Volver a hablar" }).click();
+    else await p.getByRole("button", { name: "Volver a decirlo" }).click();
     await p.getByLabel("Escribilo como lo dirías").fill(frase);
     await p.getByRole("button", { name: "Entender" }).click();
-    await p.getByText("Lo que vendiste").waitFor();
-    await p.getByRole("button", { name: "Guardar cierre" }).click();
+    await p.getByText(`«${frase}»`).waitFor(); // el resultado nuevo, no el cierre que ya estaba
     await p.getByText("Lo que más vendiste").waitFor();
   };
   await cierreAyer("vendí 90 mil, 50 mil de carne, 25 mil de cigarrillos y salieron 10 gaseosas");

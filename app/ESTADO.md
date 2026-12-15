@@ -21,7 +21,7 @@
 | Socios fundadores: cupo de 100 controlado por la base ($12.900; lleno → $19.900) | `/fundadores`, `cupo_fundadores()`, `lugares_fundadores()` |
 | Prueba gratis de **7 días** (desde el 02/12; antes 14) | trigger `prueba_de_7_dias` |
 | Bienvenida: negocio → gastos fijos + comisión → 5 productos → "wow" + recordatorio .ics | `/app/bienvenida` |
-| Cierre del día por voz o a mano (entiende ventas por rubro, gastos, tarjeta/QR y fiados: "le fié 15 al Tano") | `/app/cierre`, `lib/voz.ts`, `lib/rubros.ts` |
+| Cierre del día por voz o a mano (entiende ventas por rubro, gastos, tarjeta/QR y fiados: "le fié 15 al Tano"). **Desde el 15/12: sin formulario.** Mientras hablás se ve la ganancia en vivo; al tocar «Listo» se guarda solo y muestra el resultado con «Lo que entendí», «Volver a decirlo» y «Corregir a mano». Solo pide algo si no dijo cuánto vendió, si la tarjeta supera lo vendido o si falta a quién le fió. Con cierre ya guardado, la pantalla abre en el resultado | `/app/cierre`, `components/app/Cierre.tsx`, `lib/voz.ts`, `lib/rubros.ts`, pruebas `tests/voz-escenarios.test.ts` (45 escenarios de audio) y `scripts/e2e-voz.cjs` (micrófono simulado) |
 | Tu día: ganancia real, lo que entró a la caja, lo más vendido, "te quedan pocos" | `/app` |
 | Fiados con semáforo y recordatorio por WhatsApp | `/app/fiados` |
 | Precios: ranking de margen y precio sugerido | `/app/precios` |
@@ -36,6 +36,8 @@
 | Pruebas: unitarias (`npm test`), base (`npm run test:db`), recorrido real en Chrome Android y Safari iPhone (Actions, todas las noches) | `tests/`, `scripts/e2e-*.cjs` |
 
 ## Lo que falta
+
+0. Los scripts de grabación de videos (`scripts/grabar-v8*.cjs`) esperan el cierre viejo («Esto es lo que entendí» + «Guardar cierre»): si se vuelven a usar, adaptarlos al flujo nuevo.
 
 1. **Fase 5 · cobro automático con Mercado Pago: código hecho y base aplicada (10/12), en pausa por decisión del dueño (10/12: por ahora cobro manual con los links + «Pagó: +30 días» en el admin; el corte al vencer ya es automático)**. falta que el dueño cargue en Cloudflare `MP_ACCESS_TOKEN` y `MP_WEBHOOK_SECRET` y configure el webhook en Mercado Pago. Hasta entonces `/suscribirme` muestra los links de pago de siempre.
    Cómo funciona: `/suscribirme` crea una suscripción mensual (preapproval sin plan, `external_reference` = id de la cuenta; en prueba arranca al terminar la prueba) y manda a Mercado Pago. El aviso llega a `/api/mercadopago` (firma `x-signature` validada, se consulta el dato real a la API) y la base suma 30 días sola (`cobro_pago`, idempotente). Rechazado → "Atrasado" (3 días de gracia). Baja o borrar cuenta → se cancela también en Mercado Pago. El servidor escribe en la base con `ENCLARO_COBRO_CLAVE` (secreto en Cloudflare, hash en `cobro_config`), sin la clave secreta de Supabase. Código: `lib/mercadopago.ts`, `lib/mp-firma.ts`, `app/api/mercadopago/route.ts`, `app/suscribirme/`, migración `20261210000000_cobro_mercadopago.sql`, pruebas `tests/mercadopago.test.ts` y `supabase/tests/07-cobro.test.sql`.
