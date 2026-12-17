@@ -33,18 +33,20 @@ const BASE = process.env.BASE || "http://127.0.0.1:3100";
     await page.getByRole("button", { name: "Hablar" }).click();
     await page.getByLabel("Escribilo como lo dirías").fill("Vendí 186.000, ochenta mil fueron por QR, pagué 92 mil de mercadería y 8 mil de flete, se movió la gaseosa y el alfajor");
     await page.getByRole("button", { name: "Entender" }).click();
-    await page.getByText("Esto es lo que entendí").waitFor();
-    assert.equal(await page.locator("#ventas").inputValue(), "186.000");
-    assert.equal(await page.locator("#tarjeta").inputValue(), "80.000");
-    assert.equal(await page.locator("#gasto-proveedor").inputValue(), "92.000");
-    assert.equal(await page.locator("#gasto-flete").inputValue(), "8.000");
-    assert.equal(await page.getByRole("button", { name: "✓ Gaseosa 500" }).getAttribute("aria-pressed"), "true");
-    await page.getByText("Te cobran 6%: $4.800 de comisión.").waitFor();
-    await sinScroll("/app/cierre");
-    await page.screenshot({ path: "capturas/app-cierre-confirmar.png", fullPage: true });
-    await page.getByRole("button", { name: "Guardar cierre" }).click();
+    // Sin revisar ni tocar "Guardar": la ganancia aparece sola.
     await page.getByText("Ganancia de hoy").waitFor();
   });
+  const entendi = await page.locator("main").innerText();
+  for (const re of [/Lo que entendí/, /Vendiste\s*\$186\.000/, /Con tarjeta o QR\s*\$80\.000/, /Proveedor\s*\$92\.000/, /Flete\s*\$8\.000/]) assert.match(entendi, re);
+  ok("cierre por voz: se guarda solo y muestra lo que entendió (sin formulario)");
+  await page.getByRole("button", { name: "Corregir a mano" }).click();
+  assert.equal(await page.locator("#ventas").inputValue(), "186.000");
+  await page.getByText("¿Qué se movió hoy? (opcional)").click();
+  assert.equal(await page.getByRole("button", { name: "✓ Gaseosa 500" }).getAttribute("aria-pressed"), "true");
+  await page.getByText("Te cobran 6%: $4.800 de comisión.").waitFor();
+  await page.screenshot({ path: "capturas/app-cierre-confirmar.png", fullPage: true });
+  await page.getByRole("button", { name: "Guardar cierre" }).click();
+  await page.getByText("Ganancia de hoy").waitFor();
   // a la caja: 186.000 − 92.000 − 8.000 − 4.800 = 81.200; la ganancia descuenta el costo con el margen, no el pago al proveedor
   assert.match(await page.locator("main").innerText(), /Entró a la caja: \$81\.200/);
   await page.screenshot({ path: "capturas/app-cierre-listo.png" });
@@ -59,6 +61,7 @@ const BASE = process.env.BASE || "http://127.0.0.1:3100";
   // Cierre a mano
   await crono("cierre a mano", async () => {
     await page.goto(BASE + "/app/cierre", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Corregir a mano" }).click();
     await page.locator("#ventas").fill("200000");
     await page.locator("#gasto-vuelto").fill("3000");
     await page.getByRole("button", { name: "Guardar cierre" }).click();

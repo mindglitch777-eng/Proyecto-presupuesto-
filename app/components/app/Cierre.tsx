@@ -23,7 +23,7 @@ const aDescontar = (i: ItemUI) => {
 type FiadoUI = { clave: string; nombre: string; monto: string };
 type ItemPrevio = { rubro: string; descripcion: string | null; monto: number | null; unidades: number | null; productoId: string | null; descontar: number | null };
 type Previo = { ventas: number; tarjeta: number; gastos: Gasto[]; productos: string[]; items?: ItemPrevio[] } | null;
-type Fase = "elegir" | "escuchando" | "escribir" | "confirmar" | "listo";
+type Fase = "elegir" | "escuchando" | "escribir" | "confirmar" | "guardando" | "listo";
 
 type Reconocedor = { lang: string; continuous: boolean; interimResults: boolean; start(): void; stop(): void; abort(): void; onresult: ((e: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null; onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null };
 type ConstructorReconocedor = new () => Reconocedor;
@@ -31,7 +31,7 @@ type ConstructorReconocedor = new () => Reconocedor;
 const vacio = () => ({ proveedor: "", flete: "", vuelto: "", otros: "" });
 
 export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; comisionPct: number | null; fijosMes: number; margen: number | null; previo: Previo; guardar: (d: unknown) => Promise<Resultado> }) {
-  const [fase, setFase] = useState<Fase>(p.previo ? "confirmar" : "elegir");
+  const [fase, setFase] = useState<Fase>(p.previo ? "listo" : "elegir");
   const [texto, setTexto] = useState("");
   const [parcial, setParcial] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -90,8 +90,32 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
     for (const x of r.gastos) g[x.categoria] = conPuntos(String(x.monto));
     setGastos(g);
     const ids = [...p.productos.filter((x) => r.productos.includes(x.nombre)).map((x) => x.id), ...nuevos.map((i) => i.productoId).filter((x): x is string => Boolean(x))];
-    setMovidos((m) => Array.from(new Set([...m, ...ids])));
-    setFase("confirmar");
+    const movidosFinal = Array.from(new Set([...movidos, ...ids]));
+    setMovidos(movidosFinal);
+    // Sin pasos de más: si se entendió cuánto vendió, se guarda solo y se ve la ganancia en el momento.
+    // Solo se pide algo si falta lo único imprescindible (lo vendido) o un dato no cierra.
+    const ventasN = Math.round(ventasFinal);
+    if (!ventasN) {
+      setError("Entendí el resto, pero no cuánto vendiste en total. Ponelo acá o volvé a decirlo.");
+      return setFase("confirmar");
+    }
+    if (r.tarjeta > ventasN) {
+      setError("Lo cobrado con tarjeta o QR me dio más que lo vendido. Revisalo.");
+      return setFase("confirmar");
+    }
+    if (r.fiados.some((f) => !f.nombre)) {
+      setError("¿A quién le fiaste? Poné el nombre y guardá.");
+      return setFase("confirmar");
+    }
+    void guardar({
+      ventas: ventasN,
+      tarjeta: r.tarjeta,
+      gastos: r.gastos.map((x) => ({ categoria: x.categoria, monto: x.monto })),
+      items: nuevos.map((i) => ({ rubro: i.rubro, descripcion: i.texto.slice(0, 120), monto: soloDigitos(i.monto) || null, unidades: i.unidades, productoId: i.productoId, descontar: aDescontar(i) })),
+      fiados: r.fiados,
+      movidos: movidosFinal,
+      fuente: origen,
+    });
   }
 
   function escuchar() {
@@ -147,28 +171,54 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
   const listaGastos: Gasto[] = CATEGORIAS.map((c) => ({ categoria: c.id, monto: soloDigitos(gastos[c.id] ?? "") })).filter((g) => g.monto > 0);
   const resultado = resultadoDelDia({ ventas: nVentas, tarjeta: nTarjeta, gastos: listaGastos, comisionPct: p.comisionPct, fijosMes: p.fijosMes, margenPct: p.margen });
 
-  async function guardar() {
+  type Datos = { ventas: number; tarjeta: number; gastos: Gasto[]; items?: ItemPrevio[]; fiados: { nombre: string; monto: number }[]; movidos: string[]; fuente: "voz" | "manual" };
+  async function guardar(d?: Datos) {
     setError(null);
-    if (!nVentas) return setError("Poné cuánto vendiste.");
-    if (nTarjeta > nVentas) return setError("Lo que cobraste con tarjeta o QR no puede ser más que lo que vendiste.");
-    const listaFiados = fiados.map((f) => ({ nombre: f.nombre.trim(), monto: soloDigitos(f.monto) })).filter((f) => f.monto > 0);
-    if (listaFiados.some((f) => !f.nombre)) return setError("Poné a quién le fiaste.");
+    if (!d) {
+      if (!nVentas) return setError("Poné cuánto vendiste.");
+      if (nTarjeta > nVentas) return setError("Lo que cobraste con tarjeta o QR no puede ser más que lo que vendiste.");
+      const listaFiados = fiados.map((f) => ({ nombre: f.nombre.trim(), monto: soloDigitos(f.monto) })).filter((f) => f.monto > 0);
+      if (listaFiados.some((f) => !f.nombre)) return setError("Poné a quién le fiaste.");
+      d = {
+        ventas: nVentas, tarjeta: nTarjeta, gastos: listaGastos, fiados: listaFiados, movidos, fuente,
+        items: itemsTocados ? items.map((i) => ({ rubro: i.rubro, descripcion: i.texto.slice(0, 120), monto: soloDigitos(i.monto) || null, unidades: i.unidades, productoId: i.productoId, descontar: aDescontar(i) })) : undefined,
+      };
+    }
     if (enCurso.current) return;
     enCurso.current = true;
     setOcupado(true);
+    setFase("guardando");
     try {
-      const lineas = itemsTocados
-        ? items.map((i) => ({ rubro: i.rubro, descripcion: i.texto.slice(0, 120), monto: soloDigitos(i.monto) || null, unidades: i.unidades, productoId: i.productoId, descontar: aDescontar(i) }))
-        : undefined;
-      const r = await p.guardar({ fecha: p.fecha, ventas: nVentas, tarjeta: nTarjeta, gastos: listaGastos, productos: movidos, fuente, items: lineas, fiados: listaFiados.length ? listaFiados : undefined });
+      const r = await p.guardar({ fecha: p.fecha, ventas: d.ventas, tarjeta: d.tarjeta, gastos: d.gastos, productos: d.movidos, fuente: d.fuente, items: d.items, fiados: d.fiados.length ? d.fiados : undefined });
       if (r.ok) setFase("listo");
-      else setError(r.mensaje);
+      else { setError(r.mensaje); setFase("confirmar"); }
     } catch {
       setError("No se pudo guardar. Revisá tu conexión y probá de nuevo.");
+      setFase("confirmar");
     } finally {
       enCurso.current = false;
       setOcupado(false);
     }
+  }
+
+  // Resultado en vivo: se recalcula con cada palabra que llega del micrófono.
+  const enVivo = (() => {
+    if (fase !== "escuchando") return null;
+    const r = entenderCierre(`${texto} ${parcial}`, p.productos.map((x) => x.nombre));
+    const est = r.ventas ? 0 : r.items.reduce((s2, it) => { const pr = p.productos.find((x) => x.nombre === it.producto)?.precio; return s2 + (it.unidades && pr ? it.unidades * pr : 0); }, 0);
+    const v = r.ventas || est;
+    if (!v) return null;
+    const res = resultadoDelDia({ ventas: v, tarjeta: Math.min(r.tarjeta, v), gastos: r.gastos, comisionPct: p.comisionPct, fijosMes: p.fijosMes, margenPct: p.margen });
+    return { libres: res.libres, ventas: v, gastos: r.gastos.reduce((a, g) => a + g.monto, 0), fiado: r.fiados.reduce((a, f) => a + f.monto, 0) };
+  })();
+
+  if (fase === "guardando") {
+    return (
+      <section className="flex flex-col items-center gap-3 rounded-[24px] bg-verde px-6 py-10 text-center text-white" aria-live="polite">
+        <p className="font-display text-[22px] font-bold">Sacando tu cuenta…</p>
+        {texto ? <p className="text-[15px] text-salvia2">«{texto.slice(0, 200)}»</p> : null}
+      </section>
+    );
   }
 
   const filtrados = p.productos.filter((x) => !busca.trim() || x.nombre.toLowerCase().includes(busca.trim().toLowerCase()));
@@ -205,6 +255,19 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
               ))}
           </div>
         ) : null}
+        <div className="flex flex-col gap-2 rounded-[20px] border border-linea bg-white p-5">
+          <p className="font-display text-[18px] font-bold">{texto ? "Lo que entendí" : "Lo que cargaste"}</p>
+          {texto ? <p className="text-[14px] text-g2">«{texto.slice(0, 200)}»</p> : null}
+          <ul className="flex flex-col gap-1 text-[15px]">
+            <li className="flex justify-between"><span>Vendiste</span><strong>{pesos(nVentas)}</strong></li>
+            {nTarjeta ? <li className="flex justify-between"><span>Con tarjeta o QR</span><strong>{pesos(nTarjeta)}</strong></li> : null}
+            {listaGastos.map((g) => <li key={g.categoria} className="flex justify-between"><span>{CATEGORIAS.find((c) => c.id === g.categoria)?.nombre ?? g.categoria}</span><strong>{pesos(g.monto)}</strong></li>)}
+          </ul>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <button type="button" onClick={hayVoz ? escuchar : () => setFase("escribir")} className="min-h-[48px] cursor-pointer rounded-xl border border-linea2 bg-white px-3 text-[15px] font-semibold text-tinta">Volver a decirlo</button>
+            <button type="button" onClick={() => setFase("confirmar")} className="min-h-[48px] cursor-pointer rounded-xl border border-linea2 bg-white px-3 text-[15px] font-semibold text-tinta">Corregir a mano</button>
+          </div>
+        </div>
         <a href="/app" className={`${botonPrincipal} text-center`}>Ver tu día</a>
       </section>
     );
@@ -226,7 +289,7 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
             <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>
           </button>
           <p className="font-display text-[22px] font-bold">{hayVoz ? "Tocá y contame cómo te fue" : "Contame cómo te fue"}</p>
-          <p className="max-w-[320px] text-[15px] leading-[1.5] text-salvia2">Decí cuánto vendiste y qué pagaste, como se lo contarías a alguien. Por ejemplo: «vendí ciento veinte mil, ochenta con QR, le pagué sesenta al proveedor».</p>
+          <p className="max-w-[320px] text-[15px] leading-[1.5] text-salvia2">Decí cuánto vendiste y qué pagaste, como se lo contarías a alguien. Por ejemplo: «vendí ciento veinte mil, ochenta con QR, le pagué sesenta al proveedor». Te muestro la ganancia al toque, sin anotar nada.</p>
           <button type="button" onClick={() => setFase("confirmar")} className="min-h-[44px] cursor-pointer text-[15px] font-semibold underline">Prefiero cargarlo a mano</button>
         </div>
       ) : null}
@@ -239,6 +302,13 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
           </span>
           <p className="font-display text-[20px] font-bold">Te escucho…</p>
           <p className="min-h-[48px] text-[17px] leading-[1.5]">{texto}<span className="text-salvia2">{parcial}</span></p>
+          {enVivo ? (
+            <div className="w-full rounded-2xl bg-white/10 px-4 py-3" aria-live="polite">
+              <p className="text-[14px] text-salvia2">Tu ganancia, mientras hablás</p>
+              <p className={`font-display text-[34px] leading-tight font-extrabold ${enVivo.libres < 0 ? "text-rosa" : ""}`}>{pesos(enVivo.libres)}</p>
+              <p className="text-[13px] text-salvia2">Vendiste {pesos(enVivo.ventas)}{enVivo.gastos ? ` · pagaste ${pesos(enVivo.gastos)}` : ""}{enVivo.fiado ? ` · fiaste ${pesos(enVivo.fiado)}` : ""}</p>
+            </div>
+          ) : null}
           <button type="button" onClick={terminarDeHablar} className="min-h-[52px] w-full cursor-pointer rounded-xl bg-ambar px-6 text-[17px] font-bold text-tinta">Listo</button>
         </div>
       ) : null}
@@ -256,7 +326,7 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
 
       {fase === "confirmar" ? (
         <div className="flex flex-col gap-5">
-          {fuente === "voz" || texto ? <p className="rounded-xl border border-hoja/30 bg-menta px-4 py-3 text-[15px] text-verde">Esto es lo que entendí. Revisalo y corregí lo que haga falta.</p> : null}
+          {fuente === "voz" || texto ? <p className="rounded-xl border border-hoja/30 bg-menta px-4 py-3 text-[15px] text-verde">Corregí lo que haga falta y guardá. Solo hace falta lo que vendiste.</p> : null}
           <Plata etiqueta="Vendiste" valor={ventas} onChange={setVentas} id="ventas" />
           <Plata etiqueta="De eso, con tarjeta o QR" valor={tarjeta} onChange={setTarjeta} id="tarjeta" ayuda={p.comisionPct ? `Te cobran ${String(p.comisionPct).replace(".", ",")}%: ${pesos(comisionDe(nTarjeta, p.comisionPct))} de comisión.` : "Cargá tu comisión en Ajustes para descontarla."} />
           {items.length ? (
@@ -286,12 +356,15 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
               <p className="text-[13px] text-g2">Con esto te mostramos qué rubro te deja más plata. Lo que tiene producto cargado se descuenta del stock.</p>
             </fieldset>
           ) : null}
-          <fieldset className="flex flex-col gap-3">
-            <legend className="mb-1 font-display text-[18px] font-bold">Lo que pagaste hoy</legend>
+          <details open={listaGastos.length > 0} className="group rounded-2xl border border-linea bg-white px-4 py-1">
+          <summary className="min-h-[48px] cursor-pointer text-[16px] leading-[48px] font-semibold text-tinta">Lo que pagaste hoy (opcional)</summary>
+          <fieldset className="flex flex-col gap-3 pb-4">
+            <legend className="sr-only">Lo que pagaste hoy</legend>
             <div className="grid grid-cols-2 gap-3">
               {CATEGORIAS.map((c) => <Plata key={c.id} etiqueta={c.nombre} valor={gastos[c.id] ?? ""} onChange={(v) => setGastos((g) => ({ ...g, [c.id]: v }))} id={`gasto-${c.id}`} />)}
             </div>
           </fieldset>
+          </details>
           {fiados.length ? (
             <fieldset className="flex min-w-0 flex-col gap-3">
               <legend className="mb-1 font-display text-[18px] font-bold">Fiaste hoy</legend>
@@ -317,8 +390,10 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
             </fieldset>
           ) : null}
           {p.productos.length ? (
-            <fieldset className="flex flex-col gap-3">
-              <legend className="mb-1 font-display text-[18px] font-bold">¿Qué se movió hoy?</legend>
+            <details className="rounded-2xl border border-linea bg-white px-4 py-1">
+            <summary className="min-h-[48px] cursor-pointer text-[16px] leading-[48px] font-semibold text-tinta">¿Qué se movió hoy? (opcional)</summary>
+            <fieldset className="flex flex-col gap-3 pb-4">
+              <legend className="sr-only">¿Qué se movió hoy?</legend>
               <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar producto" aria-label="Buscar producto" className={entrada} />
               <div className="flex flex-wrap gap-2">
                 {visibles.map((x) => {
@@ -333,6 +408,7 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
               </div>
               <p className="text-[13px] text-g2">Con esto te avisamos qué productos no se mueven.</p>
             </fieldset>
+            </details>
           ) : null}
           {nVentas ? (
             <p className="rounded-xl bg-suave px-4 py-3 text-[15px] text-g1">
@@ -349,7 +425,7 @@ export function Cierre(p: { fecha: string; hoy: string; productos: Producto[]; c
           <div className="mx-auto flex max-w-[520px] gap-2">
             {/* Volver a contarlo: también para corregir un cierre ya guardado */}
             {<button type="button" onClick={hayVoz ? escuchar : () => setFase("escribir")} className={`${botonSecundario} w-auto px-4`} aria-label="Volver a hablar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg></button>}
-            <button type="button" disabled={ocupado} onClick={guardar} className={botonPrincipal}>{ocupado ? "Guardando…" : "Guardar cierre"}</button>
+            <button type="button" disabled={ocupado} onClick={() => guardar()} className={botonPrincipal}>{ocupado ? "Guardando…" : "Guardar cierre"}</button>
           </div>
         </div>
       ) : null}

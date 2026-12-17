@@ -201,13 +201,14 @@ async function escenario(nombre, fn) {
     assert.match(await alerta(p).innerText(), /No encontré montos/);
     await p.getByLabel("Escribilo como lo dirías").fill("hice noventa y cinco lucas, gasté doce mil en el vuelto");
     await p.getByRole("button", { name: "Entender" }).click();
-    assert.equal(await p.locator("#ventas").inputValue(), "95.000");
-    assert.equal(await p.locator("#gasto-vuelto").inputValue(), "12.000");
+    await p.getByText("Ganancia de hoy").waitFor(); // se guarda solo, sin formulario
+    assert.match(await texto(p), /Vendiste\s*\$95\.000/);
+    assert.match(await texto(p), /Vuelto\s*\$12\.000/);
   });
 
   await escenario("cierre: un día con pérdida se muestra como pérdida (no se esconde)", async () => {
     await p.goto(`${BASE}/app/cierre`, { waitUntil: "networkidle" });
-    await p.getByRole("button", { name: "Prefiero cargarlo a mano" }).click();
+    await p.getByRole("button", { name: "Corregir a mano" }).click();
     await p.locator("#ventas").fill("20000");
     await p.locator("#gasto-proveedor").fill("60000");
     await p.getByRole("button", { name: "Guardar cierre" }).click();
@@ -219,6 +220,8 @@ async function escenario(nombre, fn) {
 
   await escenario("cierre: corregir el de hoy lo reemplaza (no duplica) y se puede cargar el de ayer", async () => {
     await p.goto(`${BASE}/app/cierre`, { waitUntil: "networkidle" });
+    await p.getByText("Ganancia de hoy").waitFor(); // con cierre guardado, abre en el resultado
+    await p.getByRole("button", { name: "Corregir a mano" }).click();
     assert.equal(await p.locator("#ventas").inputValue(), "20.000"); // viene el de hoy para corregir
     await p.locator("#ventas").fill("120000");
     await p.locator("#gasto-proveedor").fill("");
@@ -399,6 +402,7 @@ async function escenario(nombre, fn) {
   // ---------------- Montos grandes y pantallas ----------------
   await escenario("montos muy grandes (un kiosco que vende 25 millones) se muestran bien y sin romper la pantalla", async () => {
     await p.goto(`${BASE}/app/cierre`, { waitUntil: "networkidle" });
+    await p.getByRole("button", { name: "Corregir a mano" }).click();
     await p.locator("#ventas").fill("25000000");
     await p.getByRole("button", { name: "Guardar cierre" }).click();
     await p.getByText("Ganancia de hoy").waitFor();

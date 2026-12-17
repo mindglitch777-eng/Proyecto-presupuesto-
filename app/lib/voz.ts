@@ -157,7 +157,8 @@ function tipoDe(texto: string): Tipo | undefined {
 }
 
 function tokenizar(texto: string) {
-  const limpio = sinTildes(texto).replace(/\$/g, " ").replace(/[«»"]/g, " ");
+  // "120mil" / "50lucas" (el dictado a veces los pega) → "120 mil".
+  const limpio = sinTildes(texto).replace(/\$/g, " ").replace(/[«»"]/g, " ").replace(/(\d)(mil|lucas?|millon(?:es)?|palos?)\b/g, "$1 $2");
   // Puntos y comas sueltos son separadores de frase; dentro de un número (120.000 · 1,5) se quedan pegados.
   return limpio.split(/(\s+|[;:!?¡¿()]|,(?!\d)|\.(?!\d))/).map((t) => t.trim()).filter((t) => t && !/^\s+$/.test(t));
 }
@@ -286,11 +287,24 @@ export function entenderCierre(texto: string, productos: string[] = []): CierreE
       tipos[k] = "proveedor";
   }
 
-  // Correcciones: "vendí 120 mil, no, 130 mil" → vale el segundo.
+  // Fiados en lista: "le fié 5 al Tano y 3 a Marta" → Marta también es fiado.
+  for (let k = 1; k < ms.length; k++) {
+    const entre = tokens.slice(ms[k - 1].hasta, ms[k].desde);
+    if (tipos[k - 1] !== "fiado" || !["y", ","].includes(entre[entre.length - 1] ?? "") || tipoDe(entre.join(" ")) || (tipos[k] && tipos[k] !== "otros")) continue;
+    let b = ms[k].hasta;
+    while (b < tokens.length && !SEPARADORES.has(tokens[b]) && tokens[b] !== "y") b++;
+    const quien = nombreFiado(tokens.slice(ms[k].hasta, b));
+    if (quien) { tipos[k] = "fiado"; nombres[k] = quien; }
+  }
+
+  // Correcciones: "vendí 120 mil, no, 130 mil" o "le pagué 40 al proveedor, no, 45" → vale el segundo.
   const usar = ms.map(() => true);
   for (let k = 1; k < ms.length; k++) {
     const entre = tokens.slice(ms[k - 1].hasta, ms[k].desde);
-    const esCorreccion = entre.some((t) => ["no", "perdon", "digo", "dicho", "equivoque"].includes(t)) && entre.every((t) => CORRECCION.has(t));
+    let desde = entre.length;
+    while (desde > 0 && CORRECCION.has(entre[desde - 1])) desde--;
+    const cola = entre.slice(desde);
+    const esCorreccion = cola.some((t) => ["no", "perdon", "digo", "dicho", "equivoque"].includes(t)) && (desde === 0 || cola.some((t) => SEPARADORES.has(t)));
     if (esCorreccion) {
       usar[k - 1] = false;
       if (!tipos[k]) tipos[k] = tipos[k - 1];
